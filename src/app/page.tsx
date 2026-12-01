@@ -318,10 +318,10 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <a
-                href="mailto:hola@pacifico.dev"
+                href="mailto:contacto@somospacifico.tech"
                 className="w-full rounded-full bg-foreground px-7 py-3 text-sm font-medium text-ink transition hover:opacity-90 sm:w-auto"
               >
-                Escríbenos a hola@pacifico.dev
+                Escríbenos a contacto@somospacifico.tech
               </a>
             </div>
           </div>

@@ -49,10 +49,10 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-muted">
               <li>
                 <a
-                  href="mailto:hola@pacifico.dev"
+                  href="mailto:contacto@somospacifico.tech"
                   className="hover:text-foreground"
                 >
-                  hola@pacifico.dev
+                  contacto@somospacifico.tech
                 </a>
               </li>
               <li>

@@ -12,10 +12,27 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "Pacífico Software Consultancy";
+const description =
+  "Diseñamos y construimos software a la medida para empresas que necesitan moverse rápido sin sacrificar calidad.";
+
 export const metadata: Metadata = {
-  title: "Pacífico Software Consultancy",
-  description:
-    "Diseñamos y construimos software a la medida para empresas que necesitan moverse rápido sin sacrificar calidad.",
+  metadataBase: new URL("https://www.somospacifico.tech"),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    siteName: title,
+    type: "website",
+    locale: "es_MX",
+    url: "https://www.somospacifico.tech",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
