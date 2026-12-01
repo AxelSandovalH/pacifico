@@ -34,6 +34,51 @@ const services = [
   },
 ];
 
+const products = [
+  {
+    name: "FleetNautic",
+    category: "Operación náutica",
+    description:
+      "Reservas, flota, tripulación y finanzas en un solo sistema para charters, tours y experiencias en el mar. En operación en Los Cabos.",
+    url: "https://www.fleetnautic.com",
+  },
+  {
+    name: "QuickTurno",
+    category: "Atención al cliente",
+    description:
+      "Recepcionista por WhatsApp que contesta, agenda citas y toma pedidos las 24 horas para barberías, consultorios y restaurantes.",
+    url: "https://www.quickturno.app",
+  },
+  {
+    name: "Tractio",
+    category: "Logística y transporte",
+    description:
+      "Plataforma para operar flotas de transporte: rentabilidad por viaje, inspecciones con checklist, gastos por foto y facturas ligadas a cada viaje.",
+    url: "https://www.tractio.com.mx",
+  },
+  {
+    name: "ProcuraOS",
+    category: "Finanzas y contabilidad",
+    description:
+      "Gastos, facturas y conciliación bancaria centralizados en un solo lugar, listos para trabajar con tu contador.",
+    url: "https://www.procuraos.app",
+  },
+  {
+    name: "Xayac",
+    category: "Asistencia y nómina",
+    description:
+      "Checador de asistencia con kiosko biométrico (RFID, huella y reconocimiento facial) y app con geolocalización para equipos en campo.",
+    url: "https://www.xayac.com",
+  },
+  {
+    name: "Cabo Rico",
+    category: "Turismo de lujo",
+    description:
+      "Plataforma de concierge de lujo en Los Cabos: reservas de yates, villas y experiencias curadas para visitantes exigentes.",
+    url: "https://www.caboricotours.com",
+  },
+];
+
 const differentiators = [
   {
     title: "Equipo senior",
@@ -150,6 +195,51 @@ export default function Home() {
                     {service.description}
                   </p>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Productos */}
+        <section id="productos" className="border-t border-line/60 bg-ink-soft py-24">
+          <div className="mx-auto max-w-6xl px-6">
+            <div className="max-w-2xl">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+                Productos
+              </h2>
+              <p className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+                Software que ya está en operación
+              </p>
+              <p className="mt-4 text-muted">
+                Algunos de los productos que hemos diseñado y
+                construido para negocios reales.
+              </p>
+            </div>
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((product) => (
+                <a
+                  key={product.name}
+                  href={product.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="group flex flex-col rounded-2xl border border-line bg-panel p-6 transition hover:border-accent/40"
+                >
+                  <span className="text-xs font-medium uppercase tracking-wide text-accent">
+                    {product.category}
+                  </span>
+                  <h3 className="mt-3 text-lg font-semibold text-foreground">
+                    {product.name}
+                  </h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
+                    {product.description}
+                  </p>
+                  <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-foreground">
+                    Visitar sitio
+                    <span className="transition group-hover:translate-x-1">
+                      &rarr;
+                    </span>
+                  </span>
+                </a>
               ))}
             </div>
           </div>

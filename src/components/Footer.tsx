@@ -26,6 +26,11 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <a href="#productos" className="hover:text-foreground">
+                  Productos
+                </a>
+              </li>
+              <li>
                 <a href="#proceso" className="hover:text-foreground">
                   Proceso
                 </a>

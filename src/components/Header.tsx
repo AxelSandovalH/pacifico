@@ -3,6 +3,7 @@ import { Logo } from "./Logo";
 
 const links = [
   { href: "#servicios", label: "Servicios" },
+  { href: "#productos", label: "Productos" },
   { href: "#proceso", label: "Proceso" },
   { href: "#nosotros", label: "Nosotros" },
   { href: "#contacto", label: "Contacto" },
