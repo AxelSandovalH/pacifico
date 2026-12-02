@@ -8,39 +8,28 @@ const links = [
 ];
 
 /**
- * Barra fija con un degradado oscuro para que se lea sobre cualquier sección.
+ * Barra flotante de cristal: se lee sobre cualquier sección sin taparla.
  */
 export function Header() {
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-ink/80 via-ink/40 to-transparent text-mist">
-      <div className="flex items-center justify-between px-5 py-5 sm:px-8">
-        <a
-          href="#top"
-          aria-label="Pacífico, inicio"
-          className="pointer-events-auto flex items-center gap-2.5"
-        >
-          <Image
-            src="/brand/logo-mark.png"
-            alt=""
-            width={64}
-            height={64}
-            className="h-7 w-7"
-            priority
-          />
-          <span className="text-lg font-semibold tracking-tight">Pacífico.</span>
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 text-mist sm:px-5 sm:pt-4">
+      <div className="pointer-events-auto mx-auto flex max-w-[1400px] items-center justify-between rounded-full border border-white/10 bg-[#04060b]/55 py-2 pl-4 pr-2 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop-saturate-150">
+        <a href="#top" aria-label="Pacífico, inicio" className="flex items-center gap-2.5">
+          <Image src="/brand/logo-mark.png" alt="" width={64} height={64} className="h-7 w-7" priority />
+          <span className="text-base font-semibold tracking-tight">Pacífico.</span>
         </a>
-        <nav className="pointer-events-auto hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="label opacity-70 transition hover:opacity-100">
+            <a key={l.href} href={l.href} className="text-sm text-mist/70 transition hover:text-mist">
               {l.label}
             </a>
           ))}
         </nav>
         <a
           href="#contacto"
-          className="label pointer-events-auto rounded-full border border-white/40 px-4 py-2 transition hover:border-sky hover:bg-sky hover:text-white"
+          className="rounded-full bg-mist px-4 py-2 text-sm font-medium text-ink transition hover:bg-sky hover:text-white"
         >
-          Contacto ↗
+          Contacto
         </a>
       </div>
     </header>

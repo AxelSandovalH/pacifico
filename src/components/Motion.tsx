@@ -83,6 +83,47 @@ export function Motion() {
         );
       });
 
+      // Números que cuentan al entrar en pantalla
+      gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
+        const end = Number(el.dataset.count);
+        const pad = Number(el.dataset.pad || 0);
+        const state = { v: 0 };
+        el.textContent = "0".padStart(pad, "0");
+        gsap.to(state, {
+          v: end,
+          duration: 1.8,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 88%" },
+          onUpdate: () => {
+            el.textContent = String(Math.round(state.v)).padStart(pad, "0");
+          },
+        });
+      });
+
+      // Líneas que se dibujan con el scroll
+      gsap.utils.toArray<HTMLElement>("[data-draw]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: "none",
+            transformOrigin: "left center",
+            scrollTrigger: { trigger: el.parentElement, start: "top 75%", end: "bottom 55%", scrub: true },
+          },
+        );
+      });
+
+      // El hero se hunde al empezar a bajar
+      const hero = document.querySelector<HTMLElement>("[data-hero]");
+      if (hero) {
+        const st = { trigger: hero, start: "top top", end: "bottom top", scrub: true };
+        const orb = hero.querySelector("[data-hero-orb]");
+        const copy = hero.querySelector("[data-hero-copy]");
+        if (orb) gsap.to(orb, { yPercent: 18, scale: 0.82, opacity: 0.35, ease: "none", scrollTrigger: st });
+        if (copy) gsap.to(copy, { y: -80, opacity: 0, ease: "none", scrollTrigger: st });
+      }
+
       const manifesto = document.querySelector<HTMLElement>("[data-manifesto]");
       if (manifesto) {
         const words = manifesto.querySelectorAll<HTMLElement>(".mf-word");
