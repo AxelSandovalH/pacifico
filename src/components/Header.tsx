@@ -2,17 +2,16 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 
 const links = [
-  { href: "#servicios", label: "Servicios" },
   { href: "#productos", label: "Productos" },
-  { href: "#proceso", label: "Proceso" },
-  { href: "#nosotros", label: "Nosotros" },
-  { href: "#contacto", label: "Contacto" },
+  { href: "#servicios", label: "Servicios" },
+  { href: "#nosotros", label: "Quiénes somos" },
+  { href: "#proceso", label: "Cómo trabajamos" },
 ];
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line/60 bg-ink/80 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+    <header className="sticky top-0 z-50 border-b border-white/5 bg-ink/85 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3.5">
         <Link href="#top" aria-label="Pacífico Software Consultancy" className="shrink-0">
           <Logo />
         </Link>
@@ -29,9 +28,9 @@ export function Header() {
         </nav>
         <a
           href="#contacto"
-          className="shrink-0 whitespace-nowrap rounded-full bg-foreground px-4 py-2 text-xs font-medium text-ink transition hover:opacity-90 sm:px-5 sm:text-sm"
+          className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-foreground px-4 py-2 text-sm font-semibold text-ink transition hover:bg-white"
         >
-          Agenda una llamada
+          Contacto <span aria-hidden>&rarr;</span>
         </a>
       </div>
     </header>
