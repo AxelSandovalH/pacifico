@@ -1,224 +1,326 @@
 import Image from "next/image";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { Orb } from "@/components/Orb";
-import { Underwater } from "@/components/Underwater";
-import { DepthMeter } from "@/components/DepthMeter";
-import { Tilt } from "@/components/Tilt";
 import { Motion } from "@/components/Motion";
 import { Split } from "@/components/Split";
+import { HeroShowcase } from "@/components/HeroShowcase";
+import { ChatDemo } from "@/components/ChatDemo";
+import { XayacSpin } from "@/components/XayacSpin";
+import { Rail } from "@/components/Rail";
+import { InfoCard } from "@/components/InfoCard";
+import { Ecosystem } from "@/components/Ecosystem";
 
 /* ─────────────────────────── Contenido ─────────────────────────── */
 
 type Product = {
   name: string;
-  kind: "Producto" | "Proyecto propio" | "Caso de estudio";
-  category: string;
-  tagline: string;
-  description: string;
+  href: string;
   url: string;
-  logo?: { src: string; width: string };
-  photo?: string;
-  /** Clases del grid bento */
-  span: string;
+  thumb: string;
+  /** Logo en lugar de foto en la miniatura */
+  logo?: boolean;
+  /** Foto de producto recortada: se muestra completa sobre un brillo del color de la marca */
+  contain?: boolean;
+  accent: string;
+  line: string;
+  ideal: string;
+  isNew?: boolean;
 };
 
-const products: Product[] = [
+const family: Product[] = [
   {
     name: "FleetNautic",
-    kind: "Producto",
-    category: "Operación náutica",
-    tagline: "Charters, tours y flota en un solo lugar.",
-    description:
-      "Reservas, flota, tripulación y finanzas en pesos y dólares para operadoras de yates y experiencias en el mar. Nació de operar Papillon en Los Cabos.",
+    href: "#fleetnautic",
     url: "https://www.fleetnautic.com",
-    photo: "/assets/flota-mar.jpg",
-    span: "lg:col-span-4 lg:row-span-2",
+    thumb: "/assets/fleetnautic/portada.jpg",
+    accent: "#14b8a6",
+    line: "Reservas, flota, tripulación y finanzas en un solo sistema.",
+    ideal: "Operadoras de yates, tours y renta de embarcaciones.",
   },
   {
     name: "QuickTurno",
-    kind: "Producto",
-    category: "Atención al cliente",
-    tagline: "Tu WhatsApp contesta y agenda solo.",
-    description:
-      "Recepcionista por WhatsApp que agenda citas, toma pedidos, manda recordatorios y cobra anticipos las 24 horas.",
+    href: "#quickturno",
     url: "https://www.quickturno.app",
-    logo: { src: "/assets/qt-logo.svg", width: "w-16" },
-    span: "lg:col-span-2",
+    thumb: "/assets/qt-logo.svg",
+    logo: true,
+    accent: "#7c3aed",
+    line: "Recepcionista por WhatsApp que agenda, cobra y recuerda.",
+    ideal: "Barberías, consultorios, spas y restaurantes.",
   },
   {
     name: "Xayac",
-    kind: "Producto",
-    category: "Asistencia y nómina",
-    tagline: "El checador que sí sabe dónde estás.",
-    description:
-      "Kiosko con RFID, huella y cámara, más app con geolocalización. Listo para el registro electrónico de jornada obligatorio.",
+    href: "#xayac",
     url: "https://www.xayac.com",
-    photo: "/assets/checador-pack-kiosko.jpg",
-    span: "lg:col-span-2",
+    thumb: "/assets/xayac/checador-penumbra.webp",
+    contain: true,
+    accent: "#e11d2e",
+    line: "Checador con huella, RFID, cámara y app con ubicación.",
+    ideal: "Empresas con personal en oficina o en campo.",
+    isNew: true,
   },
   {
     name: "Tractio",
-    kind: "Producto",
-    category: "Logística y transporte",
-    tagline: "Rentabilidad real por viaje.",
-    description:
-      "Checklists con foto que abren órdenes de servicio, gastos leídos por OCR y facturas XML ligadas a cada viaje.",
+    href: "#familia",
     url: "https://www.tractio.com.mx",
-    span: "lg:col-span-2",
+    thumb: "/assets/p-camion.jpg",
+    accent: "#3d8bff",
+    line: "Checklists, gastos con OCR y la utilidad real de cada viaje.",
+    ideal: "Transportistas y flotillas de carga.",
   },
   {
     name: "Procura",
-    kind: "Producto",
-    category: "Compras y finanzas",
-    tagline: "De la requisición al pago, sin correos.",
-    description:
-      "Requisiciones, aprobaciones, cotizaciones y facturas del SAT conciliadas con el banco, listas para tu contador.",
+    href: "#familia",
     url: "https://www.procuraos.app",
-    logo: { src: "/assets/procura-icon.svg", width: "w-20" },
-    span: "lg:col-span-2",
+    thumb: "/assets/procura-icon.svg",
+    logo: true,
+    accent: "#f59e0b",
+    line: "De la requisición al pago, con facturas del SAT conciliadas.",
+    ideal: "Áreas de compras, finanzas y almacén.",
   },
   {
     name: "Papillon ERP",
-    kind: "Caso de estudio",
-    category: "Operación náutica",
-    tagline: "28 módulos en producción.",
-    description:
-      "El ERP de una operadora de yates en Los Cabos: reservas, flota, tripulación, mantenimiento y finanzas en un solo sistema.",
+    href: "#familia",
     url: "https://www.papillonyachts.com",
-    logo: { src: "/assets/papillon-icon-white.svg", width: "w-24" },
-    span: "lg:col-span-2",
+    thumb: "/assets/papillon-icon-white.svg",
+    logo: true,
+    accent: "#94a3b8",
+    line: "El ERP de 28 módulos que opera una empresa completa.",
+    ideal: "Caso de estudio: Papillon Yachts, Los Cabos.",
   },
   {
     name: "Cabo Rico",
-    kind: "Proyecto propio",
-    category: "Turismo de lujo",
-    tagline: "Tu península privada.",
-    description:
-      "Concierge de lujo en Los Cabos: yates, villas y vida nocturna reservados en un solo lugar.",
+    href: "#familia",
     url: "https://www.caboricotours.com",
-    photo: "/assets/work-caborico-hero.jpg",
-    span: "lg:col-span-4",
+    thumb: "/assets/work-caborico-hero.jpg",
+    accent: "#eab308",
+    line: "Concierge digital para viajes de lujo a la medida.",
+    ideal: "Turismo premium en Los Cabos.",
   },
 ];
 
-const services = [
-  ["Sistemas de negocio", "ERP, CRM y plataformas que conectan todas las áreas de tu operación."],
-  ["Reservas y pagos", "Agenda, reservas y cobros diseñados alrededor de cómo compran tus clientes."],
-  ["Automatización", "WhatsApp, integraciones y procesos que hoy alguien hace a mano, resueltos solos."],
-  ["Herramientas internas", "Dashboards y paneles que mantienen tu operación bajo control."],
-  ["Modernización y cloud", "Migramos sistemas legacy e instalamos la infraestructura para escalar."],
+const fleetShots = [
+  { src: "/assets/fleetnautic/erp-flota.jpg", label: "Flota", text: "Cada embarcación, su estado y su rentabilidad." },
+  { src: "/assets/fleetnautic/erp-calendario.jpg", label: "Calendario", text: "Todas las salidas del día en una sola vista." },
+  { src: "/assets/fleetnautic/erp-reportes.jpg", label: "Reportes", text: "Ingresos en pesos y dólares, al momento." },
 ];
 
-const steps = [
+const qtPoints = [
+  ["Contesta al instante.", "Aunque te escriban a las 11 de la noche."],
+  ["Cobra anticipos.", "Manda el link de pago y aparta el horario."],
+  ["Confirma un día antes.", "Menos citas perdidas, sin que muevas un dedo."],
+];
+
+const services: { title: string; body: string; icon: React.ReactNode }[] = [
+  { title: "Sistemas de negocio", body: "ERP, CRM y plataformas que conectan ventas, operación y finanzas.", icon: <path d="M4 6h16M4 12h16M4 18h10" /> },
   {
-    n: "01",
-    title: "Entendemos la operación",
-    description:
-      "Antes de escribir código vemos cómo funciona tu negocio, dónde se pierde tiempo y qué procesos necesitan mejorar.",
-    img: "/assets/how-understand.jpg",
+    title: "Reservas y pagos",
+    body: "Agenda, reservas y cobros pensados en cómo compran tus clientes.",
+    icon: (
+      <>
+        <rect x="3" y="5" width="18" height="16" rx="3" />
+        <path d="M3 10h18M8 3v4M16 3v4" />
+      </>
+    ),
+  },
+  { title: "Automatización", body: "WhatsApp, integraciones y procesos que hoy alguien hace a mano.", icon: <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" /> },
+  { title: "Paneles y reportes", body: "Indicadores claros para decidir con datos, no con corazonadas.", icon: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /> },
+  {
+    title: "Apps y hardware",
+    body: "Apps para equipos en campo y kioskos como Xayac, de punta a punta.",
+    icon: (
+      <>
+        <rect x="6" y="2" width="12" height="20" rx="3" />
+        <path d="M11 18h2" />
+      </>
+    ),
+  },
+  { title: "Modernización y nube", body: "Migramos sistemas viejos e instalamos infraestructura que escala.", icon: <path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18H7Z" /> },
+];
+
+const process = [
+  {
+    label: "Entendemos",
+    title: "Primero entendemos tu operación.",
+    image: "/assets/how-understand.jpg",
+    details: [
+      { lead: "Vamos a donde pasa el trabajo.", body: "Vemos cómo opera tu equipo hoy, con qué herramientas y dónde se pierde tiempo o dinero." },
+      { lead: "Priorizamos lo que más pesa.", body: "Empezamos por el proceso que más impacto tiene en tu negocio, no por el más fácil." },
+    ],
   },
   {
-    n: "02",
-    title: "Diseñamos el sistema",
-    description:
-      "Convertimos esos procesos en una arquitectura clara: flujos, interfaces, datos e integraciones.",
-    img: "/assets/how-build.jpg",
+    label: "Diseñamos",
+    title: "Diseñamos antes de programar.",
+    image: "/assets/how-build.jpg",
+    details: [
+      { lead: "Flujos y pantallas claras.", body: "Convertimos tus procesos en flujos, pantallas, datos e integraciones que tu equipo entiende." },
+      { lead: "Lo validas antes de construir.", body: "Revisas el diseño con nosotros y ajustamos antes de escribir una línea de código." },
+    ],
   },
   {
-    n: "03",
-    title: "Construimos y evolucionamos",
-    description:
-      "Lo llevamos a producción y después medimos, mejoramos y agregamos capacidades.",
-    img: "/assets/how-deploy.jpg",
+    label: "Construimos",
+    title: "Avances que puedes usar cada semana.",
+    image: "/assets/how-deploy.jpg",
+    details: [
+      { lead: "Entregas semanales.", body: "Desde la primera semana ves partes del sistema funcionando, no una sorpresa al final." },
+      { lead: "A producción, con tu equipo.", body: "Lanzamos por etapas y acompañamos a tu equipo mientras adopta el sistema." },
+    ],
+  },
+  {
+    label: "Integraciones",
+    title: "Se conecta con lo que ya usas.",
+    image: "/assets/fleetnautic/erp-reportes.jpg",
+    details: [
+      { lead: "Facturación CFDI del SAT.", body: "Emisión, recepción y conciliación de facturas." },
+      { lead: "WhatsApp, pagos y bancos.", body: "Mensajes, cobros con tarjeta y conciliación bancaria en el mismo flujo." },
+      { lead: "Pesos y dólares.", body: "Operación y reportes en las dos monedas." },
+    ],
+  },
+  {
+    label: "Evolucionamos",
+    title: "Y seguimos después del lanzamiento.",
+    image: "/assets/p-studio.jpg",
+    details: [
+      { lead: "Medimos y mejoramos.", body: "Revisamos cómo se usa el sistema y agregamos lo que tu operación vaya necesitando." },
+      { lead: "Infraestructura en la nube.", body: "Respaldos e infraestructura que crece contigo." },
+    ],
+  },
+];
+
+const reasons: { label: string; title: string; body: string; icon: React.ReactNode }[] = [
+  {
+    label: "Experiencia",
+    title: "7 productos propios en operación.",
+    body: "Sabemos lo que pasa después del lanzamiento porque operamos nuestro propio software todos los días.",
+    icon: <path d="M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5M3 18l9 5 9-5" />,
+  },
+  {
+    label: "Escala",
+    title: "28 módulos en un solo ERP.",
+    body: "Papillon Yachts opera toda su empresa en un sistema que construimos.",
+    icon: (
+      <>
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </>
+    ),
+  },
+  {
+    label: "Trato directo",
+    title: "Hablas con quien construye.",
+    body: "Sin intermediarios: tratas directo con los ingenieros que escriben el código.",
+    icon: <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" />,
+  },
+  {
+    label: "Ritmo",
+    title: "Avances cada semana.",
+    body: "Ves el sistema funcionando desde la primera semana.",
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </>
+    ),
+  },
+  {
+    label: "Hecho para México",
+    title: "SAT, pesos, dólares y WhatsApp.",
+    body: "Lo que tu operación necesita en México, desde el primer día.",
+    icon: (
+      <>
+        <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </>
+    ),
   },
 ];
 
 // TODO: agregar el rol de cada integrante.
-const team = [
-  "Axel Leonardo Sandoval Heredia",
-  "Jose Luis De Los Santos Sandoval",
-  "Victor Manuel Aguirre",
-];
+const team = ["Axel Leonardo Sandoval Heredia", "Jose Luis De Los Santos Sandoval", "Victor Manuel Aguirre"];
 
-const manifesto: { t: string; serif?: boolean }[] = [
-  { t: "No construimos demos." },
-  { t: "Construimos" },
-  { t: "sistemas", serif: true },
-  { t: "que operan" },
-  { t: "negocios reales", serif: true },
-  { t: "— en producción, todos los días." },
-];
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Pacífico",
+  url: "https://www.somospacifico.tech",
+  logo: "https://www.somospacifico.tech/brand/logo-mark.png",
+  email: "contacto@somospacifico.tech",
+  description: "Empresa de software en Los Cabos, creadora de FleetNautic, QuickTurno, Xayac, Tractio y Procura.",
+  address: { "@type": "PostalAddress", addressLocality: "Los Cabos", addressRegion: "BCS", addressCountry: "MX" },
+};
 
 /* ─────────────────────────── Piezas ─────────────────────────── */
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
+function Ext({ href, children, color }: { href: string; children: React.ReactNode; color: string }) {
   return (
-    <p className="label flex items-center gap-3 text-haze" data-fade>
-      <span className="h-1.5 w-1.5 rounded-full bg-sky shadow-[0_0_10px_2px_rgba(91,140,255,0.6)]" />
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer noopener"
+      className="inline-block whitespace-nowrap rounded-full px-5 py-2.5 text-[15px] font-medium text-white transition hover:brightness-110"
+      style={{ background: color }}
+    >
       {children}
-    </p>
+    </a>
   );
 }
 
-function ProductCard({ p }: { p: Product }) {
-  const tall = p.span.includes("row-span-2");
+function More({ href, children, color, external }: { href: string; children: React.ReactNode; color?: string; external?: boolean }) {
   return (
-    <Tilt className={`rounded-[28px] ${p.span}`}>
-      <a
-        href={p.url}
-        target="_blank"
-        rel="noreferrer noopener"
-        className="group relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[radial-gradient(120%_90%_at_50%_0%,#12285a_0%,#0a1a3d_40%,#060a14_100%)] p-7 sm:p-9"
-        data-fade
-      >
-        {p.photo ? (
-          <>
-            <Image
-              src={p.photo}
-              alt=""
-              fill
-              sizes={tall ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, 100vw"}
-              className="object-cover transition duration-[1.2s] ease-out group-hover:scale-[1.05]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#04060b] via-[#04060b]/55 to-[#04060b]/10" />
-          </>
-        ) : p.logo ? (
-          <div className="pointer-events-none absolute inset-x-0 top-[16%] flex justify-center">
-            <div className="flex h-36 w-36 items-center justify-center rounded-[32px] border border-white/10 bg-white/[0.04] shadow-[0_30px_80px_-20px_rgba(91,140,255,0.45)] backdrop-blur transition duration-700 group-hover:-translate-y-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.logo.src} alt="" className={`${p.logo.width} h-auto`} />
-            </div>
-          </div>
-        ) : (
-          <span
-            aria-hidden
-            className="serif pointer-events-none absolute -right-4 -top-10 text-[16rem] leading-none text-sky/25 transition duration-700 group-hover:text-sky/40"
-          >
-            {p.name[0]}
-          </span>
-        )}
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+      className="group inline-flex items-center gap-1 whitespace-nowrap text-[15px] text-sky hover:underline hover:underline-offset-4"
+      style={color ? { color } : undefined}
+    >
+      {children}
+      <span aria-hidden className="transition group-hover:translate-x-0.5">›</span>
+    </a>
+  );
+}
 
-        <div className="relative mt-auto">
-          <p className="label text-haze">
-            {p.kind} · {p.category}
+/** Titular de sección al estilo apple.com: a la izquierda, con un enlace opcional a la derecha */
+function Head({ id, title, sub, link }: { id: string; title: React.ReactNode; sub?: string; link?: React.ReactNode }) {
+  return (
+    <div className="wrap flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div className="max-w-3xl">
+        <h2 id={id} className="display t-section" data-fade>
+          {title}
+        </h2>
+        {sub ? (
+          <p className="t-sub mt-4 max-w-2xl text-haze" data-fade>
+            {sub}
           </p>
-          <h3 className={`mt-3 font-semibold tracking-[-0.04em] ${tall ? "text-5xl sm:text-7xl" : "text-4xl"}`}>
-            {p.name}
-          </h3>
-          <p className={`serif mt-2 text-sky ${tall ? "text-3xl" : "text-2xl"}`}>{p.tagline}</p>
-          <p className={`mt-4 text-sm leading-relaxed text-mist/70 ${tall ? "max-w-md" : ""}`}>
-            {p.description}
-          </p>
-          <span className="mt-6 inline-flex items-center gap-2 text-sm text-mist/90">
-            Visitar
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 transition duration-500 group-hover:rotate-45 group-hover:bg-sky">
-              ↗
-            </span>
-          </span>
-        </div>
-      </a>
-    </Tilt>
+        ) : null}
+      </div>
+      {link ? <div className="shrink-0 md:pb-2">{link}</div> : null}
+    </div>
+  );
+}
+
+function Thumb({ p, size }: { p: Product; size: "sm" | "lg" }) {
+  const box = size === "sm" ? "h-14 w-14 rounded-2xl" : "h-full w-full";
+  return (
+    <span className={`relative block overflow-hidden bg-[#16171b] ${box}`}>
+      {p.logo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={p.thumb} alt="" className="absolute inset-0 m-auto h-1/2 w-1/2 object-contain" />
+      ) : (
+        <>
+          {p.contain ? (
+            <span aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(60% 55% at 50% 55%, ${p.accent}55, transparent 70%)` }} />
+          ) : null}
+          <Image
+            src={p.thumb}
+            alt=""
+            fill
+            sizes={size === "sm" ? "56px" : "340px"}
+            className={p.contain ? "object-contain p-[8%]" : "object-cover"}
+          />
+        </>
+      )}
+    </span>
   );
 }
 
@@ -227,250 +329,288 @@ function ProductCard({ p }: { p: Product }) {
 export default function Home() {
   return (
     <div id="top" className="overflow-x-clip bg-ink text-mist">
+      <a
+        href="#contenido"
+        className="sr-only z-[60] rounded-full bg-mist px-5 py-3 text-sm text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Saltar al contenido
+      </a>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Motion />
       <Header />
-      <DepthMeter />
-      <main>
-        {/* ───────── Hero: la superficie ───────── */}
-        <section
-          data-hero
-          data-zone="Superficie"
-          className="relative isolate flex h-[100svh] min-h-[680px] items-end overflow-hidden bg-[radial-gradient(ellipse_75%_85%_at_78%_45%,#12285a_0%,#0a1a3d_42%,#04060b_100%)] px-5 pb-12 sm:px-8 sm:pb-16"
-        >
-          <div data-hero-orb className="absolute inset-0 -z-10">
-            <Orb className="absolute -right-[45%] top-[38%] h-[80%] w-[190%] -translate-y-1/2 opacity-70 sm:-right-[10%] sm:top-1/2 sm:h-[118%] sm:w-[70%] sm:opacity-95" />
-          </div>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-ink to-transparent" />
+      <main id="contenido">
+        {/* ───────── Hero ───────── */}
+        <section className="relative isolate overflow-hidden pb-24 pt-28 sm:pb-32 sm:pt-32" aria-labelledby="hero-t">
+          <div
+            aria-hidden
+            className="absolute inset-x-0 top-0 -z-10 h-[800px] bg-[radial-gradient(55%_45%_at_50%_0%,rgba(61,139,255,0.18)_0%,rgba(61,139,255,0.04)_45%,transparent_75%)]"
+          />
 
-          <div data-hero-copy className="w-full">
-            <p className="hero-fade label mb-8 flex items-center gap-3 text-haze" style={{ animationDelay: "0.2s" }}>
-              <span className="h-1.5 w-1.5 rounded-full bg-sky shadow-[0_0_10px_2px_rgba(91,140,255,0.6)]" />
-              Pacífico · Consultoría de software · Los Cabos
-            </p>
-            <h1 className="display max-w-[13ch] text-[15vw] sm:text-[9vw] lg:text-[7.6vw]">
-              <Split parts={["Calma en la superficie."]} heroIndexStart={0} />
-              <br />
-              <Split parts={["Potencia", { t: "debajo.", serif: true }]} heroIndexStart={4} />
-            </h1>
-            <div className="hero-fade mt-10 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-              <p className="max-w-md text-lg leading-relaxed text-mist/75">
-                Diseñamos y construimos el software que mueve negocios reales:
-                flotas, reservas, compras y equipos en campo.
-              </p>
-              <div className="flex items-center gap-3">
-                <a
-                  href="#productos"
-                  className="rounded-full bg-mist px-6 py-3 text-sm font-medium text-ink transition hover:bg-white"
-                >
-                  Ver productos
-                </a>
-                <a
-                  href="#contacto"
-                  className="rounded-full border border-white/25 px-6 py-3 text-sm text-mist transition hover:border-sky hover:text-sky"
-                >
-                  Hablemos
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ───────── La costa ───────── */}
-        <section data-zone="Costa" className="relative h-[110svh] min-h-[640px] overflow-hidden bg-ink">
-          <div className="absolute inset-[-10%_0]" data-parallax="7">
-            <Image src="/assets/hf-coast.jpg" alt="Costa del Pacífico en Baja California al anochecer" fill sizes="100vw" className="object-cover" />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-ink via-transparent to-ink" />
-          <div className="relative mx-auto flex h-full max-w-6xl flex-col items-center justify-center px-5 text-center sm:px-8">
-            <Eyebrow>Desde Los Cabos</Eyebrow>
-            <h2 className="display mt-6 text-[11vw] sm:text-[6.4vw]" data-split>
-              <Split parts={["Nacimos frente al", { t: "Pacífico.", serif: true }]} />
-            </h2>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-mist/80" data-fade>
-              Construyendo software para negocios que no pueden darse el lujo
-              de detenerse: operadoras de yates, transporte, consultorios y
-              equipos en campo.
-            </p>
-          </div>
-        </section>
-
-        {/* ───────── Manifiesto: bajo el agua ───────── */}
-        <section
-          data-manifesto
-          data-zone="Bajo el agua"
-          className="relative isolate flex h-[100svh] flex-col items-center justify-center overflow-hidden px-5 sm:px-8"
-        >
-          <Underwater className="absolute inset-0 -z-10" intensity={1} particles={700} />
-          <p className="label mb-10 text-haze">Manifiesto</p>
-          <p className="max-w-6xl text-center text-[8.5vw] font-medium leading-[1.02] tracking-[-0.035em] sm:text-[5.6vw] lg:text-[4.6vw]">
-            {manifesto.flatMap((part, pi) =>
-              part.t.split(" ").map((w, wi) => (
-                <span key={`${pi}-${wi}`} className={`mf-word ${part.serif ? "serif text-sky" : ""}`}>
-                  {w}{" "}
-                </span>
-              )),
-            )}
-          </p>
-        </section>
-
-        {/* ───────── Productos ───────── */}
-        <section
-          id="productos"
-          data-zone="Productos"
-          className="relative bg-[linear-gradient(180deg,#071027_0%,#04060b_30%)] px-5 py-28 sm:px-8 sm:py-40"
-        >
-          <div className="mx-auto max-w-[1400px]">
-            <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-              <div>
-                <Eyebrow>Productos · 07</Eyebrow>
-                <h2 className="display mt-6 text-[12vw] sm:text-[7vw]" data-split>
-                  <Split parts={["Siete productos."]} />
-                  <br />
-                  <Split parts={[{ t: "Un mismo océano.", serif: true }]} />
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm leading-relaxed text-haze" data-fade>
-                Empezamos con el ERP de Papillon. De operarlo nació FleetNautic,
-                y Xayac hoy registra la asistencia de su tripulación. Cada
-                producto sale de un problema real.
-              </p>
-            </div>
-
-            <div className="mt-16 grid auto-rows-[minmax(420px,auto)] gap-4 sm:mt-24 lg:grid-cols-6">
-              {products.map((p) => (
-                <ProductCard key={p.name} p={p} />
+          {/* Tira de productos, como la de apple.com/iphone */}
+          <nav aria-label="Nuestros productos" className="hero-fade" style={{ animationDelay: "0.05s" }}>
+            <ul className="carousel flex gap-6 overflow-x-auto pb-2 sm:gap-9 [&>li:first-child]:ml-auto [&>li:last-child]:mr-auto">
+              {family.map((p) => (
+                <li key={p.name} className="shrink-0">
+                  <a href={p.href} className="group flex w-[72px] flex-col items-center gap-2 text-center">
+                    <span className="transition duration-300 group-hover:-translate-y-0.5">
+                      <Thumb p={p} size="sm" />
+                    </span>
+                    <span className="text-xs text-mist/80 group-hover:text-mist">{p.name}</span>
+                    {p.isNew ? <span className="-mt-1.5 text-[10px] font-semibold" style={{ color: p.accent }}>Nuevo</span> : null}
+                  </a>
+                </li>
               ))}
+              <li className="shrink-0">
+                <a href="#familia" className="group flex w-[72px] flex-col items-center gap-2 text-center">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#16171b] text-xl text-mist/70 transition group-hover:-translate-y-0.5 group-hover:text-mist">
+                    ⇄
+                  </span>
+                  <span className="text-xs text-mist/80 group-hover:text-mist">Comparar</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <div className="wrap mt-16 text-center sm:mt-20">
+            <h1 id="hero-t" className="display t-hero mx-auto">
+              <Split parts={["Hacemos el software"]} heroIndexStart={0} />
+              <br />
+              <Split parts={["que opera", { t: "negocios reales.", accent: true }]} heroIndexStart={3} />
+            </h1>
+            <p className="hero-fade t-sub mx-auto mt-6 max-w-2xl text-haze" style={{ animationDelay: "0.55s" }}>
+              Somos el equipo detrás de FleetNautic, QuickTurno y Xayac. Creamos
+              productos y sistemas a la medida desde Los Cabos.
+            </p>
+            <div className="hero-fade mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" style={{ animationDelay: "0.7s" }}>
+              <a href="#contacto" className="rounded-full bg-sky px-6 py-3 text-[17px] font-medium text-white transition hover:bg-[#5c9dff]">
+                Agenda una llamada
+              </a>
+              <More href="#familia">Conoce los productos</More>
+            </div>
+            <div className="hero-fade mt-14 sm:mt-16" style={{ animationDelay: "0.85s" }}>
+              <HeroShowcase />
             </div>
           </div>
         </section>
 
-        {/* ───────── Bioluminiscencia: hecho para producción ───────── */}
-        <section data-zone="Profundidad" className="relative h-[95svh] min-h-[600px] overflow-hidden bg-ink">
-          <div className="absolute inset-[-10%_0]" data-parallax="6">
-            <Image src="/assets/hf-biolum.jpg" alt="" fill sizes="100vw" className="object-cover" />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/20 to-ink" />
-          <div className="relative flex h-full flex-col justify-end px-5 pb-16 sm:px-8">
-            <h2 className="display text-[13vw] sm:text-[8vw]" data-split>
-              <Split parts={["Hecho para", { t: "producción.", serif: true }]} />
-            </h2>
-            <p className="mt-6 max-w-xl text-mist/85" data-fade>
-              Infraestructura, seguridad, datos e integraciones forman parte del
-              sistema desde el día uno. No entregamos código: entregamos
-              software que se usa todos los días.
-            </p>
-          </div>
-        </section>
-
-        {/* ───────── Servicios ───────── */}
-        <section id="servicios" data-zone="Servicios" className="relative bg-ink px-5 py-28 sm:px-8 sm:py-40">
-          <div className="mx-auto max-w-[1400px]">
-            <Eyebrow>Servicios</Eyebrow>
-            <h2 className="display mt-6 text-[12vw] sm:text-[7vw]" data-split>
-              <Split parts={["Lo que", { t: "construimos.", serif: true }]} />
-            </h2>
-            <ul className="mt-16 grid gap-4 sm:mt-24 md:grid-cols-2 lg:grid-cols-3">
-              {services.map(([title, description], i) => (
-                <li
-                  key={title}
-                  className="group relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[28px] border border-white/10 bg-[linear-gradient(160deg,#0d1b3f_0%,#070c19_70%)] p-8 transition duration-500 hover:border-sky/50"
-                  data-fade
-                >
-                  <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-sky/0 blur-3xl transition duration-700 group-hover:bg-sky/25" />
-                  <span className="label text-haze">0{i + 1}</span>
-                  <div className="relative">
-                    <h3 className="text-3xl font-semibold tracking-[-0.035em]">{title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-haze">{description}</p>
+        {/* ───────── FleetNautic ───────── */}
+        <section id="fleetnautic" className="scroll-mt-20" aria-labelledby="fleet-t">
+          <div className="wrap">
+            <div className="relative isolate overflow-hidden rounded-[32px]" data-fade>
+              <Image src="/assets/fleetnautic/portada.jpg" alt="Embarcación de pesca deportiva navegando al atardecer" fill sizes="(min-width: 1296px) 1200px, 100vw" className="-z-10 object-cover" />
+              <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/45 to-black/10" />
+              <div className="flex min-h-[560px] flex-col justify-end p-8 sm:min-h-[640px] sm:p-14">
+                <p className="label text-[#2dd4bf]">FleetNautic</p>
+                <h2 id="fleet-t" className="display mt-3 max-w-[14ch] text-[clamp(2.5rem,5.5vw,4.75rem)]">
+                  Tu operación náutica, bajo control.
+                </h2>
+                <p className="t-sub mt-4 max-w-lg text-mist/85">Reservas, flota, tripulación y finanzas en pesos y dólares, en un solo sistema.</p>
+                <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <Ext href="https://www.fleetnautic.com" color="#0d9488">
+                    Más información
+                  </Ext>
+                  <More href="#contacto" color="#5eead4">
+                    Agenda una demostración
+                  </More>
+                </div>
+              </div>
+            </div>
+            <ul className="mt-5 grid gap-5 md:grid-cols-3">
+              {fleetShots.map((s) => (
+                <li key={s.label} className="overflow-hidden rounded-[24px] bg-card" data-fade>
+                  <div className="relative aspect-[4/3]">
+                    <Image src={s.src} alt={`FleetNautic: ${s.label.toLowerCase()} en uso`} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
+                  </div>
+                  <div className="p-6">
+                    <p className="text-sm font-semibold text-[#2dd4bf]">{s.label}</p>
+                    <p className="mt-1 text-[17px] text-mist/85">{s.text}</p>
                   </div>
                 </li>
               ))}
-              <li data-fade>
-                <a
-                  href="#contacto"
-                  className="group flex h-full min-h-[260px] flex-col justify-between rounded-[28px] bg-sky p-8 text-white transition hover:bg-[#6f9aff]"
-                >
-                  <span className="label text-white/80">¿Algo distinto?</span>
-                  <span className="flex items-end justify-between gap-6">
-                    <span className="text-3xl font-semibold tracking-[-0.035em]">
-                      Si tu operación lo necesita, lo <span className="serif">diseñamos.</span>
-                    </span>
-                    <span className="text-3xl transition group-hover:rotate-45">↗</span>
-                  </span>
-                </a>
-              </li>
             </ul>
           </div>
         </section>
 
-        {/* ───────── Quiénes somos ───────── */}
-        <section
-          id="nosotros"
-          data-zone="Nosotros"
-          className="relative bg-[linear-gradient(180deg,#04060b_0%,#0a1a3d_100%)] px-5 py-28 sm:px-8 sm:py-40"
-        >
-          <div className="mx-auto max-w-[1400px]">
-            <Eyebrow>Quiénes somos</Eyebrow>
-            <h2 className="display mt-6 max-w-[15ch] text-[11vw] sm:text-[6.4vw]" data-split>
-              <Split parts={["Tres personas.", "Siete productos.", { t: "Cero intermediarios.", serif: true }]} />
-            </h2>
-
-            <div className="mt-20 grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-              <div data-reveal className="relative aspect-[16/11] overflow-hidden rounded-[28px] bg-ink">
-                <Image
-                  src="/assets/hf-wave.jpg"
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 55vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex flex-col justify-between gap-14">
-                <div className="space-y-6 text-xl leading-relaxed text-mist/85 sm:text-2xl" data-fade>
-                  <p>
-                    Hablas con quien escribe el código y toma las decisiones.
-                    Sin capas, sin juntas de más.
-                  </p>
-                  <p className="text-haze">
-                    También operamos nuestros propios productos. Eso nos obliga a
-                    pensar como dueños: en costos, en soporte y en lo que pasa
-                    después del lanzamiento.
-                  </p>
+        {/* ───────── QuickTurno ───────── */}
+        <section id="quickturno" className="scroll-mt-20 py-5" aria-labelledby="qt-t">
+          <div className="wrap">
+            <div className="relative isolate overflow-hidden rounded-[32px] bg-[#0c0a14] p-8 ring-1 ring-[#7c3aed]/20 sm:p-14">
+              <div aria-hidden className="absolute -left-40 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-[#7c3aed]/25 blur-[120px]" />
+              <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+                <div>
+                  <p className="label text-[#a78bfa]">QuickTurno</p>
+                  <h2 id="qt-t" className="display mt-3 text-[clamp(2.5rem,5vw,4.25rem)]">
+                    Tu WhatsApp contesta y agenda solo.
+                  </h2>
+                  <p className="t-sub mt-4 max-w-md text-mist/80">Una recepcionista que trabaja las 24 horas. Elige un giro y mírala atender.</p>
+                  <ul className="mt-8 space-y-4">
+                    {qtPoints.map(([a, b]) => (
+                      <li key={a} className="flex gap-3 text-[17px] text-haze">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#a78bfa]" />
+                        <span>
+                          <strong className="font-semibold text-mist">{a}</strong> {b}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <Ext href="https://www.quickturno.app" color="#7c3aed">
+                      Más información
+                    </Ext>
+                    <More href="#contacto" color="#c4b5fd">
+                      Agenda una demostración
+                    </More>
+                  </div>
                 </div>
-
-                <dl className="grid grid-cols-3 gap-4 border-t border-white/15 pt-8">
-                  {[
-                    [7, "productos en operación"],
-                    [28, "módulos en un solo ERP"],
-                    [3, "personas, de la idea a producción"],
-                  ].map(([v, l]) => (
-                    <div key={l}>
-                      <dt className="display text-5xl tabular-nums sm:text-7xl" data-count={v} data-pad="2">
-                        {String(v).padStart(2, "0")}
-                      </dt>
-                      <dd className="label mt-3 pr-2 text-haze">{l}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <ChatDemo />
               </div>
             </div>
+          </div>
+        </section>
 
-            <ul className="mt-24 grid gap-4 md:grid-cols-3">
-              {team.map((name, i) => {
-                const parts = name.split(" ");
+        {/* ───────── Xayac ───────── */}
+        <section id="xayac" aria-label="Xayac" className="mt-24 bg-black sm:mt-32">
+          <XayacSpin />
+        </section>
+
+        {/* ───────── Conoce la familia ───────── */}
+        <section id="familia" className="scroll-mt-16 py-28 sm:py-36" aria-labelledby="familia-t">
+          <Head id="familia-t" title="Conoce la familia." link={<More href="#contacto">¿Cuál es para ti? Te ayudamos</More>} />
+          <div className="mt-12" data-fade>
+            <Rail label="Productos de Pacífico">
+              {family.map((p) => (
+                <li key={p.name} className="w-[78vw] shrink-0 snap-start sm:w-[320px]">
+                  <article className="flex h-full flex-col rounded-[28px] bg-card p-3">
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-[22px]">
+                      <Thumb p={p} size="lg" />
+                    </div>
+                    <div className="flex flex-1 flex-col px-5 pb-6 pt-6">
+                      <span className="h-1 w-8 rounded-full" style={{ background: p.accent }} aria-hidden />
+                      {p.isNew ? (
+                        <p className="mt-4 text-xs font-semibold" style={{ color: p.accent }}>
+                          Nuevo
+                        </p>
+                      ) : null}
+                      <h3 className={`${p.isNew ? "mt-1" : "mt-4"} text-[26px] font-semibold tracking-[-0.02em]`}>{p.name}</h3>
+                      <p className="mt-2 text-[17px] leading-snug text-mist/85">{p.line}</p>
+                      <p className="mt-4 text-sm leading-relaxed text-haze">
+                        <span className="text-mist/70">Ideal para:</span> {p.ideal}
+                      </p>
+                      <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-7">
+                        <Ext href={p.url} color={p.accent === "#94a3b8" || p.accent === "#eab308" || p.accent === "#f59e0b" ? "#3d8bff" : p.accent}>
+                          Más información
+                        </Ext>
+                        <More href="#contacto">Demo</More>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </Rail>
+          </div>
+        </section>
+
+        {/* ───────── Todo se conecta ───────── */}
+        <section className="pb-28 sm:pb-36" aria-labelledby="conecta-t">
+          <Head
+            id="conecta-t"
+            title={<>Todo se conecta. <span className="text-haze">Tu operación, en un solo flujo.</span></>}
+          />
+          <div className="wrap mt-12" data-fade>
+            <Ecosystem />
+          </div>
+        </section>
+
+        {/* ───────── Soluciones ───────── */}
+        <section id="servicios" className="border-t border-white/[0.07] py-28 sm:py-36" aria-labelledby="servicios-t">
+          <Head
+            id="servicios-t"
+            title={<>Soluciones a la medida. <span className="text-haze">Si tu operación lo necesita, lo construimos.</span></>}
+          />
+          <div className="wrap mt-12">
+            <div className="grid gap-px overflow-hidden rounded-[28px] bg-white/[0.07] sm:grid-cols-2 lg:grid-cols-3">
+              {services.map((s) => (
+                <div key={s.title} className="bg-ink p-8 sm:p-10" data-fade>
+                  <svg viewBox="0 0 24 24" className="h-7 w-7 text-sky" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    {s.icon}
+                  </svg>
+                  <h3 className="mt-6 text-xl font-semibold tracking-[-0.015em]">{s.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-haze">{s.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ───────── Cómo trabajamos ───────── */}
+        <section id="proceso" className="scroll-mt-16 pb-28 sm:pb-36" aria-labelledby="proceso-t">
+          <Head id="proceso-t" title="Descubre cómo trabajamos." />
+          <div className="mt-12" data-fade>
+            <Rail label="Cómo trabajamos">
+              {process.map((p) => (
+                <InfoCard key={p.label} label={p.label} title={p.title} image={p.image} details={p.details} />
+              ))}
+            </Rail>
+          </div>
+        </section>
+
+        {/* ───────── Por qué Pacífico ───────── */}
+        <section className="border-t border-white/[0.07] py-28 sm:py-36" aria-labelledby="porque-t">
+          <Head id="porque-t" title={<>Por qué Pacífico es la mejor forma de <span className="text-haze">construir tu software.</span></>} />
+          <div className="mt-12" data-fade>
+            <Rail label="Por qué Pacífico">
+              {reasons.map((r) => (
+                <li key={r.title} className="w-[78vw] shrink-0 snap-start sm:w-[330px]">
+                  <div className="flex h-full min-h-[280px] flex-col rounded-[28px] bg-card p-8">
+                    <svg viewBox="0 0 24 24" className="h-8 w-8 text-sky" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      {r.icon}
+                    </svg>
+                    <p className="mt-6 text-xs font-semibold text-haze">{r.label}</p>
+                    <h3 className="mt-1 text-[24px] font-semibold leading-tight tracking-[-0.02em]">{r.title}</h3>
+                    <p className="mt-3 text-[15px] leading-relaxed text-haze">{r.body}</p>
+                  </div>
+                </li>
+              ))}
+            </Rail>
+          </div>
+        </section>
+
+        {/* ───────── Nosotros ───────── */}
+        <section id="nosotros" className="pb-28 sm:pb-36" aria-labelledby="nosotros-t">
+          <div className="wrap">
+            <div className="relative isolate overflow-hidden rounded-[32px]" data-fade>
+              <div className="relative aspect-[4/5] sm:aspect-[21/9]">
+                <Image src="/assets/p-studio.jpg" alt="Estudio de trabajo con vista a las montañas de Los Cabos" fill sizes="(min-width: 1296px) 1200px, 100vw" className="object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+              </div>
+              <div className="absolute inset-x-0 bottom-0 p-8 sm:p-14">
+                <p className="label text-sky">Nosotros</p>
+                <h2 id="nosotros-t" className="display t-section mt-3 max-w-[16ch]">
+                  Un equipo pequeño. Resultados grandes.
+                </h2>
+                <p className="t-sub mt-4 max-w-2xl text-mist/80">
+                  Nacimos en Los Cabos construyendo software para negocios que no pueden
+                  detenerse. Operamos nuestros propios productos, así que pensamos como dueños.
+                </p>
+              </div>
+            </div>
+            <ul className="mt-5 grid gap-5 md:grid-cols-3">
+              {team.map((name) => {
+                const initials = name
+                  .split(" ")
+                  .filter((w) => w.length > 2)
+                  .slice(0, 2)
+                  .map((w) => w[0])
+                  .join("");
                 return (
-                  <li
-                    key={name}
-                    className="rounded-[28px] border border-white/10 bg-white/[0.03] p-8 backdrop-blur"
-                    data-fade
-                  >
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,#5b8cff,#12285a)] text-lg font-semibold">
-                      {parts[0][0]}
-                      {parts.at(-1)?.[0]}
+                  <li key={name} className="flex items-center gap-4 rounded-[24px] bg-card p-5" data-fade>
+                    <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sky/15 text-sm font-semibold text-sky">
+                      {initials}
                     </span>
-                    <p className="mt-10 text-2xl font-semibold leading-tight tracking-[-0.03em]">
-                      {parts.slice(0, -1).join(" ")} <span className="serif text-sky">{parts.at(-1)}</span>
-                    </p>
-                    <p className="label mt-3 text-haze">Equipo Pacífico · 0{i + 1}</p>
+                    <span>
+                      <span className="block text-[17px] font-medium leading-snug">{name}</span>
+                      <span className="block text-sm text-haze">Equipo Pacífico</span>
+                    </span>
                   </li>
                 );
               })}
@@ -478,66 +618,29 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ───────── Proceso ───────── */}
-        <section id="proceso" data-zone="Proceso" className="relative bg-navy px-5 py-28 sm:px-8 sm:py-40">
-          <div className="mx-auto max-w-[1400px]">
-            <Eyebrow>Proceso</Eyebrow>
-            <h2 className="display mt-6 text-[11vw] sm:text-[6.4vw]" data-split>
-              <Split parts={["De problema", "a", { t: "producción.", serif: true }]} />
-            </h2>
-            <div className="relative mt-20">
-              <div className="absolute left-0 right-0 top-0 hidden h-px bg-white/10 md:block" />
-              <div
-                data-draw
-                className="absolute left-0 right-0 top-0 hidden h-px origin-left bg-gradient-to-r from-sky via-sky to-sky/0 shadow-[0_0_12px_rgba(91,140,255,0.8)] md:block"
-              />
-              <div className="grid gap-14 md:grid-cols-3 md:gap-6 md:pt-10">
-                {steps.map((s) => (
-                  <article key={s.n} className="flex flex-col">
-                    <div data-reveal className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-ink-2">
-                      <Image src={s.img} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-                    </div>
-                    <div data-fade>
-                      <p className="serif mt-6 text-5xl text-sky">{s.n}</p>
-                      <h3 className="mt-3 text-2xl font-semibold tracking-tight">{s.title}</h3>
-                      <p className="mt-3 text-sm leading-relaxed text-haze">{s.description}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ───────── Contacto: el fondo ───────── */}
-        <section
-          id="contacto"
-          data-zone="Fondo"
-          className="relative isolate overflow-hidden px-5 py-32 sm:px-8 sm:py-48"
-        >
-          <Underwater className="absolute inset-0 -z-10" intensity={0.55} particles={500} />
-          <div className="mx-auto max-w-[1400px]">
-            <Eyebrow>Contacto</Eyebrow>
-            <h2 className="display mt-6 text-[12vw] sm:text-[7.6vw]" data-split>
-              <Split parts={["¿Tu operación debería"]} />
-              <br />
-              <Split parts={[{ t: "funcionar mejor?", serif: true }]} />
-            </h2>
-            <div className="mt-16 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-              <p className="max-w-md text-lg leading-relaxed text-haze" data-fade>
-                Cuéntanos cómo funciona tu negocio y qué te está frenando.
-                Diseñemos juntos el sistema que tu operación necesita.
+        {/* ───────── Contacto ───────── */}
+        <section id="contacto" className="pb-28 sm:pb-36" aria-labelledby="contacto-t">
+          <div className="wrap">
+            <div className="relative isolate overflow-hidden rounded-[36px] bg-card px-6 py-24 text-center sm:py-32">
+              <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_50%_100%,rgba(61,139,255,0.28)_0%,transparent_70%)]" />
+              <h2 id="contacto-t" className="display t-section mx-auto max-w-[16ch]" data-fade>
+                Hablemos de tu operación.
+              </h2>
+              <p className="t-sub mx-auto mt-5 max-w-xl text-haze" data-fade>
+                Cuéntanos cómo funciona tu negocio y qué te está frenando. Te proponemos el
+                sistema que necesitas.
               </p>
-              <a
-                href="mailto:contacto@somospacifico.tech"
-                className="group inline-flex items-center gap-4 rounded-full bg-mist py-3 pl-7 pr-3 text-ink transition hover:gap-6"
-                data-fade
-              >
-                <span className="text-base sm:text-lg">contacto@somospacifico.tech</span>
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sky text-white transition group-hover:rotate-45">
-                  ↗
-                </span>
-              </a>
+              <div className="mt-10 flex flex-col items-center gap-5" data-fade>
+                <a
+                  href="mailto:contacto@somospacifico.tech"
+                  className="rounded-full bg-sky px-8 py-3.5 text-[17px] font-medium text-white transition hover:bg-[#5c9dff]"
+                >
+                  Escríbenos
+                </a>
+                <a href="mailto:contacto@somospacifico.tech" className="text-[15px] text-haze transition hover:text-mist">
+                  contacto@somospacifico.tech
+                </a>
+              </div>
             </div>
           </div>
         </section>

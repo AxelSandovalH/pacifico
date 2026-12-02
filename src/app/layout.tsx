@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter_Tight, Instrument_Serif, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -19,9 +19,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const title = "Pacífico Software Consultancy";
+const title = "Pacífico — Software a la medida para negocios reales";
 const description =
-  "Diseñamos y construimos software a la medida para empresas que necesitan moverse rápido sin sacrificar calidad.";
+  "Consultoría de software en Los Cabos. Diseñamos y construimos los sistemas que operan flotas, reservas, compras y equipos en campo.";
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.somospacifico.tech"),
@@ -30,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    siteName: title,
+    siteName: "Pacífico",
     type: "website",
     locale: "es_MX",
     url: "https://www.somospacifico.tech",

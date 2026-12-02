@@ -11,7 +11,7 @@ import Lenis from "lenis";
  * - [data-split]: las palabras suben desde abajo al entrar en pantalla
  * - [data-reveal]: la imagen se revela con una cortina
  * - [data-fade]: aparece con un leve desplazamiento
- * - [data-manifesto]: la sección se fija y sus palabras se encienden con el scroll
+ * - [data-rise]: la ventana del producto se endereza con el scroll
  * Con "reducir movimiento" activado no se anima nada.
  */
 export function Motion() {
@@ -114,32 +114,20 @@ export function Motion() {
         );
       });
 
-      // El hero se hunde al empezar a bajar
-      const hero = document.querySelector<HTMLElement>("[data-hero]");
-      if (hero) {
-        const st = { trigger: hero, start: "top top", end: "bottom top", scrub: true };
-        const orb = hero.querySelector("[data-hero-orb]");
-        const copy = hero.querySelector("[data-hero-copy]");
-        if (orb) gsap.to(orb, { yPercent: 18, scale: 0.82, opacity: 0.35, ease: "none", scrollTrigger: st });
-        if (copy) gsap.to(copy, { y: -80, opacity: 0, ease: "none", scrollTrigger: st });
-      }
-
-      const manifesto = document.querySelector<HTMLElement>("[data-manifesto]");
-      if (manifesto) {
-        const words = manifesto.querySelectorAll<HTMLElement>(".mf-word");
-        gsap.to(words, {
-          opacity: 1,
-          stagger: 0.5,
-          ease: "none",
-          scrollTrigger: {
-            trigger: manifesto,
-            start: "top top",
-            end: "+=170%",
-            scrub: 0.6,
-            pin: true,
+      // La ventana del hero se endereza al bajar, como en las presentaciones de Apple
+      gsap.utils.toArray<HTMLElement>("[data-rise]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { rotateX: 18, scale: 0.92, y: 40 },
+          {
+            rotateX: 0,
+            scale: 1,
+            y: 0,
+            ease: "none",
+            scrollTrigger: { trigger: el, start: "top 95%", end: "top 25%", scrub: true },
           },
-        });
-      }
+        );
+      });
     });
 
     return () => {

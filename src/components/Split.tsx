@@ -1,8 +1,8 @@
 /**
  * Divide un titular en palabras para animarlas (ver Motion y .hero-word).
- * Cada parte puede ir en la serif itálica para resaltar una idea.
+ * Cada parte puede ir en azul (accent) o en gris (muted) para marcar jerarquía.
  */
-export type Part = string | { t: string; serif?: boolean; muted?: boolean };
+export type Part = string | { t: string; accent?: boolean; muted?: boolean };
 
 export function Split({
   parts,
@@ -17,7 +17,7 @@ export function Split({
     <>
       {parts.flatMap((part, pi) => {
         const text = typeof part === "string" ? part : part.t;
-        const serif = typeof part !== "string" && part.serif;
+        const accent = typeof part !== "string" && part.accent;
         const muted = typeof part !== "string" && part.muted;
         return text
           .split(" ")
@@ -31,7 +31,7 @@ export function Split({
               >
                 <span
                   className={`w-in inline-block ${heroIndexStart !== undefined ? "hero-word" : ""} ${
-                    serif ? "serif text-sky" : ""
+                    accent ? "text-sky" : ""
                   } ${muted ? "text-haze" : ""}`}
                   style={delay}
                 >
