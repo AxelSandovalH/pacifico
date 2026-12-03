@@ -56,7 +56,7 @@ export function XayacKiosk() {
   }, []);
 
   return (
-    <div ref={root} className="relative overflow-hidden py-24 sm:py-32">
+    <div ref={root} className="relative overflow-hidden py-16 sm:py-24">
       <div
         aria-hidden
         className="absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-y-1/2 rounded-full bg-[#e11d2e]/25 blur-[120px] md:left-[62%]"
@@ -85,7 +85,7 @@ export function XayacKiosk() {
             Conocer Xayac
           </a>
         </div>
-        <div ref={box} className="relative mx-auto aspect-[1100/1359] w-[min(100%,300px)] sm:w-[min(100%,420px)] md:w-[min(100%,500px)]" data-fade>
+        <div ref={box} className="relative mx-auto aspect-[1100/1359] w-[min(100%,300px)] sm:w-[min(100%,400px)] md:w-[min(100%,440px)]" data-fade>
           <div aria-hidden className="pointer-events-none absolute left-0 top-0 h-[1359px] w-[1100px] origin-top-left" style={{ transform: `scale(${scale})` }}>
             <div className="absolute left-0 top-0 h-[1080px] w-[1920px] origin-top-left bg-black" style={{ transform: SCREEN }}>
               <video ref={video} src="/assets/xayac/reconocimiento.mp4" muted loop playsInline preload="none" className="h-full w-full object-cover" />

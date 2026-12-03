@@ -224,7 +224,7 @@ export default function Home() {
       <Header />
       <main id="contenido">
         {/* ───────── Hero ───────── */}
-        <section className="relative isolate overflow-hidden pb-16 pt-28 sm:pb-20 sm:pt-32" aria-labelledby="hero-t">
+        <section className="relative isolate overflow-hidden pb-16 pt-24 sm:pb-20 sm:pt-28" aria-labelledby="hero-t">
           <div
             aria-hidden
             className="absolute inset-x-0 top-0 -z-10 h-[800px] bg-[radial-gradient(55%_45%_at_50%_0%,rgba(61,139,255,0.18)_0%,rgba(61,139,255,0.04)_45%,transparent_75%)]"
@@ -247,14 +247,14 @@ export default function Home() {
               </a>
               <More href="#fleetnautic">Conoce los productos</More>
             </div>
-            <div className="hero-fade mt-14 sm:mt-16" style={{ animationDelay: "0.85s" }}>
+            <div className="hero-fade mt-10 sm:mt-12" style={{ animationDelay: "0.85s" }}>
               <HeroShowcase />
             </div>
           </div>
         </section>
 
         {/* ───────── Caso real (datos del repositorio de Papillon ERP) ───────── */}
-        <section className="pb-24 sm:pb-32" aria-labelledby="caso-t">
+        <section className="pb-16 sm:pb-24" aria-labelledby="caso-t">
           <div className="wrap grid grid-cols-3 gap-x-4 gap-y-8 border-y border-white/[0.08] py-10 sm:py-12 md:grid-cols-4 md:gap-8" data-fade>
             <div className="col-span-3 md:col-span-1">
               <p className="label text-sky">Caso real</p>
@@ -281,7 +281,7 @@ export default function Home() {
             <div className="relative isolate overflow-hidden rounded-[28px]" data-fade>
               <Image src="/assets/fleetnautic/portada.jpg" alt="Embarcación de pesca deportiva navegando al atardecer" fill sizes="(min-width: 1296px) 1200px, 100vw" className="-z-10 object-cover" />
               <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/45 to-black/10" />
-              <div className="flex min-h-[560px] flex-col justify-end p-8 sm:min-h-[640px] sm:p-14">
+              <div className="flex min-h-[460px] flex-col justify-end p-8 sm:min-h-[520px] sm:p-14">
                 <p className="label text-[#2dd4bf]">FleetNautic</p>
                 <h2 id="fleet-t" className="display t-section mt-3 max-w-[14ch]">
                   Tu operación náutica, bajo control.
@@ -300,7 +300,7 @@ export default function Home() {
             <ul className="mt-5 grid gap-5 md:grid-cols-3">
               {fleetShots.map((s) => (
                 <li key={s.label} className="overflow-hidden rounded-[20px] bg-card" data-fade>
-                  <div className="relative aspect-[4/3]">
+                  <div className="relative aspect-[16/10]">
                     <Image src={s.src} alt={s.alt} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
                   </div>
                   <div className="p-6">
@@ -356,12 +356,12 @@ export default function Home() {
         </section>
 
         {/* ───────── Tractio ───────── */}
-        <section id="tractio" className="scroll-mt-20 pt-24 sm:pt-32" aria-labelledby="tractio-t">
+        <section id="tractio" className="scroll-mt-20 pt-4 sm:pt-0" aria-labelledby="tractio-t">
           <div className="wrap">
             <div className="relative isolate overflow-hidden rounded-[28px]" data-fade>
               <Image src="/assets/tractio/camion-atardecer.jpg" alt="Tractocamión con las luces encendidas en carretera al atardecer" fill sizes="(min-width: 1296px) 1200px, 100vw" className="-z-10 object-cover" />
               <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/50 to-black/10" />
-              <div className="flex min-h-[560px] flex-col justify-end p-8 sm:min-h-[640px] sm:p-14">
+              <div className="flex min-h-[460px] flex-col justify-end p-8 sm:min-h-[520px] sm:p-14">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/assets/tractio/logo-full-blanco.svg" alt="Tractio" className="h-8 w-auto self-start sm:h-10" />
                 <h2 id="tractio-t" className="display t-section mt-5 max-w-[14ch]">
@@ -383,7 +383,7 @@ export default function Home() {
             <ul className="mt-5 grid gap-5 md:grid-cols-3">
               {tractioShots.map((s) => (
                 <li key={s.label} className="overflow-hidden rounded-[20px] bg-card" data-fade>
-                  <div className="relative aspect-[4/3]">
+                  <div className="relative aspect-[16/10]">
                     <Image src={s.src} alt={s.alt} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
                   </div>
                   <div className="p-6">
@@ -397,13 +397,13 @@ export default function Home() {
         </section>
 
         {/* ───────── Y también ───────── */}
-        <section id="familia" className="scroll-mt-16 py-28 sm:py-36" aria-labelledby="familia-t">
+        <section id="familia" className="scroll-mt-16 py-20 sm:py-24" aria-labelledby="familia-t">
           <Head id="familia-t" title="Y también." link={<More href="#contacto">¿Cuál es para ti? Te ayudamos</More>} />
           <ul className="wrap mt-12 grid gap-5 md:grid-cols-3">
             {family.map((p) => (
               <li key={p.name} data-fade>
                 <article className="flex h-full flex-col rounded-[28px] bg-card p-3">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-[20px]">
                     <Thumb p={p} />
                   </div>
                   <div className="flex flex-1 flex-col px-5 pb-6 pt-6">
@@ -426,7 +426,7 @@ export default function Home() {
         </section>
 
         {/* ───────── Todo se conecta ───────── */}
-        <section className="pb-28 sm:pb-36" aria-labelledby="conecta-t">
+        <section className="pb-20 sm:pb-24" aria-labelledby="conecta-t">
           <Head
             id="conecta-t"
             title={<>Todo se conecta. <span className="text-haze">Tu operación, en un solo flujo.</span></>}
@@ -437,7 +437,7 @@ export default function Home() {
         </section>
 
         {/* ───────── Cómo trabajamos ───────── */}
-        <section id="proceso" className="scroll-mt-16 border-t border-white/[0.07] py-28 sm:py-36" aria-labelledby="proceso-t">
+        <section id="proceso" className="scroll-mt-16 border-t border-white/[0.07] py-20 sm:py-24" aria-labelledby="proceso-t">
           <Head
             id="proceso-t"
             title="Cómo trabajamos."
@@ -469,7 +469,7 @@ export default function Home() {
         </section>
 
         {/* ───────── Nosotros ───────── */}
-        <section id="nosotros" className="pb-28 sm:pb-36" aria-labelledby="nosotros-t">
+        <section id="nosotros" className="pb-20 sm:pb-24" aria-labelledby="nosotros-t">
           <div className="wrap">
             <div className="relative isolate overflow-hidden rounded-[28px] bg-black" data-fade>
               {/* Los Cabos y el mar donde operan nuestros clientes (fotos de Unsplash, ver public/assets/nautica/CREDITOS.md) */}
@@ -521,7 +521,7 @@ export default function Home() {
         </section>
 
         {/* ───────── Contacto ───────── */}
-        <section id="contacto" className="pb-28 sm:pb-36" aria-labelledby="contacto-t">
+        <section id="contacto" className="pb-20 sm:pb-24" aria-labelledby="contacto-t">
           <div className="wrap">
             <div className="relative isolate overflow-hidden rounded-[28px] bg-card px-6 py-24 text-center sm:py-32">
               <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_50%_100%,rgba(61,139,255,0.28)_0%,transparent_70%)]" />

@@ -25,7 +25,7 @@ export function InfoCard({
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
-        className="group relative flex h-[500px] w-full flex-col overflow-hidden rounded-[28px] bg-card p-8 text-left sm:h-[540px]"
+        className="group relative flex h-[460px] w-full flex-col overflow-hidden rounded-[28px] bg-card p-8 text-left sm:h-[480px]"
         aria-haspopup="dialog"
       >
         {art}

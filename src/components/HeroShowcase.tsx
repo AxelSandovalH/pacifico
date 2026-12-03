@@ -100,7 +100,7 @@ export function HeroShowcase() {
 
   return (
     <div>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-card ring-1 ring-white/10 sm:aspect-[16/9]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-card ring-1 ring-white/10 sm:aspect-auto sm:h-[min(56vh,580px)]">
         {scenes.map((s, k) => (
           <div
             key={s.name}
