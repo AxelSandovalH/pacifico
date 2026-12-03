@@ -29,10 +29,10 @@ export function ProcuraArt() {
 export function EvolveArt() {
   const bars = [28, 36, 34, 48, 56, 54, 68, 82];
   return (
-    <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_70%_at_50%_100%,#12305f_0%,#0a1428_55%,#05070d_100%)]">
+    <div aria-hidden className="p-anim absolute inset-0 bg-[radial-gradient(80%_70%_at_50%_100%,#12305f_0%,#0a1428_55%,#05070d_100%)]">
       <div className="absolute inset-x-8 bottom-24 top-40 flex items-end gap-2">
         {bars.map((h, i) => (
-          <span key={i} className="bar flex-1 rounded-t-md bg-[#3d8bff]" style={{ height: `${h}%`, opacity: 0.35 + i * 0.08, animationDelay: `${i * 0.08}s` }} />
+          <span key={i} className="p-bar flex-1 rounded-t-md bg-[#3d8bff]" style={{ height: `${h}%`, opacity: 0.35 + i * 0.08, animationDelay: `${i * 0.12}s` }} />
         ))}
       </div>
       <div className="absolute inset-x-8 bottom-16 flex justify-between text-[11px] font-medium text-white/80">
@@ -46,19 +46,19 @@ export function EvolveArt() {
 /* ─── Cómo trabajamos: un dibujo por etapa, todos sobre el mismo fondo azul ─── */
 
 const stage = "absolute inset-0 bg-[radial-gradient(80%_70%_at_50%_100%,#12305f_0%,#0a1428_55%,#05070d_100%)]";
-const box = "absolute inset-x-8 bottom-24 top-36";
+const box = "absolute inset-x-8 bottom-20 top-36";
 
-/** Entendemos: el proceso de hoy, con el paso donde se pierde tiempo marcado */
+/** Entendemos: el proceso de hoy aparece paso a paso y el que se atora late */
 export function MapArt() {
   const steps = ["Llega el cliente", "Se cotiza", "Se agenda", "Se cobra"];
   return (
-    <div aria-hidden className={stage}>
+    <div aria-hidden className={`p-anim ${stage}`}>
       <ol className={`${box} flex flex-col justify-center gap-3`}>
         {steps.map((s, i) => (
-          <li key={s} className="relative">
+          <li key={s} className="p-step relative" style={{ animationDelay: `${i * 0.35}s` }}>
             <span
               className={`flex items-center justify-between rounded-xl px-4 py-2.5 text-[14px] font-medium ring-1 ${
-                i === 2 ? "bg-[#f59e0b]/15 text-white ring-[#f59e0b]/60" : "bg-white/[0.06] text-white/85 ring-white/10"
+                i === 2 ? "p-ring bg-[#f59e0b]/15 text-white ring-[#f59e0b]/60" : "bg-white/[0.06] text-white/85 ring-white/10"
               }`}
             >
               {s}
@@ -72,12 +72,12 @@ export function MapArt() {
   );
 }
 
-/** Diseñamos: el boceto de la pantalla antes de programarla */
+/** Diseñamos: el boceto se dibuja solo y el cursor prueba el botón */
 export function WireArt() {
   return (
-    <div aria-hidden className={stage}>
+    <div aria-hidden className={`p-anim ${stage}`}>
       <div className={`${box} flex items-center`}>
-        <div className="w-full overflow-hidden rounded-xl ring-1 ring-white/20">
+        <div className="relative w-full overflow-hidden rounded-xl ring-1 ring-white/20">
           <div className="flex gap-1.5 border-b border-white/15 px-3 py-2.5">
             <span className="h-2 w-2 rounded-full bg-white/30" />
             <span className="h-2 w-2 rounded-full bg-white/30" />
@@ -86,18 +86,23 @@ export function WireArt() {
           <div className="flex gap-3 p-3">
             <div className="w-1/4 space-y-2">
               {[0, 1, 2, 3].map((k) => (
-                <span key={k} className={`block h-2 rounded-full ${k === 1 ? "bg-[#3d8bff]" : "bg-white/20"}`} />
+                <span key={k} className={`p-draw block h-2 rounded-full ${k === 1 ? "bg-[#3d8bff]" : "bg-white/20"}`} style={{ animationDelay: `${k * 0.12}s` }} />
               ))}
             </div>
             <div className="flex-1 space-y-3">
-              <span className="block h-3 w-2/3 rounded-full bg-white/40" />
+              <span className="p-draw block h-3 w-2/3 rounded-full bg-white/40" style={{ animationDelay: "0.3s" }} />
               <div className="grid grid-cols-3 gap-2">
                 {[0, 1, 2].map((k) => (
-                  <span key={k} className="block h-12 rounded-lg border border-dashed border-white/30" />
+                  <span key={k} className="p-pop block h-12 rounded-lg border border-dashed border-white/30" style={{ animationDelay: `${0.45 + k * 0.15}s` }} />
                 ))}
               </div>
-              <span className="block h-16 rounded-lg border border-dashed border-white/30" />
-              <span className="ml-auto block h-6 w-1/3 rounded-full bg-[#3d8bff]" />
+              <span className="p-pop block h-16 rounded-lg border border-dashed border-white/30" style={{ animationDelay: "0.9s" }} />
+              <span className="relative ml-auto block h-6 w-1/3">
+                <span className="p-press block h-full w-full rounded-full bg-[#3d8bff]" />
+                <svg viewBox="0 0 16 16" className="p-cursor absolute bottom-[-10px] right-3 h-5 w-5 drop-shadow" fill="white">
+                  <path d="M2 1l11 6.5-4.6 1.2L6.5 14z" stroke="#0a1428" strokeWidth="1" strokeLinejoin="round" />
+                </svg>
+              </span>
             </div>
           </div>
         </div>
@@ -106,23 +111,23 @@ export function WireArt() {
   );
 }
 
-/** Construimos: lo que se entrega cada semana */
+/** Construimos: lo que se entrega cada semana, palomeado en orden */
 export function WeeksArt() {
   const weeks = ["Reservas", "Cobros", "Calendario", "Reportes"];
   return (
-    <div aria-hidden className={stage}>
+    <div aria-hidden className={`p-anim ${stage}`}>
       <ol className={`${box} flex flex-col justify-center gap-2.5`}>
         {weeks.map((w, i) => (
           <li
             key={w}
-            className="chain-step flex items-center justify-between rounded-xl bg-white/[0.06] px-4 py-2.5 text-[14px] font-medium text-white ring-1 ring-white/10"
-            style={{ animationDelay: `${i * 0.6}s` }}
+            className="p-week flex items-center justify-between rounded-xl px-4 py-2.5 text-[14px] font-medium text-white ring-1 ring-white/10"
+            style={{ animationDelay: `${i * 0.7}s` }}
           >
             <span className="flex items-baseline gap-3">
               <span className="text-[12px] text-white/70">Semana {i + 1}</span>
               {w}
             </span>
-            <span className="chain-check flex h-5 w-5 items-center justify-center rounded-full bg-[#3d8bff] text-[11px] text-white" style={{ animationDelay: `${i * 0.6}s` }}>
+            <span className="p-check flex h-5 w-5 items-center justify-center rounded-full bg-[#3d8bff] text-[11px] text-white" style={{ animationDelay: `${i * 0.7}s` }}>
               ✓
             </span>
           </li>
@@ -132,7 +137,7 @@ export function WeeksArt() {
   );
 }
 
-/** Integraciones: tu sistema al centro, conectado con lo que ya usas */
+/** Integraciones: los datos viajan por las líneas hacia tu sistema */
 export function HubArt() {
   const spokes = [
     { t: "SAT", x: 18, y: 18 },
@@ -141,21 +146,33 @@ export function HubArt() {
     { t: "Pagos", x: 82, y: 82 },
   ];
   return (
-    <div aria-hidden className={stage}>
+    <div aria-hidden className={`p-anim ${stage}`}>
       <div className={box}>
         <svg className="absolute inset-0 h-full w-full" preserveAspectRatio="none" viewBox="0 0 100 100">
           {spokes.map((s) => (
-            <line key={s.t} x1="50" y1="50" x2={s.x} y2={s.y} stroke="rgba(255,255,255,0.25)" strokeWidth="0.6" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
+            <line
+              key={s.t}
+              className="p-flow"
+              x1={s.x}
+              y1={s.y}
+              x2="50"
+              y2="50"
+              stroke="rgba(120,170,255,0.6)"
+              strokeWidth="1.5"
+              strokeDasharray="3 5"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+            />
           ))}
         </svg>
-        <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-[#3d8bff] text-center text-[13px] leading-tight font-semibold text-white shadow-[0_0_40px_rgba(61,139,255,0.5)]">
+        <span className="p-pulse absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-[#3d8bff] text-center text-[13px] font-semibold leading-tight text-white">
           Tu sistema
         </span>
-        {spokes.map((s) => (
+        {spokes.map((s, i) => (
           <span
             key={s.t}
-            className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white ring-1 ring-white/20 backdrop-blur"
-            style={{ left: `${s.x}%`, top: `${s.y}%` }}
+            className="p-float absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white ring-1 ring-white/20 backdrop-blur"
+            style={{ left: `${s.x}%`, top: `${s.y}%`, animationDelay: `${i * 0.4}s` }}
           >
             {s.t}
           </span>

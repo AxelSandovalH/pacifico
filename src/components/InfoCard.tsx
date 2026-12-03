@@ -21,11 +21,11 @@ export function InfoCard({
   const dialog = useRef<HTMLDialogElement>(null);
 
   return (
-    <li className="w-[78vw] shrink-0 snap-start sm:w-[340px]">
+    <div className="h-full">
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
-        className="group relative flex h-[460px] w-full flex-col overflow-hidden rounded-[28px] bg-card p-8 text-left sm:h-[480px]"
+        className="group relative flex h-[460px] w-full flex-col overflow-hidden rounded-[28px] bg-card p-8 text-left sm:h-[480px] md:h-[min(480px,calc(100svh-300px))] md:min-h-[420px]"
         aria-haspopup="dialog"
       >
         {art}
@@ -70,6 +70,6 @@ export function InfoCard({
           </div>
         </div>
       </dialog>
-    </li>
+    </div>
   );
 }

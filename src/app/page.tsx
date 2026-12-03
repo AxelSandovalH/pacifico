@@ -6,7 +6,7 @@ import { Split } from "@/components/Split";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { ChatDemo } from "@/components/ChatDemo";
 import { XayacKiosk } from "@/components/XayacKiosk";
-import { Rail } from "@/components/Rail";
+import { ProcessScroll } from "@/components/ProcessScroll";
 import { InfoCard } from "@/components/InfoCard";
 import { Ecosystem } from "@/components/Ecosystem";
 import { EvolveArt, HubArt, MapArt, WeeksArt, WireArt } from "@/components/Art";
@@ -224,33 +224,28 @@ export default function Home() {
       <Header />
       <main id="contenido">
         {/* ───────── Hero ───────── */}
-        <section className="relative isolate overflow-hidden pb-16 pt-24 sm:pb-20 sm:pt-28" aria-labelledby="hero-t">
+        <section className="relative isolate pb-16 pt-24 sm:pb-24 sm:pt-28 lg:pt-[76px]" aria-labelledby="hero-t">
           <div
             aria-hidden
-            className="absolute inset-x-0 top-0 -z-10 h-[800px] bg-[radial-gradient(55%_45%_at_50%_0%,rgba(61,139,255,0.18)_0%,rgba(61,139,255,0.04)_45%,transparent_75%)]"
+            className="absolute inset-x-0 top-0 -z-10 h-[700px] bg-[radial-gradient(50%_45%_at_30%_0%,rgba(61,139,255,0.16)_0%,rgba(61,139,255,0.03)_50%,transparent_75%)]"
           />
-
-
-          <div className="wrap text-center">
-            <h1 id="hero-t" className="display t-hero mx-auto">
+          <HeroShowcase>
+            <h1 id="hero-t" className="display t-hero hero-split [text-wrap:balance]">
               <Split parts={["Hacemos el software"]} heroIndexStart={0} />
-              <br />
+              <br className="hidden sm:block lg:hidden" />
               <Split parts={["que opera", { t: "negocios reales.", accent: true }]} heroIndexStart={3} />
             </h1>
-            <p className="hero-fade t-sub mx-auto mt-6 max-w-2xl text-haze" style={{ animationDelay: "0.55s" }}>
-              Somos el equipo detrás de FleetNautic, QuickTurno y Xayac. Creamos
+            <p className="hero-fade t-sub mx-auto mt-5 max-w-xl text-haze lg:mx-0" style={{ animationDelay: "0.55s" }}>
+              Somos el equipo detrás de FleetNautic, QuickTurno, Xayac y Tractio. Creamos
               productos y sistemas a la medida desde Los Cabos.
             </p>
-            <div className="hero-fade mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" style={{ animationDelay: "0.7s" }}>
+            <div className="hero-fade mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 lg:justify-start" style={{ animationDelay: "0.7s" }}>
               <a href="#contacto" className="rounded-full bg-action px-6 py-3 text-[17px] font-medium text-white transition hover:bg-[#0077ed]">
                 Agenda una llamada
               </a>
               <More href="#fleetnautic">Conoce los productos</More>
             </div>
-            <div className="hero-fade mt-10 sm:mt-12" style={{ animationDelay: "0.85s" }}>
-              <HeroShowcase />
-            </div>
-          </div>
+          </HeroShowcase>
         </section>
 
         {/* ───────── Caso real (datos del repositorio de Papillon ERP) ───────── */}
@@ -437,28 +432,31 @@ export default function Home() {
         </section>
 
         {/* ───────── Cómo trabajamos ───────── */}
-        <section id="proceso" className="scroll-mt-16 border-t border-white/[0.07] py-20 sm:py-24" aria-labelledby="proceso-t">
-          <Head
-            id="proceso-t"
-            title="Cómo trabajamos."
-            sub="Además de nuestros productos, construimos sistemas a la medida. Así llevamos uno de la primera llamada a producción."
-          />
-          <ul className="wrap mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-mist/80" aria-label="Lo que construimos" data-fade>
-            {services.map((s) => (
-              <li key={s} className="flex items-center gap-2">
-                <span aria-hidden className="h-1 w-1 rounded-full bg-sky" />
-                {s}
-              </li>
+        <section id="proceso" className="scroll-mt-0 border-t border-white/[0.07] pb-20 pt-6 sm:pb-24 sm:pt-10" aria-labelledby="proceso-t">
+          <ProcessScroll
+            head={
+              <>
+                <Head
+                  id="proceso-t"
+                  title="Cómo trabajamos."
+                  sub="Además de nuestros productos, construimos sistemas a la medida. Así llevamos uno de la primera llamada a producción."
+                />
+                <ul className="wrap mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-mist/80 md:[@media(max-height:800px)]:hidden" aria-label="Lo que construimos">
+                  {services.map((s) => (
+                    <li key={s} className="flex items-center gap-2">
+                      <span aria-hidden className="h-1 w-1 rounded-full bg-sky" />
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            }
+          >
+            {process.map((p) => (
+              <InfoCard key={p.label} label={p.label} title={p.title} art={p.art} details={p.details} />
             ))}
-          </ul>
-          <div className="mt-12" data-fade>
-            <Rail label="Cómo trabajamos">
-              {process.map((p) => (
-                <InfoCard key={p.label} label={p.label} title={p.title} art={p.art} details={p.details} />
-              ))}
-            </Rail>
-          </div>
-          <div className="wrap mt-20 grid gap-10 sm:mt-24 md:grid-cols-3 md:gap-8">
+          </ProcessScroll>
+          <div className="wrap mt-14 grid gap-10 sm:mt-16 md:grid-cols-3 md:gap-8">
             {reasons.map((r) => (
               <div key={r.title} className="border-t border-white/15 pt-6" data-fade>
                 <h3 className="t-card">{r.title}</h3>
