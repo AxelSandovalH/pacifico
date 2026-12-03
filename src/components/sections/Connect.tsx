@@ -2,14 +2,15 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { FleetArt, ProcuraArt } from "./Art";
+import { FleetArt, ProcuraArt, TractioArt } from "@/components/visuals/Art";
+import { Section, SectionHead } from "@/components/ui/Section";
 
 /**
  * "Todo se conecta": acordeón al estilo "Siempre bien acompañado" de Apple.
  * Cada punto abre su explicación y cambia la imagen de la derecha.
  */
 
-type Item = { title: string; body: string; tags: string[]; image?: string; art?: React.ReactNode; alt: string };
+type Item = { title: string; body: string; tags: string[]; art: React.ReactNode; alt: string };
 
 const items: Item[] = [
   {
@@ -41,23 +42,20 @@ const items: Item[] = [
     title: "Cada viaje, con su utilidad real.",
     body: "Tractio junta checklists, tickets de gasto leídos por foto y facturas XML para decirte cuánto dejó cada viaje.",
     tags: ["Tractio", "Facturas XML"],
-    image: "/assets/tractio/patio-aereo.jpg",
-    alt: "Vista aérea de un patio con tráileres estacionados",
+    art: <TractioArt />,
+    alt: "Flujo de Tractio: el viaje junta su checklist, sus gastos y sus facturas hasta dar su utilidad",
   },
 ];
 
-function Visual({ it, sizes, hidden }: { it: Item; sizes: string; hidden?: boolean }) {
-  if (it.art) {
-    return (
-      <div role="img" aria-label={hidden ? undefined : it.alt} aria-hidden={hidden || undefined} className="absolute inset-0">
-        {it.art}
-      </div>
-    );
-  }
-  return <Image src={it.image!} alt={hidden ? "" : it.alt} fill sizes={sizes} className="object-cover" />;
+function Visual({ it, hidden }: { it: Item; hidden?: boolean }) {
+  return (
+    <div role="img" aria-label={hidden ? undefined : it.alt} aria-hidden={hidden || undefined} className="absolute inset-0">
+      {it.art}
+    </div>
+  );
 }
 
-export function Ecosystem() {
+function Flow() {
   const [open, setOpen] = useState(0);
 
   return (
@@ -95,7 +93,7 @@ export function Ecosystem() {
                   </div>
                   {/* En móvil la imagen va dentro del punto abierto */}
                   <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-[20px] lg:hidden">
-                    <Visual it={it} sizes="100vw" />
+                    <Visual it={it} />
                   </div>
                 </div>
               </div>
@@ -110,10 +108,26 @@ export function Ecosystem() {
             key={it.title}
             className={`absolute inset-0 transition duration-700 ${i === open ? "scale-100 opacity-100" : "scale-105 opacity-0"}`}
           >
-            <Visual it={it} sizes="640px" hidden={i !== open} />
+            <Visual it={it} hidden={i !== open} />
           </div>
         ))}
       </div>
     </div>
+  );
+}
+
+export function Connect() {
+  return (
+    <Section labelledBy="conecta-t">
+      <SectionHead
+        id="conecta-t"
+        label="Todo se conecta"
+        title="Tu operación, en un solo flujo."
+        aside="Lo que hoy vive en hojas de cálculo, chats y papeles queda en un solo lugar, de principio a fin."
+      />
+      <div className="wrap mt-14 md:mt-16" data-fade data-nobuild>
+        <Flow />
+      </div>
+    </Section>
   );
 }

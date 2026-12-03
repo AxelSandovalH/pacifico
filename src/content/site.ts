@@ -1,0 +1,163 @@
+/**
+ * Textos y datos de la página principal. Aquí se edita el contenido; los
+ * componentes de `components/sections` solo lo acomodan.
+ *
+ * Regla: nada de cifras, testimonios ni datos inventados. Los números del caso
+ * real salen del repositorio de Papillon ERP; los ejemplos de las tarjetas
+ * (citas, salidas, viajes) son ilustrativos y así se rotulan en el código.
+ */
+
+export const contactEmail = "contacto@somospacifico.tech";
+
+/* ─── Productos ─── */
+
+export type CardVisual =
+  | { type: "photo"; src: string; alt: string; position?: string }
+  | { type: "logo"; src: string; tint: string }
+  | { type: "phone" }
+  | { type: "kiosk" };
+
+export type ProductCardData = {
+  name: string;
+  /** Ancla de su capítulo en la página o su sitio externo */
+  href: string;
+  external?: boolean;
+  line: string;
+  /** Categoría corta que va bajo el número */
+  kind: string;
+  /** Dos cosas que resuelve, en la fila de abajo */
+  does: [string, string];
+  visual: CardVisual;
+  /** Brillo de fondo para las tarjetas sin foto */
+  glow?: string;
+};
+
+/** Los cuatro productos con capítulo propio en la página */
+export const products: ProductCardData[] = [
+  {
+    name: "FleetNautic",
+    href: "#fleetnautic",
+    line: "Reservas, flota y tripulación.",
+    kind: "Náutica",
+    does: ["Reservas y salidas", "Flota y tripulación"],
+    visual: { type: "photo", src: "/assets/nautica/yate-mar.jpg", alt: "Yate navegando en agua turquesa", position: "45% 50%" },
+  },
+  {
+    name: "QuickTurno",
+    href: "#quickturno",
+    line: "Tu WhatsApp agenda solo.",
+    kind: "Citas",
+    does: ["Agenda por WhatsApp", "Recordatorios"],
+    visual: { type: "phone" },
+    glow: "rgba(124,58,237,0.45)",
+  },
+  {
+    name: "Xayac",
+    href: "#xayac",
+    line: "Asistencia que sí sabe dónde estás.",
+    kind: "Asistencia",
+    does: ["Huella, RFID y cámara", "Directo a nómina"],
+    visual: { type: "kiosk" },
+    glow: "rgba(225,29,46,0.4)",
+  },
+  {
+    name: "Tractio",
+    href: "#tractio",
+    line: "La utilidad real de cada viaje.",
+    kind: "Transporte",
+    does: ["Utilidad por viaje", "Facturas XML"],
+    visual: { type: "photo", src: "/assets/tractio/patio-aereo.jpg", alt: "Vista aérea de un patio con tráileres estacionados" },
+  },
+];
+
+/** Los demás productos y proyectos de la casa */
+export const family: ProductCardData[] = [
+  {
+    name: "Procura",
+    href: "https://www.procuraos.app",
+    external: true,
+    line: "De la requisición al pago.",
+    kind: "Compras",
+    does: ["Requisición a pago", "CFDI conciliado"],
+    visual: { type: "logo", src: "/assets/procura-icon.svg", tint: "rgba(245,158,11,0.35)" },
+  },
+  {
+    name: "Papillon ERP",
+    href: "https://www.papillonyachts.com",
+    external: true,
+    line: "El sistema con el que opera Papillon Yachts.",
+    kind: "A la medida",
+    does: ["ERP náutico", "Caso de estudio"],
+    visual: { type: "logo", src: "/assets/papillon-icon-white.svg", tint: "rgba(148,163,184,0.3)" },
+  },
+  {
+    name: "Cabo Rico",
+    href: "https://www.caboricotours.com",
+    external: true,
+    line: "Concierge digital para viajes de lujo.",
+    kind: "Turismo",
+    does: ["Viajes a la medida", "Los Cabos"],
+    visual: { type: "photo", src: "/assets/work-caborico-hero.jpg", alt: "Paisaje de Los Cabos para Cabo Rico" },
+  },
+];
+
+/* ─── Caso real (datos del repositorio de Papillon ERP) ─── */
+
+export const caseStudy = {
+  title: "Papillon Yachts opera su flota en Los Cabos con un ERP que construimos.",
+  stats: [
+    { value: 25, suffix: "+", text: "módulos, de reservas y mantenimiento a nómina." },
+    { value: 2400, suffix: "+", text: "cambios entregados desde junio de 2026." },
+    { value: 26, suffix: "", text: "semanas seguidas con entregas." },
+  ],
+};
+
+/* ─── Capítulos de producto ─── */
+
+export type Shot = { src: string; alt: string; label: string; text: string };
+
+export const fleetShots: Shot[] = [
+  { src: "/assets/nautica/marina-aerea.jpg", alt: "Vista aérea de una marina con yates atracados", label: "Flota", text: "Cada embarcación, su estado y su rentabilidad." },
+  { src: "/assets/nautica/pescador-cubierta.jpg", alt: "Pescador en la cubierta de un yate de pesca deportiva", label: "Salidas", text: "Todas las salidas del día en una sola vista." },
+  { src: "/assets/nautica/canas-estela.jpg", alt: "Cañas de pesca en la popa de un yate en movimiento", label: "Reportes", text: "Ingresos en pesos y dólares, al momento." },
+];
+
+export const tractioShots: Shot[] = [
+  { src: "/assets/tractio/tractocamion.jpg", alt: "Tractocamión estacionado junto a la carretera", label: "Rentabilidad", text: "La utilidad por viaje, por unidad y por operador, sin armar cuentas a mano." },
+  { src: "/assets/tractio/inspeccion-cabina.jpg", alt: "Operador revisando la cabina de su tractocamión", label: "Inspección", text: "Checklist con fotos al regreso. Si hay daño, la orden de servicio se crea sola." },
+  { src: "/assets/tractio/gasolinera-camion.jpg", alt: "Tractocamión cargando combustible en una gasolinera", label: "Gastos", text: "El operador fotografía el ticket y el sistema lee monto, fecha y categoría." },
+];
+
+export const quickTurnoPoints: [string, string][] = [
+  ["Contesta al instante.", "Aunque te escriban a las 11 de la noche."],
+  ["Cobra anticipos.", "Manda el link de pago y aparta el horario."],
+  ["Confirma un día antes.", "Menos citas perdidas, sin que muevas un dedo."],
+];
+
+/* ─── Cómo trabajamos ─── */
+
+export const services = ["Sistemas de negocio", "Reservas y pagos", "Automatización con WhatsApp", "Paneles y reportes", "Apps y kioskos", "Modernización y nube"];
+
+export const reasons = [
+  { title: "Operamos nuestros propios productos.", body: "Sabemos lo que pasa después del lanzamiento porque usamos y mantenemos nuestro software todos los días." },
+  { title: "Hablas con quien lo construye.", body: "Sin intermediarios: tratas directo con los ingenieros que escriben el código." },
+  { title: "Hecho para México.", body: "Facturas del SAT, pesos y dólares, y WhatsApp desde el primer día." },
+];
+
+/* ─── Nosotros ─── */
+
+// TODO: agregar el rol de cada integrante.
+export const team = ["Axel Leonardo Sandoval Heredia", "Jose Luis De Los Santos Sandoval", "Victor Manuel Aguirre"];
+
+/* ─── Datos estructurados para buscadores ─── */
+
+export const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Pacífico",
+  url: "https://www.somospacifico.tech",
+  logo: "https://www.somospacifico.tech/brand/logo-mark.png",
+  email: contactEmail,
+  description: "Empresa de software en Los Cabos, creadora de FleetNautic, QuickTurno, Xayac, Tractio y Procura.",
+  address: { "@type": "PostalAddress", addressLocality: "Los Cabos", addressRegion: "BCS", addressCountry: "MX" },
+};

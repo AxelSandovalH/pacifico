@@ -25,31 +25,22 @@ export function ProcuraArt() {
   );
 }
 
-/**
- * FleetNautic: una reserva se vuelve salida, con barco y tripulación, y su ingreso
- * queda en los reportes. Ejemplo ilustrativo, no datos de un cliente.
- */
-export function FleetArt() {
-  const steps = [
-    { k: "Reserva", v: "Pesca deportiva · 6 personas" },
-    { k: "Salida", v: "Sábado 7:00 · Yate asignado" },
-    { k: "Tripulación", v: "Capitán y 2 marineros" },
-    { k: "Ingreso", v: "En reportes, MXN y USD" },
-  ];
+/** Pasos que se van validando uno tras otro, en el color de cada producto */
+function Chain({ steps, bg, color, glow }: { steps: { k: string; v: string }[]; bg: string; color: string; glow: string }) {
   return (
-    <div aria-hidden className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(70%_80%_at_50%_100%,#0b4a44_0%,#051a18_50%,#020706_100%)]">
+    <div aria-hidden className="absolute inset-0 flex items-center justify-center" style={{ background: bg }}>
       <ol className="w-[min(80%,360px)]">
         {steps.map((s, i) => (
           <li key={s.k} className="relative pb-3 last:pb-0">
             <div
               className="chain-step flex items-center justify-between gap-4 rounded-2xl bg-white/[0.07] px-4 py-3 ring-1 ring-white/10"
-              style={{ animationDelay: `${i * 0.6}s`, ["--chain" as string]: "rgba(45, 212, 191, 0.16)" }}
+              style={{ animationDelay: `${i * 0.6}s`, ["--chain" as string]: glow }}
             >
               <span className="min-w-0">
-                <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#5eead4]">{s.k}</span>
+                <span className="block text-[11px] font-semibold uppercase tracking-wider" style={{ color }}>{s.k}</span>
                 <span className="block truncate text-[14px] font-medium text-white sm:text-[15px]">{s.v}</span>
               </span>
-              <span className="chain-check flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2dd4bf] text-[12px] text-black" style={{ animationDelay: `${i * 0.6}s` }}>
+              <span className="chain-check flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[12px] text-black" style={{ animationDelay: `${i * 0.6}s`, background: color }}>
                 ✓
               </span>
             </div>
@@ -57,6 +48,43 @@ export function FleetArt() {
         ))}
       </ol>
     </div>
+  );
+}
+
+/**
+ * FleetNautic: una reserva se vuelve salida, con barco y tripulación, y su ingreso
+ * queda en los reportes. Ejemplo ilustrativo, no datos de un cliente.
+ */
+export function FleetArt() {
+  return (
+    <Chain
+      bg="radial-gradient(70% 80% at 50% 100%,#0b4a44 0%,#051a18 50%,#020706 100%)"
+      color="#2dd4bf"
+      glow="rgba(45, 212, 191, 0.16)"
+      steps={[
+        { k: "Reserva", v: "Pesca deportiva · 6 personas" },
+        { k: "Salida", v: "Sábado 7:00 · Yate asignado" },
+        { k: "Tripulación", v: "Capitán y 2 marineros" },
+        { k: "Ingreso", v: "En reportes, MXN y USD" },
+      ]}
+    />
+  );
+}
+
+/** Tractio: un viaje junta checklist, gastos y facturas hasta dar su utilidad. Ilustrativo. */
+export function TractioArt() {
+  return (
+    <Chain
+      bg="radial-gradient(70% 80% at 50% 100%,#0a2a66 0%,#06122b 50%,#02050c 100%)"
+      color="#5b93ff"
+      glow="rgba(91, 147, 255, 0.16)"
+      steps={[
+        { k: "Viaje", v: "Monterrey → Laredo" },
+        { k: "Checklist", v: "Salida y regreso, con fotos" },
+        { k: "Gastos", v: "Diésel y casetas, por foto" },
+        { k: "Utilidad", v: "Ingreso menos gastos, al cierre" },
+      ]}
+    />
   );
 }
 

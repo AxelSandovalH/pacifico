@@ -1,7 +1,7 @@
 "use client";
 
 import { Children } from "react";
-import { useHScroll } from "./useHScroll";
+import { useHScroll } from "@/hooks/useHScroll";
 
 /**
  * "Cómo trabajamos" en scroll horizontal: en escritorio la sección se queda fija

@@ -1,0 +1,44 @@
+import { Split } from "@/components/ui/Split";
+import { PillLink, TextLink } from "@/components/ui/Links";
+import { HeroLive } from "@/components/visuals/HeroLive";
+
+/** Pantalla completa de entrada: promesa, acciones y avisos de operación en vivo */
+export function Hero() {
+  return (
+    <section className="relative isolate flex min-h-[100svh] items-center overflow-x-clip pb-20 pt-28" aria-labelledby="hero-t">
+      <div aria-hidden className="aurora absolute inset-0 -z-10 overflow-hidden opacity-70">
+        <span className="left-[18%] top-[-8%] h-[420px] w-[420px] bg-[#0457ea]/40" />
+        <span className="left-[48%] top-[4%] h-[360px] w-[360px] bg-[#7c3aed]/30 [animation-delay:-6s]" />
+        <span className="left-[62%] top-[-12%] h-[320px] w-[320px] bg-[#14b8a6]/25 [animation-delay:-12s]" />
+        <span className="left-[30%] top-[18%] h-[260px] w-[260px] bg-[#e11d2e]/20 [animation-delay:-3s]" />
+      </div>
+      <div className="wrap relative text-center">
+        <HeroLive />
+        <div data-hero-out className="relative xl:py-16">
+          <p className="hero-fade label text-haze" style={{ animationDelay: "0.05s" }}>
+            Pacífico · Software hecho en Los Cabos
+          </p>
+          <h1 id="hero-t" className="display t-hero mx-auto mt-4 max-w-[14ch] [text-wrap:balance]">
+            <Split parts={["Software que opera", { t: "negocios reales.", grad: true }]} heroIndexStart={0} />
+          </h1>
+          <p className="hero-fade t-sub mx-auto mt-5 max-w-[34rem] text-haze" style={{ animationDelay: "0.45s" }}>
+            Creamos nuestros propios productos y sistemas a la medida para empresas que no pueden detenerse.
+          </p>
+          <div className="hero-fade mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" style={{ animationDelay: "0.6s" }}>
+            <PillLink href="#contacto" size="lg">
+              Agenda una llamada
+            </PillLink>
+            <TextLink href="#productos">Conoce los productos</TextLink>
+          </div>
+        </div>
+      </div>
+      <a
+        href="#productos"
+        aria-label="Ver los productos"
+        className="cue absolute bottom-6 left-1/2 -ml-4 hidden h-8 w-8 items-center justify-center rounded-full text-mist/70 ring-1 ring-white/15 md:flex"
+      >
+        ↓
+      </a>
+    </section>
+  );
+}
