@@ -9,7 +9,7 @@ import { useHScroll } from "./useHScroll";
  * La familia de productos, a la vista de una sola vez (como la foto de línea de Apple).
  * Cada tarjeta tiene la misma estructura: nombre y una línea arriba, sobre fondo
  * liso; su imagen abajo, sin texto encima. Cada una lleva a su capítulo.
- * Entran en cascada y, en escritorio, la fila se queda fija y avanza de lado con
+ * Suben una tras otra con el scroll y, en escritorio, la fila se queda fija y avanza de lado con
  * el scroll. Un reflector recorre los productos (solo, o siguiendo el scroll) y,
  * con el mouse, la tarjeta se inclina y la luz sigue al cursor.
  */
@@ -139,8 +139,8 @@ function Tile({ it, k, on, onEnter }: { it: Item; k: number; on: boolean; onEnte
   };
 
   return (
-    <li className="w-[72vw] max-w-[300px] shrink-0 snap-start md:w-[min(440px,calc((100svh-210px)*0.75))] md:max-w-none">
-      <div className="hero-tile [perspective:1000px]" style={{ animationDelay: `${0.85 + k * 0.12}s` }}>
+    <li className="w-[72vw] max-w-[300px] shrink-0 snap-start md:w-[min(420px,calc((100svh-340px)*0.75))] md:max-w-none">
+      <div className="[perspective:1000px]">
       <a
         ref={ref}
         href={it.href}
@@ -169,7 +169,7 @@ function Tile({ it, k, on, onEnter }: { it: Item; k: number; on: boolean; onEnte
   );
 }
 
-export function HeroShowcase() {
+export function ProductLineup({ head }: { head: React.ReactNode }) {
   const { outer, track, pinned, runway, progress } = useHScroll();
   const [auto, setAuto] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
@@ -189,11 +189,14 @@ export function HeroShowcase() {
   return (
     <div ref={outer} className="relative" style={pinned ? { height: `calc(100svh + ${runway}px)` } : undefined}>
       <div className={pinned ? "sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pt-14" : ""}>
+        {head}
         <ul
           ref={track}
           aria-label="Nuestros productos"
+          data-nobuild
+          data-stagger
           onPointerLeave={() => setHover(null)}
-          className={`flex gap-4 pb-2 pl-[max(1.5rem,calc((100vw-1200px)/2))] pr-6 pt-3 text-left md:gap-6 ${
+          className={`mt-8 flex gap-4 pb-2 pl-[max(1.5rem,calc((100vw-1200px)/2))] pr-6 pt-3 text-left md:gap-6 ${
             pinned ? "w-max will-change-transform" : "carousel snap-x snap-mandatory overflow-x-auto"
           }`}
         >

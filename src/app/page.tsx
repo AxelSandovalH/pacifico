@@ -3,7 +3,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Motion } from "@/components/Motion";
 import { Split } from "@/components/Split";
-import { HeroShowcase } from "@/components/HeroShowcase";
+import { ProductLineup } from "@/components/ProductLineup";
+import { HeroLive } from "@/components/HeroLive";
 import { ChatDemo } from "@/components/ChatDemo";
 import { XayacKiosk } from "@/components/XayacKiosk";
 import { ProcessScroll } from "@/components/ProcessScroll";
@@ -224,15 +225,16 @@ export default function Home() {
       <Header />
       <main id="contenido">
         {/* ───────── Hero ───────── */}
-        <section className="relative isolate overflow-x-clip pb-16 pt-28 sm:pb-24 sm:pt-32" aria-labelledby="hero-t">
-          <div aria-hidden className="aurora absolute inset-x-0 top-0 -z-10 h-[720px] overflow-hidden opacity-70">
+        <section className="relative isolate flex min-h-[100svh] items-center overflow-x-clip pb-20 pt-28" aria-labelledby="hero-t">
+          <div aria-hidden className="aurora absolute inset-0 -z-10 overflow-hidden opacity-70">
             <span className="left-[18%] top-[-8%] h-[420px] w-[420px] bg-[#0457ea]/40" />
             <span className="left-[48%] top-[4%] h-[360px] w-[360px] bg-[#7c3aed]/30 [animation-delay:-6s]" />
             <span className="left-[62%] top-[-12%] h-[320px] w-[320px] bg-[#14b8a6]/25 [animation-delay:-12s]" />
             <span className="left-[30%] top-[18%] h-[260px] w-[260px] bg-[#e11d2e]/20 [animation-delay:-3s]" />
           </div>
-          <div className="wrap text-center">
-            <div data-hero-out>
+          <div className="wrap relative text-center">
+            <HeroLive />
+            <div data-hero-out className="relative xl:py-16">
             <p className="hero-fade label text-haze" style={{ animationDelay: "0.05s" }}>
               Pacífico · Software hecho en Los Cabos
             </p>
@@ -246,13 +248,20 @@ export default function Home() {
               <a href="#contacto" className="rounded-full bg-action px-6 py-3 text-[17px] font-medium text-white transition hover:bg-[#0077ed]">
                 Agenda una llamada
               </a>
-              <More href="#fleetnautic">Conoce los productos</More>
+              <More href="#productos">Conoce los productos</More>
             </div>
             </div>
           </div>
-          <div className="mt-12 sm:mt-14 md:mt-6">
-            <HeroShowcase />
-          </div>
+          <a href="#productos" aria-label="Ver los productos" className="cue absolute bottom-6 left-1/2 -ml-4 hidden h-8 w-8 items-center justify-center rounded-full text-mist/70 ring-1 ring-white/15 md:flex">
+            ↓
+          </a>
+        </section>
+
+        {/* ───────── Productos ───────── */}
+        <section id="productos" className="pb-12 pt-8 sm:pb-16 md:pt-0" aria-labelledby="productos-t">
+          <ProductLineup
+            head={<Head id="productos-t" title={<>Cuatro productos. <span className="text-haze">Una forma de operar.</span></>} />}
+          />
         </section>
 
         {/* ───────── Caso real (datos del repositorio de Papillon ERP) ───────── */}

@@ -92,7 +92,7 @@ body {
 
 /* Escala tipográfica: tres tamaños de titular, nada más */
 .t-hero {
-  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-size: clamp(2.75rem, 5.4vw, 5.5rem);
 }
 .t-section {
   font-size: clamp(2rem, 3.6vw, 3rem);
@@ -518,4 +518,34 @@ body {
 }
 .drift {
   animation: drift 16s ease-in-out infinite alternate;
+}
+
+/* ─── Hero: avisos de operaciones en vivo ─── */
+@keyframes live-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.94); filter: blur(6px); }
+}
+.live-in {
+  animation: live-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes live-ping {
+  75%, 100% { transform: scale(2.6); opacity: 0; }
+}
+.live-ping {
+  animation: live-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes live-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.live-float {
+  animation: live-float 7s ease-in-out infinite;
+}
+
+/* Indicador para bajar */
+@keyframes cue {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+.cue {
+  animation: cue 2s ease-in-out infinite;
 }

@@ -15,6 +15,7 @@ import Lenis from "lenis";
  * - párrafos y h3: línea por línea desde una máscara
  * - [data-line]: la línea se dibuja de izquierda a derecha
  * - [data-fade]: el bloque sube y aparece; los hermanos van escalonados
+ * - [data-stagger]: sus hijos suben uno tras otro
  * - fotos dentro de [data-fade]: se descubren de abajo hacia arriba
  * - enlaces y botones: aparecen al final
  * - [data-count]: el número cuenta con el scroll
@@ -67,6 +68,13 @@ export function Motion() {
         const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.hasAttribute("data-fade")) : [];
         const idx = Math.max(0, sibs.indexOf(el));
         gsap.from(el, { y: 60, opacity: 0, ease: "none", scrollTrigger: range(el, idx * 6) });
+      });
+
+      // Hijos que suben uno tras otro (las tarjetas de productos)
+      gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((list) => {
+        Array.from(list.children).forEach((child, i) => {
+          gsap.from(child, { y: 120, opacity: 0, ease: "none", scrollTrigger: range(list, i * 5) });
+        });
       });
 
       // Líneas divisorias
