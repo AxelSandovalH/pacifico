@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { TractioArt } from "./Art";
 
 /**
  * Escaparate del hero: nuestros productos reales rotan solos cada pocos
@@ -50,7 +51,7 @@ const scenes: Scene[] = [
   {
     name: "Xayac",
     line: "El checador que sí sabe dónde estás.",
-    accent: "#e11d2e",
+    accent: "#ff4d5e",
     render: (
       <div className="absolute inset-0 bg-[radial-gradient(50%_70%_at_50%_60%,rgba(225,29,46,0.35)_0%,#0a0405_60%,#000_100%)]">
         <Image
@@ -67,15 +68,7 @@ const scenes: Scene[] = [
     name: "Tractio",
     line: "La utilidad real de cada viaje.",
     accent: "#3d8bff",
-    render: (
-      <Image
-        src="/assets/p-camion.jpg"
-        alt="Tractocamión en carretera al anochecer"
-        fill
-        sizes="(min-width: 1280px) 1200px, 100vw"
-        className="object-cover"
-      />
-    ),
+    render: <TractioArt />,
   },
 ];
 

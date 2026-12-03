@@ -9,6 +9,7 @@ import { XayacSpin } from "@/components/XayacSpin";
 import { Rail } from "@/components/Rail";
 import { InfoCard } from "@/components/InfoCard";
 import { Ecosystem } from "@/components/Ecosystem";
+import { EvolveArt, TractioArt } from "@/components/Art";
 
 /* ─────────────────────────── Contenido ─────────────────────────── */
 
@@ -21,7 +22,11 @@ type Product = {
   logo?: boolean;
   /** Foto de producto recortada: se muestra completa sobre un brillo del color de la marca */
   contain?: boolean;
+  /** Ilustración en lugar de foto (para productos sin foto real) */
+  art?: "tractio";
   accent: string;
+  /** Relleno de botón con texto blanco ≥ 4.5:1 */
+  button: string;
   line: string;
   ideal: string;
   isNew?: boolean;
@@ -34,6 +39,7 @@ const family: Product[] = [
     url: "https://www.fleetnautic.com",
     thumb: "/assets/fleetnautic/portada.jpg",
     accent: "#14b8a6",
+    button: "#0f766e",
     line: "Reservas, flota, tripulación y finanzas en un solo sistema.",
     ideal: "Operadoras de yates, tours y renta de embarcaciones.",
   },
@@ -44,6 +50,7 @@ const family: Product[] = [
     thumb: "/assets/qt-logo.svg",
     logo: true,
     accent: "#7c3aed",
+    button: "#7c3aed",
     line: "Recepcionista por WhatsApp que agenda, cobra y recuerda.",
     ideal: "Barberías, consultorios, spas y restaurantes.",
   },
@@ -53,7 +60,8 @@ const family: Product[] = [
     url: "https://www.xayac.com",
     thumb: "/assets/xayac/checador-penumbra.webp",
     contain: true,
-    accent: "#e11d2e",
+    accent: "#ff4d5e",
+    button: "#d1132a",
     line: "Checador con huella, RFID, cámara y app con ubicación.",
     ideal: "Empresas con personal en oficina o en campo.",
     isNew: true,
@@ -62,8 +70,10 @@ const family: Product[] = [
     name: "Tractio",
     href: "#familia",
     url: "https://www.tractio.com.mx",
-    thumb: "/assets/p-camion.jpg",
+    thumb: "",
+    art: "tractio",
     accent: "#3d8bff",
+    button: "#0071e3",
     line: "Checklists, gastos con OCR y la utilidad real de cada viaje.",
     ideal: "Transportistas y flotillas de carga.",
   },
@@ -74,6 +84,7 @@ const family: Product[] = [
     thumb: "/assets/procura-icon.svg",
     logo: true,
     accent: "#f59e0b",
+    button: "#0071e3",
     line: "De la requisición al pago, con facturas del SAT conciliadas.",
     ideal: "Áreas de compras, finanzas y almacén.",
   },
@@ -84,7 +95,8 @@ const family: Product[] = [
     thumb: "/assets/papillon-icon-white.svg",
     logo: true,
     accent: "#94a3b8",
-    line: "El ERP de 28 módulos que opera una empresa completa.",
+    button: "#0071e3",
+    line: "El sistema con el que Papillon Yachts opera su día a día.",
     ideal: "Caso de estudio: Papillon Yachts, Los Cabos.",
   },
   {
@@ -93,6 +105,7 @@ const family: Product[] = [
     url: "https://www.caboricotours.com",
     thumb: "/assets/work-caborico-hero.jpg",
     accent: "#eab308",
+    button: "#0071e3",
     line: "Concierge digital para viajes de lujo a la medida.",
     ideal: "Turismo premium en Los Cabos.",
   },
@@ -141,7 +154,7 @@ const process = [
   {
     label: "Entendemos",
     title: "Primero entendemos tu operación.",
-    image: "/assets/how-understand.jpg",
+    image: "/assets/fleetnautic/erp-reportes.jpg",
     details: [
       { lead: "Vamos a donde pasa el trabajo.", body: "Vemos cómo opera tu equipo hoy, con qué herramientas y dónde se pierde tiempo o dinero." },
       { lead: "Priorizamos lo que más pesa.", body: "Empezamos por el proceso que más impacto tiene en tu negocio, no por el más fácil." },
@@ -168,7 +181,7 @@ const process = [
   {
     label: "Integraciones",
     title: "Se conecta con lo que ya usas.",
-    image: "/assets/fleetnautic/erp-reportes.jpg",
+    image: "/assets/fleetnautic/erp-flota.jpg",
     details: [
       { lead: "Facturación CFDI del SAT.", body: "Emisión, recepción y conciliación de facturas." },
       { lead: "WhatsApp, pagos y bancos.", body: "Mensajes, cobros con tarjeta y conciliación bancaria en el mismo flujo." },
@@ -178,7 +191,8 @@ const process = [
   {
     label: "Evolucionamos",
     title: "Y seguimos después del lanzamiento.",
-    image: "/assets/p-studio.jpg",
+    image: "",
+    art: true,
     details: [
       { lead: "Medimos y mejoramos.", body: "Revisamos cómo se usa el sistema y agregamos lo que tu operación vaya necesitando." },
       { lead: "Infraestructura en la nube.", body: "Respaldos e infraestructura que crece contigo." },
@@ -189,14 +203,14 @@ const process = [
 const reasons: { label: string; title: string; body: string; icon: React.ReactNode }[] = [
   {
     label: "Experiencia",
-    title: "7 productos propios en operación.",
+    title: "Operamos nuestros propios productos.",
     body: "Sabemos lo que pasa después del lanzamiento porque operamos nuestro propio software todos los días.",
     icon: <path d="M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5M3 18l9 5 9-5" />,
   },
   {
-    label: "Escala",
-    title: "28 módulos en un solo ERP.",
-    body: "Papillon Yachts opera toda su empresa en un sistema que construimos.",
+    label: "Caso real",
+    title: "Un ERP completo para Papillon Yachts.",
+    body: "Su flota, sus salidas y sus reportes viven en un sistema que construimos con su equipo.",
     icon: (
       <>
         <rect x="3" y="3" width="7" height="7" rx="1.5" />
@@ -303,7 +317,9 @@ function Thumb({ p, size }: { p: Product; size: "sm" | "lg" }) {
   const box = size === "sm" ? "h-14 w-14 rounded-2xl" : "h-full w-full";
   return (
     <span className={`relative block overflow-hidden bg-[#16171b] ${box}`}>
-      {p.logo ? (
+      {p.art === "tractio" ? (
+        <TractioArt compact />
+      ) : p.logo ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={p.thumb} alt="" className="absolute inset-0 m-auto h-1/2 w-1/2 object-contain" />
       ) : (
@@ -382,7 +398,7 @@ export default function Home() {
               productos y sistemas a la medida desde Los Cabos.
             </p>
             <div className="hero-fade mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" style={{ animationDelay: "0.7s" }}>
-              <a href="#contacto" className="rounded-full bg-sky px-6 py-3 text-[17px] font-medium text-white transition hover:bg-[#5c9dff]">
+              <a href="#contacto" className="rounded-full bg-action px-6 py-3 text-[17px] font-medium text-white transition hover:bg-[#0077ed]">
                 Agenda una llamada
               </a>
               <More href="#familia">Conoce los productos</More>
@@ -406,7 +422,7 @@ export default function Home() {
                 </h2>
                 <p className="t-sub mt-4 max-w-lg text-mist/85">Reservas, flota, tripulación y finanzas en pesos y dólares, en un solo sistema.</p>
                 <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <Ext href="https://www.fleetnautic.com" color="#0d9488">
+                  <Ext href="https://www.fleetnautic.com" color="#0f766e">
                     Más información
                   </Ext>
                   <More href="#contacto" color="#5eead4">
@@ -497,7 +513,7 @@ export default function Home() {
                         <span className="text-mist/70">Ideal para:</span> {p.ideal}
                       </p>
                       <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-7">
-                        <Ext href={p.url} color={p.accent === "#94a3b8" || p.accent === "#eab308" || p.accent === "#f59e0b" ? "#3d8bff" : p.accent}>
+                        <Ext href={p.url} color={p.button}>
                           Más información
                         </Ext>
                         <More href="#contacto">Demo</More>
@@ -548,7 +564,7 @@ export default function Home() {
           <div className="mt-12" data-fade>
             <Rail label="Cómo trabajamos">
               {process.map((p) => (
-                <InfoCard key={p.label} label={p.label} title={p.title} image={p.image} details={p.details} />
+                <InfoCard key={p.label} label={p.label} title={p.title} image={p.image} art={"art" in p ? <EvolveArt /> : undefined} details={p.details} />
               ))}
             </Rail>
           </div>
@@ -579,10 +595,19 @@ export default function Home() {
         <section id="nosotros" className="pb-28 sm:pb-36" aria-labelledby="nosotros-t">
           <div className="wrap">
             <div className="relative isolate overflow-hidden rounded-[32px]" data-fade>
-              <div className="relative aspect-[4/5] sm:aspect-[21/9]">
-                <Image src="/assets/p-studio.jpg" alt="Estudio de trabajo con vista a las montañas de Los Cabos" fill sizes="(min-width: 1296px) 1200px, 100vw" className="object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+              {/* Trabajo real, no fotos de archivo: lo que construimos, funcionando en casa de nuestros clientes */}
+              <div className="grid aspect-[4/5] grid-cols-2 grid-rows-2 gap-1 sm:aspect-[21/9] sm:grid-cols-3 sm:grid-rows-1">
+                {[
+                  { src: "/assets/fleetnautic/erp-calendario.jpg", alt: "Calendario de salidas en la pantalla de una operadora" },
+                  { src: "/assets/how-deploy.jpg", alt: "Kiosko Xayac instalado en una oficina" },
+                  { src: "/assets/fleetnautic/erp-reportes.jpg", alt: "Reportes de ingresos en una laptop" },
+                ].map((ph, k) => (
+                  <div key={ph.src} className={`relative ${k === 0 ? "col-span-2 sm:col-span-1" : ""}`}>
+                    <Image src={ph.src} alt={ph.alt} fill sizes="(min-width: 640px) 400px, 100vw" className="object-cover" />
+                  </div>
+                ))}
               </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-8 sm:p-14">
                 <p className="label text-sky">Nosotros</p>
                 <h2 id="nosotros-t" className="display t-section mt-3 max-w-[16ch]">
@@ -633,7 +658,7 @@ export default function Home() {
               <div className="mt-10 flex flex-col items-center gap-5" data-fade>
                 <a
                   href="mailto:contacto@somospacifico.tech"
-                  className="rounded-full bg-sky px-8 py-3.5 text-[17px] font-medium text-white transition hover:bg-[#5c9dff]"
+                  className="rounded-full bg-action px-8 py-3.5 text-[17px] font-medium text-white transition hover:bg-[#0077ed]"
                 >
                   Escríbenos
                 </a>

@@ -22,14 +22,14 @@ export function Header() {
         <div className="flex items-center gap-7">
           <nav className="hidden items-center gap-7 md:flex">
             {links.map((l) => (
-              <a key={l.href} href={l.href} className="text-[13px] text-mist/75 transition hover:text-mist">
+              <a key={l.href} href={l.href} className="text-[13px] text-mist/80 transition hover:text-mist">
                 {l.label}
               </a>
             ))}
           </nav>
           <a
             href="#contacto"
-            className="rounded-full bg-sky px-4 py-1.5 text-[13px] font-medium text-white transition hover:bg-[#7aa2ff]"
+            className="rounded-full bg-action px-4 py-1.5 text-[13px] font-medium text-white transition hover:bg-[#0077ed]"
           >
             Contáctanos
           </a>

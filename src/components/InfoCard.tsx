@@ -11,11 +11,14 @@ export function InfoCard({
   label,
   title,
   image,
+  art,
   details,
 }: {
   label: string;
   title: string;
   image: string;
+  /** Ilustración en lugar de foto */
+  art?: React.ReactNode;
   details: { lead: string; body: string }[];
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -28,7 +31,7 @@ export function InfoCard({
         className="group relative flex h-[500px] w-full flex-col overflow-hidden rounded-[28px] bg-card p-8 text-left sm:h-[540px]"
         aria-haspopup="dialog"
       >
-        <Image src={image} alt="" fill sizes="(min-width: 640px) 340px, 78vw" className="object-cover transition duration-700 group-hover:scale-[1.04]" />
+        {art ?? <Image src={image} alt="" fill sizes="(min-width: 640px) 340px, 78vw" className="object-cover transition duration-700 group-hover:scale-[1.04]" />}
         <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/20 to-black/40" />
         <span className="relative label text-mist/80">{label}</span>
         <span className="relative mt-2 text-[26px] font-semibold leading-[1.15] tracking-[-0.02em]">{title}</span>

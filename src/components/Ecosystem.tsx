@@ -2,13 +2,16 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { ProcuraArt, TractioArt } from "./Art";
 
 /**
  * "Todo se conecta": acordeón al estilo "Siempre bien acompañado" de Apple.
  * Cada punto abre su explicación y cambia la imagen de la derecha.
  */
 
-const items = [
+type Item = { title: string; body: string; tags: string[]; image?: string; art?: React.ReactNode; alt: string };
+
+const items: Item[] = [
   {
     title: "Tus clientes reservan por WhatsApp.",
     body: "QuickTurno toma la reserva y cobra el anticipo; la salida aparece sola en el calendario de FleetNautic, con barco y tripulación asignados.",
@@ -20,24 +23,35 @@ const items = [
     title: "La asistencia llega sola a la nómina.",
     body: "Xayac registra entradas con huella, tarjeta o celular. Las horas se convierten en nómina sin capturar nada a mano.",
     tags: ["Xayac", "Nómina"],
-    image: "/assets/checador-pack-kiosko.jpg",
-    alt: "Kiosko checador Xayac en una oficina",
+    image: "/assets/how-deploy.jpg",
+    alt: "Kiosko checador Xayac instalado en la oficina de un cliente",
   },
   {
     title: "Cada compra, conciliada con el SAT y el banco.",
     body: "Procura liga la requisición, la orden, la factura CFDI y el pago. Tu contador recibe todo listo.",
     tags: ["Procura", "SAT", "Bancos"],
-    image: "/assets/p-almacen.jpg",
-    alt: "Encargado de almacén aprobando una orden",
+    art: <ProcuraArt />,
+    alt: "Cadena de compra de Procura: requisición, orden, factura CFDI y pago",
   },
   {
     title: "Cada viaje, con su utilidad real.",
     body: "Tractio junta checklists, diésel leído por OCR, casetas y facturas XML para decirte cuánto dejó cada viaje.",
     tags: ["Tractio", "Facturas XML"],
-    image: "/assets/p-camion.jpg",
-    alt: "Tractocamión en carretera al anochecer",
+    art: <TractioArt />,
+    alt: "Ruta de un viaje en Tractio con su checklist, diésel y casetas",
   },
 ];
+
+function Visual({ it, sizes, hidden }: { it: Item; sizes: string; hidden?: boolean }) {
+  if (it.art) {
+    return (
+      <div role="img" aria-label={hidden ? undefined : it.alt} aria-hidden={hidden || undefined} className="absolute inset-0">
+        {it.art}
+      </div>
+    );
+  }
+  return <Image src={it.image!} alt={hidden ? "" : it.alt} fill sizes={sizes} className="object-cover" />;
+}
 
 export function Ecosystem() {
   const [open, setOpen] = useState(0);
@@ -77,7 +91,7 @@ export function Ecosystem() {
                   </div>
                   {/* En móvil la imagen va dentro del punto abierto */}
                   <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-2xl lg:hidden">
-                    <Image src={it.image} alt={it.alt} fill sizes="100vw" className="object-cover" />
+                    <Visual it={it} sizes="100vw" />
                   </div>
                 </div>
               </div>
@@ -88,14 +102,12 @@ export function Ecosystem() {
 
       <div className="relative hidden aspect-[4/3] overflow-hidden rounded-[28px] bg-card lg:block">
         {items.map((it, i) => (
-          <Image
+          <div
             key={it.title}
-            src={it.image}
-            alt={i === open ? it.alt : ""}
-            fill
-            sizes="640px"
-            className={`object-cover transition duration-700 ${i === open ? "scale-100 opacity-100" : "scale-105 opacity-0"}`}
-          />
+            className={`absolute inset-0 transition duration-700 ${i === open ? "scale-100 opacity-100" : "scale-105 opacity-0"}`}
+          >
+            <Visual it={it} sizes="640px" hidden={i !== open} />
+          </div>
         ))}
       </div>
     </div>

@@ -96,7 +96,7 @@ export function ChatDemo() {
           </span>
           <div>
             <p className="text-[15px] font-semibold text-white">{script.business}</p>
-            <p className="text-xs text-emerald-400">{typing ? "escribiendo…" : "en línea"}</p>
+            <p className="text-xs text-[#8eeaa8]">{typing ? "escribiendo…" : "en línea"}</p>
           </div>
         </div>
         <div aria-live="polite" className="flex min-h-[340px] flex-col gap-2.5 p-5 text-[15px] leading-snug">

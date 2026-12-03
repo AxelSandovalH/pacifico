@@ -12,7 +12,7 @@ const FRAMES = Array.from({ length: 49 }, (_, i) => `/assets/xayac/giro/${String
 const lines = [
   { k: "Huella, RFID y cámara", t: "Cada entrada, verificada." },
   { k: "App con geolocalización", t: "Sabe quién llegó y dónde." },
-  { k: "Registro de jornada", t: "Listo para la nueva ley." },
+  { k: "Registro de jornada", t: "Horas por empleado, siempre al día." },
 ];
 
 export function XayacSpin() {
@@ -93,7 +93,7 @@ export function XayacSpin() {
                 href="https://www.xayac.com"
                 target="_blank"
                 rel="noreferrer noopener"
-                className="rounded-full bg-[#e11d2e] px-5 py-2.5 text-[15px] font-medium text-white transition hover:bg-[#f0394a]"
+                className="rounded-full bg-[#d1132a] px-5 py-2.5 text-[15px] font-medium text-white transition hover:bg-[#e11d2e]"
               >
                 Conocer Xayac
               </a>
