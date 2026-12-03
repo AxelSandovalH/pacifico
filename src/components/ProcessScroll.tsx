@@ -5,7 +5,7 @@ import { Children, useEffect, useRef, useState } from "react";
 /**
  * "Cómo trabajamos" en scroll horizontal: en escritorio la sección se queda fija
  * y, al bajar, las tarjetas avanzan de lado; la que está al centro se enciende.
- * En celular (o con "reducir movimiento") es un riel normal que se desliza con el dedo.
+ * En celular es un riel normal que se desliza con el dedo.
  */
 export function ProcessScroll({ head, children }: { head: React.ReactNode; children: React.ReactNode }) {
   const outer = useRef<HTMLDivElement>(null);
@@ -16,18 +16,14 @@ export function ProcessScroll({ head, children }: { head: React.ReactNode; child
   const [progress, setProgress] = useState(0);
   const count = Children.count(children);
 
-  // Fija la sección solo en pantallas anchas y sin "reducir movimiento"
+  // Fija la sección en pantallas anchas. No depende de "reducir movimiento":
+  // el riel solo se mueve cuando la persona hace scroll, no se anima solo.
   useEffect(() => {
     const wide = window.matchMedia("(min-width: 768px)");
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setPinned(wide.matches && !calm.matches);
+    const update = () => setPinned(wide.matches);
     update();
     wide.addEventListener("change", update);
-    calm.addEventListener("change", update);
-    return () => {
-      wide.removeEventListener("change", update);
-      calm.removeEventListener("change", update);
-    };
+    return () => wide.removeEventListener("change", update);
   }, []);
 
   // Distancia que tiene que recorrer el riel para mostrar la última tarjeta
