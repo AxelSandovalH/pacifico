@@ -5,7 +5,7 @@ import { Motion } from "@/components/Motion";
 import { Split } from "@/components/Split";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { ChatDemo } from "@/components/ChatDemo";
-import { XayacSpin } from "@/components/XayacSpin";
+import { XayacKiosk } from "@/components/XayacKiosk";
 import { Rail } from "@/components/Rail";
 import { InfoCard } from "@/components/InfoCard";
 import { Ecosystem } from "@/components/Ecosystem";
@@ -351,8 +351,8 @@ export default function Home() {
         </section>
 
         {/* ───────── Xayac ───────── */}
-        <section id="xayac" aria-label="Xayac" className="mt-24 bg-black sm:mt-32">
-          <XayacSpin />
+        <section id="xayac" aria-labelledby="xayac-t" className="mt-8 bg-black sm:mt-12">
+          <XayacKiosk />
         </section>
 
         {/* ───────── Tractio ───────── */}
