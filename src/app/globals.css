@@ -90,6 +90,37 @@ body {
   display: none;
 }
 
+/* Fila de tarjetas con foco (useFocusRow): los valores llegan por variables desde
+   el li; aquí solo la transición. Sin giro fuera de la cuadrícula de escritorio. */
+.focus-card {
+  --ease-focus: cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(var(--tx, 0%)) scale(var(--s, 1)) rotateY(var(--ry, 0deg));
+  opacity: var(--o, 1);
+  transition:
+    transform 500ms var(--ease-focus),
+    opacity 500ms var(--ease-focus);
+}
+.focus-shot {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0),
+    0 28px 60px -24px rgb(0 0 0 / 0);
+  transition: box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.focus-row > [data-active] .focus-shot {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.2),
+    0 28px 60px -24px rgb(0 0 0 / 0.75);
+}
+@media (min-width: 1024px) {
+  .focus-row {
+    perspective: 1200px;
+  }
+  .focus-row > li {
+    position: relative;
+    transform-style: preserve-3d;
+  }
+}
+
 /* Escala tipográfica: tres tamaños de titular, nada más */
 .t-hero {
   font-size: clamp(2.75rem, 5.4vw, 5.5rem);

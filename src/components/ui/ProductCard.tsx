@@ -1,7 +1,11 @@
+"use client";
+
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { CardVisual, ProductCardData } from "@/content/site";
 import { KioskScreen } from "@/components/visuals/KioskScreen";
 import { PhoneChat } from "@/components/visuals/PhoneChat";
+import { useFocusRow, type FocusMode } from "@/hooks/useFocusRow";
 
 /**
  * Tarjeta de producto: la imagen llena la tarjeta y el nombre va abajo sobre un
@@ -48,7 +52,7 @@ export function ProductCard({ product, number }: { product: ProductCardData; num
   return (
     <>
       <div
-        className="group relative isolate aspect-[4/5] overflow-hidden rounded-[22px] bg-card"
+        className="focus-shot group relative isolate aspect-[4/5] overflow-hidden rounded-[22px] bg-card"
         style={glow ? { backgroundImage: `radial-gradient(80% 60% at 50% 35%, ${glow} 0%, transparent 70%)` } : undefined}
       >
         <Visual visual={visual} />
@@ -88,21 +92,62 @@ export function ProductCard({ product, number }: { product: ProductCardData; num
 const columns = { 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" } as const;
 
 /**
+ * Estilo de cada tarjeta según su distancia a la activa (d = k - activa).
+ * Escritorio: la activa crece y las demás se achican, se apagan y giran hacia ella,
+ * un poco más cuanto más lejos; las de en medio se apartan con translateX para no
+ * taparse. La activa de una orilla se corre hacia dentro para no salirse de la cuadrícula.
+ * Riel: solo escala y opacidad, sin giro.
+ */
+function focusStyle(mode: FocusMode, active: number | null, k: number, n: number): CSSProperties {
+  if (active === null || mode === "off") return {};
+  const d = k - active;
+  if (mode === "rail") return { "--s": d ? 0.94 : 1, "--o": d ? 0.7 : 1 } as CSSProperties;
+  if (d === 0) {
+    const tx = active === 0 && n > 1 ? "4%" : active === n - 1 && n > 1 ? "-4%" : "0%";
+    return { "--s": 1.08, "--o": 1, "--tx": tx, "--ry": "0deg", zIndex: 3 } as CSSProperties;
+  }
+  const far = Math.abs(d) - 1;
+  // Las de las orillas van un poco hacia dentro: con la perspectiva no rebasan la cuadrícula
+  const edge = k === 0 || k === n - 1;
+  return {
+    "--s": 0.92,
+    "--o": 0.6,
+    "--tx": `${Math.sign(d) * (edge ? -1 : 3)}%`,
+    "--ry": `${-Math.sign(d) * (8 + far * 2)}deg`,
+    zIndex: 1,
+  } as CSSProperties;
+}
+
+/**
  * Fila de tarjetas: cuadrícula en escritorio, riel deslizable en pantallas chicas.
  * Va fuera de `.wrap`: el riel usa todo el ancho y la cuadrícula se alinea sola.
  * `start` es el número de la primera tarjeta, para seguir la cuenta entre grupos.
+ * El efecto de foco va en un div interior: el `li` conserva la entrada de Motion
+ * ([data-fade], con su escalonado entre hermanos) y los dos transform no se pisan.
  */
 export function ProductGrid({ items, label, start = 1 }: { items: ProductCardData[]; label: string; start?: number }) {
   const cols = items.length === 3 ? 3 : 4;
+  const { list, mode, active, handlers, item } = useFocusRow(items.length);
   return (
     <ul
+      ref={list}
       aria-label={label}
       data-nobuild
-      className={`carousel mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 md:mt-16 lg:mx-auto lg:grid lg:max-w-[calc(1200px+var(--gutter)*2)] lg:overflow-visible lg:!px-[var(--gutter)] lg:pb-0 ${columns[cols]}`}
+      {...handlers}
+      className={`carousel focus-row mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 md:mt-16 lg:mx-auto lg:grid lg:max-w-[calc(1200px+var(--gutter)*2)] lg:overflow-visible lg:!px-[var(--gutter)] lg:pb-0 ${columns[cols]}`}
     >
       {items.map((p, k) => (
-        <li key={p.name} data-fade className={`w-[80vw] shrink-0 snap-start sm:w-[320px] lg:w-auto`}>
-          <ProductCard product={p} number={start + k} />
+        <li
+          key={p.name}
+          data-fade
+          data-active={active === k || undefined}
+          {...item(k)}
+          style={focusStyle(mode, active, k, items.length)}
+          className="w-[80vw] shrink-0 snap-start sm:w-[320px] lg:w-auto"
+        >
+          <div className="focus-card">
+            <ProductCard product={p} number={start + k} />
+          </div>
         </li>
       ))}
     </ul>
