@@ -15,10 +15,10 @@ const columns: { title: string; links: { label: string; href: string; ext?: bool
   {
     title: "Soluciones",
     links: [
-      { label: "Sistemas de negocio", href: "#servicios" },
-      { label: "Reservas y pagos", href: "#servicios" },
-      { label: "Automatización", href: "#servicios" },
-      { label: "Apps y hardware", href: "#servicios" },
+      { label: "Sistemas de negocio", href: "#proceso" },
+      { label: "Reservas y pagos", href: "#proceso" },
+      { label: "Automatización", href: "#proceso" },
+      { label: "Apps y hardware", href: "#proceso" },
     ],
   },
   {

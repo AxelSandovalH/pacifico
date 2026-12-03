@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { SCREEN } from "./xayacScreen";
 
 /**
  * El kiosko Xayac gira con el scroll (secuencia de cuadros copiada del sitio de Xayac),
- * como en las presentaciones de producto de Apple.
+ * como en las presentaciones de producto de Apple. La pantalla del modelo es un
+ * hueco transparente: detrás va el video real de Xayac, deformado en perspectiva
+ * para cada cuadro, y el marco del kiosko lo recorta.
  */
 
 const FRAMES = Array.from({ length: 49 }, (_, i) => `/assets/xayac/giro/${String(i * 4).padStart(3, "0")}.webp`);
@@ -12,13 +15,46 @@ const FRAMES = Array.from({ length: 49 }, (_, i) => `/assets/xayac/giro/${String
 const lines = [
   { k: "Huella, RFID y cámara", t: "Cada entrada, verificada." },
   { k: "App con geolocalización", t: "Sabe quién llegó y dónde." },
-  { k: "Registro de jornada", t: "Horas por empleado, siempre al día." },
 ];
 
 export function XayacSpin() {
   const root = useRef<HTMLDivElement>(null);
   const img = useRef<HTMLImageElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const screen = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
   const [step, setStep] = useState(0);
+  const [scale, setScale] = useState(0);
+
+  // El video se dibuja a 1100 px de ancho (el de los cuadros) y se escala al tamaño real
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setScale(el.clientWidth / 1100));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Solo reproduce cuando la sección está en pantalla; con "reducir movimiento" queda fijo en el logo
+  useEffect(() => {
+    const el = root.current;
+    const v = video.current;
+    if (!el || !v) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      v.preload = "auto";
+      v.addEventListener("loadeddata", () => (v.currentTime = 6), { once: true });
+      v.load();
+      return;
+    }
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (v.preload !== "auto") v.preload = "auto";
+        v.play().catch(() => {});
+      } else v.pause();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const el = root.current;
@@ -52,6 +88,11 @@ export function XayacSpin() {
         if (img.current && img.current.dataset.f !== String(f)) {
           img.current.src = FRAMES[f];
           img.current.dataset.f = String(f);
+          const m = SCREEN[f];
+          if (screen.current) {
+            screen.current.style.opacity = m ? "1" : "0";
+            if (m) screen.current.style.transform = m;
+          }
         }
         setStep(Math.min(lines.length - 1, Math.floor(p * lines.length)));
       });
@@ -66,7 +107,7 @@ export function XayacSpin() {
   }, []);
 
   return (
-    <div ref={root} className="relative motion-safe:h-[260vh]">
+    <div ref={root} className="relative motion-safe:h-[170vh]">
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden pt-14">
         <div
           aria-hidden
@@ -75,7 +116,7 @@ export function XayacSpin() {
         <div className="wrap relative grid items-center gap-4 md:grid-cols-[1fr_1fr] md:gap-8">
           <div>
             <p className="label text-[#ff4d5e]">Xayac · Asistencia y nómina</p>
-            <h3 className="display mt-3 text-[clamp(2rem,5vw,4.75rem)]">El checador que sí sabe dónde estás.</h3>
+            <h3 className="display t-section mt-3">El checador que sí sabe dónde estás.</h3>
             <div className="relative mt-5 h-20 md:mt-8 md:h-24">
               {lines.map((l, i) => (
                 <div
@@ -104,13 +145,26 @@ export function XayacSpin() {
               </span>
             </div>
           </div>
-          <div className="relative mx-auto aspect-[2200/2718] h-[40svh] md:h-[72svh] md:max-h-[700px]">
+          <div ref={box} className="relative mx-auto aspect-[2200/2718] h-[40svh] md:h-[72svh] md:max-h-[700px]">
+            <div aria-hidden className="pointer-events-none absolute left-0 top-0 h-[1359px] w-[1100px] origin-top-left" style={{ transform: `scale(${scale})` }}>
+              <div ref={screen} className="absolute left-0 top-0 h-[1080px] w-[1920px] origin-top-left bg-black" style={{ transform: SCREEN[0] }}>
+                <video
+                  ref={video}
+                  src="/assets/xayac/reconocimiento.mp4"
+                  muted
+                  loop
+                  playsInline
+                  preload="none"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               ref={img}
               src={FRAMES[0]}
               alt="Kiosko checador Xayac"
-              className="h-full w-full object-contain drop-shadow-[0_40px_80px_rgba(225,29,46,0.25)]"
+              className="relative h-full w-full object-contain drop-shadow-[0_40px_80px_rgba(225,29,46,0.25)]"
             />
           </div>
         </div>

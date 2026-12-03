@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ProcuraArt, TractioArt } from "./Art";
+import { ProcuraArt } from "./Art";
 
 /**
  * "Todo se conecta": acordeón al estilo "Siempre bien acompañado" de Apple.
@@ -13,18 +13,22 @@ type Item = { title: string; body: string; tags: string[]; image?: string; art?:
 
 const items: Item[] = [
   {
-    title: "Tus clientes reservan por WhatsApp.",
-    body: "QuickTurno toma la reserva y cobra el anticipo; la salida aparece sola en el calendario de FleetNautic, con barco y tripulación asignados.",
-    tags: ["QuickTurno", "FleetNautic"],
-    image: "/assets/fleetnautic/erp-calendario.jpg",
-    alt: "Calendario de salidas de FleetNautic en una pantalla",
+    title: "Cada reserva llega a su barco.",
+    body: "En FleetNautic, la reserva se vuelve una salida en el calendario, con barco y tripulación asignados, y su ingreso aparece en los reportes en pesos y dólares.",
+    tags: ["FleetNautic", "Reservas", "Flota"],
+    image: "/assets/nautica/catamaran-atardecer.jpg",
+    alt: "Catamarán con salida al atardecer",
   },
   {
     title: "La asistencia llega sola a la nómina.",
     body: "Xayac registra entradas con huella, tarjeta o celular. Las horas se convierten en nómina sin capturar nada a mano.",
     tags: ["Xayac", "Nómina"],
-    image: "/assets/how-deploy.jpg",
-    alt: "Kiosko checador Xayac instalado en la oficina de un cliente",
+    art: (
+      <div className="absolute inset-0 bg-[radial-gradient(50%_70%_at_50%_60%,rgba(225,29,46,0.35)_0%,#0a0405_60%,#000_100%)]">
+        <Image src="/assets/xayac/checador-penumbra.webp" alt="" fill sizes="640px" className="object-contain py-8" />
+      </div>
+    ),
+    alt: "Kiosko checador Xayac",
   },
   {
     title: "Cada compra, conciliada con el SAT y el banco.",
@@ -35,10 +39,10 @@ const items: Item[] = [
   },
   {
     title: "Cada viaje, con su utilidad real.",
-    body: "Tractio junta checklists, diésel leído por OCR, casetas y facturas XML para decirte cuánto dejó cada viaje.",
+    body: "Tractio junta checklists, tickets de gasto leídos por foto y facturas XML para decirte cuánto dejó cada viaje.",
     tags: ["Tractio", "Facturas XML"],
-    art: <TractioArt />,
-    alt: "Ruta de un viaje en Tractio con su checklist, diésel y casetas",
+    image: "/assets/tractio/patio-aereo.jpg",
+    alt: "Vista aérea de un patio con tráileres estacionados",
   },
 ];
 
@@ -69,7 +73,7 @@ export function Ecosystem() {
                 aria-expanded={active}
                 className="flex w-full items-center justify-between gap-6 py-6 text-left"
               >
-                <span className={`text-[clamp(1.15rem,1.8vw,1.5rem)] font-semibold tracking-[-0.015em] transition ${active ? "text-mist" : "text-haze hover:text-mist"}`}>
+                <span className={`t-card transition ${active ? "text-mist" : "text-haze hover:text-mist"}`}>
                   {it.title}
                 </span>
                 <span
@@ -90,7 +94,7 @@ export function Ecosystem() {
                     ))}
                   </div>
                   {/* En móvil la imagen va dentro del punto abierto */}
-                  <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-2xl lg:hidden">
+                  <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-[20px] lg:hidden">
                     <Visual it={it} sizes="100vw" />
                   </div>
                 </div>

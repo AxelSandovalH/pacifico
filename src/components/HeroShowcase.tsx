@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { TractioArt } from "./Art";
 
 /**
  * Escaparate del hero: nuestros productos reales rotan solos cada pocos
@@ -14,12 +13,12 @@ type Scene = { name: string; line: string; accent: string; render: React.ReactNo
 const scenes: Scene[] = [
   {
     name: "FleetNautic",
-    line: "Reservas y flota, en la pantalla de la operación.",
+    line: "Reservas, flota y tripulación bajo control.",
     accent: "#14b8a6",
     render: (
       <Image
-        src="/assets/fleetnautic/erp-calendario.jpg"
-        alt="Calendario operativo de FleetNautic en la pantalla de una operadora"
+        src="/assets/nautica/pesca-yate.jpg"
+        alt="Yate de pesca deportiva navegando cerca de la costa"
         fill
         sizes="(min-width: 1280px) 1200px, 100vw"
         className="object-cover"
@@ -32,8 +31,9 @@ const scenes: Scene[] = [
     line: "Tu WhatsApp contesta y agenda solo.",
     accent: "#7c3aed",
     render: (
-      <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(70%_80%_at_50%_100%,#4c1d95_0%,#1a0b3a_45%,#07050d_100%)]">
-        <div className="w-[min(78%,360px)] space-y-2.5 text-[13px] leading-snug sm:text-[15px]" aria-hidden>
+      <div className="absolute inset-0 flex items-start justify-center bg-[radial-gradient(70%_80%_at_50%_100%,#4c1d95_0%,#1a0b3a_45%,#07050d_100%)] pt-6 sm:items-center sm:pt-0">
+        {/* En móvil el chat ocupa la mitad de arriba para no chocar con el texto de abajo */}
+        <div className="w-[88%] space-y-2 text-left text-[13px] leading-snug sm:w-[min(78%,360px)] sm:space-y-2.5 sm:text-[15px]" aria-hidden>
           <p className="max-w-[80%] rounded-2xl rounded-tl-md bg-white/10 px-3.5 py-2.5 text-white/90 backdrop-blur">
             ¿Tienen espacio mañana para un corte?
           </p>
@@ -67,8 +67,16 @@ const scenes: Scene[] = [
   {
     name: "Tractio",
     line: "La utilidad real de cada viaje.",
-    accent: "#3d8bff",
-    render: <TractioArt />,
+    accent: "#5b93ff",
+    render: (
+      <Image
+        src="/assets/tractio/tractocamion.jpg"
+        alt="Tractocamión en carretera"
+        fill
+        sizes="(min-width: 1280px) 1200px, 100vw"
+        className="object-cover"
+      />
+    ),
   },
 ];
 
@@ -87,7 +95,7 @@ export function HeroShowcase() {
 
   return (
     <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] bg-card ring-1 ring-white/10 sm:aspect-[16/9]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-card ring-1 ring-white/10 sm:aspect-[16/9]">
         {scenes.map((s, k) => (
           <div
             key={s.name}
@@ -102,7 +110,7 @@ export function HeroShowcase() {
               <p className="text-sm font-semibold" style={{ color: s.accent }}>
                 {s.name}
               </p>
-              <p className="mt-1 text-[clamp(1.4rem,3vw,2.25rem)] font-semibold leading-tight tracking-[-0.02em] text-white">{s.line}</p>
+              <p className="t-card mt-1 text-white">{s.line}</p>
             </div>
           </div>
         ))}
@@ -115,7 +123,8 @@ export function HeroShowcase() {
             role="tab"
             aria-selected={k === i}
             onClick={() => setI(k)}
-            className="group text-left"
+            aria-label={s.name}
+            className="group py-2 text-left"
           >
             <span className="block h-[3px] overflow-hidden rounded-full bg-white/15">
               <span
@@ -124,7 +133,7 @@ export function HeroShowcase() {
                 style={{ background: s.accent, transform: k === i ? undefined : "scaleX(0)", animationDuration: `${DURATION}ms` }}
               />
             </span>
-            <span className={`mt-3 block text-[13px] font-medium transition sm:text-[15px] ${k === i ? "text-mist" : "text-haze group-hover:text-mist"}`}>
+            <span className={`mt-3 hidden text-[15px] font-medium transition sm:block ${k === i ? "text-mist" : "text-haze group-hover:text-mist"}`}>
               {s.name}
             </span>
           </button>

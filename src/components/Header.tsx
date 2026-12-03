@@ -1,8 +1,7 @@
 import Image from "next/image";
 
 const links = [
-  { href: "#familia", label: "Productos" },
-  { href: "#servicios", label: "Soluciones" },
+  { href: "#fleetnautic", label: "Productos" },
   { href: "#proceso", label: "Cómo trabajamos" },
   { href: "#nosotros", label: "Nosotros" },
 ];
