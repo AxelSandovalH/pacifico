@@ -18,7 +18,7 @@ export function Contact() {
             <PillLink href={`mailto:${contactEmail}`} size="lg">
               Escríbenos
             </PillLink>
-            <a href={`mailto:${contactEmail}`} className="text-[15px] text-haze transition hover:text-mist">
+            <a href={`mailto:${contactEmail}`} className="-my-3 inline-block py-3 text-[15px] text-haze transition hover:text-mist">
               {contactEmail}
             </a>
           </div>

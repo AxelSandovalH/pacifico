@@ -8,7 +8,7 @@ export function TextLink({ href, children, color, external }: { href: string; ch
     <a
       href={href}
       {...(external ? externalProps : {})}
-      className="group inline-flex items-center gap-1 whitespace-nowrap text-[15px] text-sky hover:underline hover:underline-offset-4"
+      className="group -my-2.5 inline-flex items-center gap-1 whitespace-nowrap py-2.5 text-[15px] text-sky hover:underline hover:underline-offset-4"
       style={color ? { color } : undefined}
     >
       {children}
