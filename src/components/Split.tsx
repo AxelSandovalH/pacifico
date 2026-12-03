@@ -2,7 +2,7 @@
  * Divide un titular en palabras para animarlas (ver Motion y .hero-word).
  * Cada parte puede ir en azul (accent) o en gris (muted) para marcar jerarquía.
  */
-export type Part = string | { t: string; accent?: boolean; muted?: boolean };
+export type Part = string | { t: string; accent?: boolean; muted?: boolean; grad?: boolean };
 
 export function Split({
   parts,
@@ -19,6 +19,7 @@ export function Split({
         const text = typeof part === "string" ? part : part.t;
         const accent = typeof part !== "string" && part.accent;
         const muted = typeof part !== "string" && part.muted;
+        const grad = typeof part !== "string" && part.grad;
         return text
           .split(" ")
           .filter(Boolean)
@@ -30,7 +31,7 @@ export function Split({
                 className="inline-block overflow-hidden pb-[0.08em] align-bottom"
               >
                 <span
-                  className={`w-in inline-block ${heroIndexStart !== undefined ? "hero-word" : ""} ${
+                  className={`w-in inline-block ${grad ? "text-grad" : heroIndexStart !== undefined ? "hero-word" : ""} ${
                     accent ? "text-sky" : ""
                   } ${muted ? "text-haze" : ""}`}
                   style={delay}

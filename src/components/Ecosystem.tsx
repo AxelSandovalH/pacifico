@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ProcuraArt } from "./Art";
+import { FleetArt, ProcuraArt } from "./Art";
 
 /**
  * "Todo se conecta": acordeón al estilo "Siempre bien acompañado" de Apple.
@@ -16,8 +16,8 @@ const items: Item[] = [
     title: "Cada reserva llega a su barco.",
     body: "En FleetNautic, la reserva se vuelve una salida en el calendario, con barco y tripulación asignados, y su ingreso aparece en los reportes en pesos y dólares.",
     tags: ["FleetNautic", "Reservas", "Flota"],
-    image: "/assets/nautica/catamaran-atardecer.jpg",
-    alt: "Catamarán con salida al atardecer",
+    art: <FleetArt />,
+    alt: "Flujo de FleetNautic: la reserva se vuelve una salida con barco y tripulación asignados, y su ingreso llega a los reportes",
   },
   {
     title: "La asistencia llega sola a la nómina.",

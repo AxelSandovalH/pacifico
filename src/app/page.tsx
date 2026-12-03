@@ -224,46 +224,58 @@ export default function Home() {
       <Header />
       <main id="contenido">
         {/* ───────── Hero ───────── */}
-        <section className="relative isolate pb-16 pt-24 sm:pb-24 sm:pt-28 lg:pt-[76px]" aria-labelledby="hero-t">
-          <div
-            aria-hidden
-            className="absolute inset-x-0 top-0 -z-10 h-[700px] bg-[radial-gradient(50%_45%_at_30%_0%,rgba(61,139,255,0.16)_0%,rgba(61,139,255,0.03)_50%,transparent_75%)]"
-          />
-          <HeroShowcase>
-            <h1 id="hero-t" className="display t-hero hero-split [text-wrap:balance]">
-              <Split parts={["Hacemos el software"]} heroIndexStart={0} />
-              <br className="hidden sm:block lg:hidden" />
-              <Split parts={["que opera", { t: "negocios reales.", accent: true }]} heroIndexStart={3} />
-            </h1>
-            <p className="hero-fade t-sub mx-auto mt-5 max-w-xl text-haze lg:mx-0" style={{ animationDelay: "0.55s" }}>
-              Somos el equipo detrás de FleetNautic, QuickTurno, Xayac y Tractio. Creamos
-              productos y sistemas a la medida desde Los Cabos.
+        <section className="relative isolate overflow-x-clip pb-16 pt-28 sm:pb-24 sm:pt-32" aria-labelledby="hero-t">
+          <div aria-hidden className="aurora absolute inset-x-0 top-0 -z-10 h-[720px] overflow-hidden opacity-70">
+            <span className="left-[18%] top-[-8%] h-[420px] w-[420px] bg-[#0457ea]/40" />
+            <span className="left-[48%] top-[4%] h-[360px] w-[360px] bg-[#7c3aed]/30 [animation-delay:-6s]" />
+            <span className="left-[62%] top-[-12%] h-[320px] w-[320px] bg-[#14b8a6]/25 [animation-delay:-12s]" />
+            <span className="left-[30%] top-[18%] h-[260px] w-[260px] bg-[#e11d2e]/20 [animation-delay:-3s]" />
+          </div>
+          <div className="wrap text-center">
+            <div data-hero-out>
+            <p className="hero-fade label text-haze" style={{ animationDelay: "0.05s" }}>
+              Pacífico · Software hecho en Los Cabos
             </p>
-            <div className="hero-fade mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 lg:justify-start" style={{ animationDelay: "0.7s" }}>
+            <h1 id="hero-t" className="display t-hero mx-auto mt-4 max-w-[14ch] [text-wrap:balance]">
+              <Split parts={["Software que opera", { t: "negocios reales.", grad: true }]} heroIndexStart={0} />
+            </h1>
+            <p className="hero-fade t-sub mx-auto mt-5 max-w-[34rem] text-haze" style={{ animationDelay: "0.45s" }}>
+              Creamos nuestros propios productos y sistemas a la medida para empresas que no pueden detenerse.
+            </p>
+            <div className="hero-fade mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" style={{ animationDelay: "0.6s" }}>
               <a href="#contacto" className="rounded-full bg-action px-6 py-3 text-[17px] font-medium text-white transition hover:bg-[#0077ed]">
                 Agenda una llamada
               </a>
               <More href="#fleetnautic">Conoce los productos</More>
             </div>
-          </HeroShowcase>
+            </div>
+          </div>
+          <div className="mt-12 sm:mt-14 md:mt-6">
+            <HeroShowcase />
+          </div>
         </section>
 
         {/* ───────── Caso real (datos del repositorio de Papillon ERP) ───────── */}
         <section className="pb-16 sm:pb-24" aria-labelledby="caso-t">
-          <div className="wrap grid grid-cols-3 gap-x-4 gap-y-8 border-y border-white/[0.08] py-10 sm:py-12 md:grid-cols-4 md:gap-8" data-fade>
-            <div className="col-span-3 md:col-span-1">
+          <div className="wrap relative grid grid-cols-3 gap-x-4 gap-y-8 py-10 sm:py-12 md:grid-cols-4 md:gap-8">
+            <span aria-hidden data-line className="absolute inset-x-[var(--gutter)] top-0 h-px bg-white/[0.12]" />
+            <span aria-hidden data-line className="absolute inset-x-[var(--gutter)] bottom-0 h-px bg-white/[0.12]" />
+            <div className="col-span-3 md:col-span-1" data-fade>
               <p className="label text-sky">Caso real</p>
               <h2 id="caso-t" className="mt-2 text-[17px] font-medium leading-snug">
                 Papillon Yachts opera su flota en Los Cabos con un ERP que construimos.
               </h2>
             </div>
             {[
-              ["25+", "módulos, de reservas y mantenimiento a nómina."],
-              ["2,400+", "cambios entregados desde junio de 2026."],
-              ["26", "semanas seguidas con entregas."],
-            ].map(([n, t]) => (
-              <div key={n}>
-                <p className="display text-[30px] leading-none sm:text-[52px]">{n}</p>
+              [25, "+", "módulos, de reservas y mantenimiento a nómina."],
+              [2400, "+", "cambios entregados desde junio de 2026."],
+              [26, "", "semanas seguidas con entregas."],
+            ].map(([n, suf, t]) => (
+              <div key={n} data-fade>
+                <p className="display text-[30px] leading-none tabular-nums sm:text-[52px]" data-count={n} data-suffix={suf}>
+                  {Number(n).toLocaleString("en-US")}
+                  {suf}
+                </p>
                 <p className="mt-3 text-[13px] leading-snug text-haze sm:text-[15px] sm:leading-relaxed">{t}</p>
               </div>
             ))}
@@ -273,7 +285,7 @@ export default function Home() {
         {/* ───────── FleetNautic ───────── */}
         <section id="fleetnautic" className="scroll-mt-20" aria-labelledby="fleet-t">
           <div className="wrap">
-            <div className="relative isolate overflow-hidden rounded-[28px]" data-fade>
+            <div className="relative isolate overflow-hidden rounded-[28px]" data-zoom>
               <Image src="/assets/fleetnautic/portada.jpg" alt="Embarcación de pesca deportiva navegando al atardecer" fill sizes="(min-width: 1296px) 1200px, 100vw" className="-z-10 object-cover" />
               <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/45 to-black/10" />
               <div className="flex min-h-[460px] flex-col justify-end p-8 sm:min-h-[520px] sm:p-14">
@@ -339,7 +351,9 @@ export default function Home() {
                     </More>
                   </div>
                 </div>
-                <ChatDemo />
+                <div data-nobuild>
+                  <ChatDemo />
+                </div>
               </div>
             </div>
           </div>
@@ -353,7 +367,7 @@ export default function Home() {
         {/* ───────── Tractio ───────── */}
         <section id="tractio" className="scroll-mt-20 pt-4 sm:pt-0" aria-labelledby="tractio-t">
           <div className="wrap">
-            <div className="relative isolate overflow-hidden rounded-[28px]" data-fade>
+            <div className="relative isolate overflow-hidden rounded-[28px]" data-zoom>
               <Image src="/assets/tractio/camion-atardecer.jpg" alt="Tractocamión con las luces encendidas en carretera al atardecer" fill sizes="(min-width: 1296px) 1200px, 100vw" className="-z-10 object-cover" />
               <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/50 to-black/10" />
               <div className="flex min-h-[460px] flex-col justify-end p-8 sm:min-h-[520px] sm:p-14">
@@ -426,7 +440,7 @@ export default function Home() {
             id="conecta-t"
             title={<>Todo se conecta. <span className="text-haze">Tu operación, en un solo flujo.</span></>}
           />
-          <div className="wrap mt-12" data-fade>
+          <div className="wrap mt-12" data-fade data-nobuild>
             <Ecosystem />
           </div>
         </section>
@@ -458,7 +472,8 @@ export default function Home() {
           </ProcessScroll>
           <div className="wrap mt-14 grid gap-10 sm:mt-16 md:grid-cols-3 md:gap-8">
             {reasons.map((r) => (
-              <div key={r.title} className="border-t border-white/15 pt-6" data-fade>
+              <div key={r.title} className="relative pt-6" data-fade>
+                <span aria-hidden data-line className="absolute inset-x-0 top-0 h-px bg-white/15" />
                 <h3 className="t-card">{r.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-haze">{r.body}</p>
               </div>
@@ -469,7 +484,7 @@ export default function Home() {
         {/* ───────── Nosotros ───────── */}
         <section id="nosotros" className="pb-20 sm:pb-24" aria-labelledby="nosotros-t">
           <div className="wrap">
-            <div className="relative isolate overflow-hidden rounded-[28px] bg-black" data-fade>
+            <div className="relative isolate overflow-hidden rounded-[28px] bg-black" data-zoom>
               {/* Los Cabos y el mar donde operan nuestros clientes (fotos de Unsplash, ver public/assets/nautica/CREDITOS.md) */}
               <div className="grid aspect-[4/3] grid-cols-2 grid-rows-2 gap-1 sm:aspect-[21/9] sm:grid-cols-3 sm:grid-rows-1">
                 {[

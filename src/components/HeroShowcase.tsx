@@ -1,44 +1,72 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { KioskScreen } from "./KioskScreen";
+import { useHScroll } from "./useHScroll";
 
 /**
- * Hero en dos columnas: el titular y la lista de productos a la izquierda,
- * el producto activo a la derecha. Ningún texto va encima de las imágenes.
- * Los productos avanzan solos; la barra de cada uno marca el tiempo.
+ * La familia de productos, a la vista de una sola vez (como la foto de línea de Apple).
+ * Cada tarjeta tiene la misma estructura: nombre y una línea arriba, sobre fondo
+ * liso; su imagen abajo, sin texto encima. Cada una lleva a su capítulo.
+ * Entran en cascada y, en escritorio, la fila se queda fija y avanza de lado con
+ * el scroll. Un reflector recorre los productos (solo, o siguiendo el scroll) y,
+ * con el mouse, la tarjeta se inclina y la luz sigue al cursor.
  */
 
-type Scene = { name: string; line: string; accent: string; render: (on: boolean) => React.ReactNode };
+type Item = { name: string; href: string; line: string; accent: string; glow: string; visual: React.ReactNode };
 
-const photo = "kenburns object-cover";
-
-/** QuickTurno: un teléfono con la conversación de WhatsApp escribiéndose */
-function Phone({ on }: { on: boolean }) {
-  const msgs: { me?: boolean; t: string }[] = [
-    { t: "¿Tienen espacio mañana para un corte?" },
-    { me: true, t: "¡Hola! Tengo 11:00, 13:30 y 17:00. ¿Cuál te acomoda?" },
-    { t: "La de 13:30" },
-    { me: true, t: "Listo, quedó agendada para mañana a las 13:30. ✓" },
-  ];
+/** Foto que se funde con el fondo de la tarjeta, sin un corte duro */
+function Photo({ src, alt, position = "center" }: { src: string; alt: string; position?: string }) {
   return (
-    <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(60%_60%_at_50%_70%,#5b21b6_0%,#1e0b45_50%,#07050d_100%)]">
-      <div className="flex aspect-[9/17] w-[min(62%,300px)] flex-col overflow-hidden rounded-[36px] bg-[#0b141a] p-1.5 shadow-[0_30px_80px_rgba(0,0,0,0.6)] ring-1 ring-white/15">
-        <div className="flex items-center gap-2.5 rounded-t-[30px] bg-[#1f2c34] px-4 pb-3 pt-5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#7c3aed] text-[13px] font-semibold text-white">B</span>
+    <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_28%)]">
+      <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 300px, 72vw" className="drift object-cover" style={{ objectPosition: position }} />
+    </div>
+  );
+}
+
+/** QuickTurno: el teléfono asoma desde abajo y la conversación se vuelve a escribir */
+function Phone() {
+  const root = useRef<HTMLDivElement>(null);
+  const [round, setRound] = useState(0);
+  const msgs: { me?: boolean; t: string }[] = [
+    { t: "¿Tienen espacio mañana?" },
+    { me: true, t: "Tengo 11:00 y 13:30. ¿Cuál te acomoda?" },
+    { t: "La de 13:30" },
+    { me: true, t: "Listo, quedó agendada. ✓" },
+  ];
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    let t = 0;
+    const io = new IntersectionObserver(([e]) => {
+      clearInterval(t);
+      if (e.isIntersecting) t = window.setInterval(() => setRound((r) => r + 1), 7000);
+    });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      clearInterval(t);
+    };
+  }, []);
+
+  return (
+    <div ref={root} className="absolute inset-x-0 bottom-0 top-2 flex justify-center">
+      <div className="flex h-[118%] w-[78%] flex-col overflow-hidden rounded-[30px] bg-[#0b141a] p-1.5 shadow-[0_30px_60px_rgba(0,0,0,0.6)] ring-1 ring-white/15 transition duration-700 group-hover:-translate-y-2 group-data-[on]:-translate-y-2">
+        <div className="flex items-center gap-2 rounded-t-[24px] bg-[#1f2c34] px-3 pb-2.5 pt-4">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#7c3aed] text-[11px] font-semibold text-white">B</span>
           <span className="leading-tight">
-            <span className="block text-[13px] font-semibold text-white">Barbería Central</span>
-            <span className="block text-[11px] text-[#8ee6c4]">en línea</span>
+            <span className="block text-[11px] font-semibold text-white">Barbería Central</span>
+            <span className="block text-[10px] text-[#8ee6c4]">en línea</span>
           </span>
         </div>
-        {/* Se vuelve a montar cada vez que la escena entra, así la conversación se escribe de nuevo */}
-        <div key={String(on)} className="flex flex-1 flex-col justify-end gap-2 px-3 pb-4 text-[12px] leading-snug sm:text-[13px]" aria-hidden>
+        <div key={round} className="flex flex-col gap-1.5 px-2.5 pt-3 text-[11px] leading-snug" aria-hidden>
           {msgs.map((m, k) => (
             <p
               key={k}
-              className={`msg-in max-w-[85%] rounded-2xl px-3 py-2 ${m.me ? "ml-auto rounded-tr-md bg-[#005c4b] text-white" : "rounded-tl-md bg-[#202c33] text-white/90"}`}
-              style={{ animationDelay: on ? `${0.3 + k * 0.9}s` : "0s" }}
+              className={`msg-in max-w-[88%] rounded-xl px-2.5 py-1.5 ${m.me ? "ml-auto rounded-tr-sm bg-[#005c4b] text-white" : "rounded-tl-sm bg-[#202c33] text-white/90"}`}
+              style={{ animationDelay: `${0.4 + k * 0.8}s` }}
             >
               {m.t}
             </p>
@@ -49,126 +77,137 @@ function Phone({ on }: { on: boolean }) {
   );
 }
 
-const scenes: Scene[] = [
+const items: Item[] = [
   {
     name: "FleetNautic",
+    href: "#fleetnautic",
     line: "Reservas, flota y tripulación bajo control.",
     accent: "#2dd4bf",
-    render: () => <Image src="/assets/nautica/pesca-yate.jpg" alt="Yate de pesca deportiva navegando cerca de la costa" fill sizes="(min-width: 1024px) 50vw, 100vw" className={photo} priority />,
+    glow: "rgba(45,212,191,0.18)",
+    visual: <Photo src="/assets/nautica/pesca-yate.jpg" alt="Yate de pesca deportiva navegando cerca de la costa" position="62% 50%" />,
   },
   {
     name: "QuickTurno",
+    href: "#quickturno",
     line: "Tu WhatsApp contesta y agenda solo.",
     accent: "#a78bfa",
-    render: (on) => <Phone on={on} />,
+    glow: "rgba(124,58,237,0.35)",
+    visual: <Phone />,
   },
   {
     name: "Xayac",
+    href: "#xayac",
     line: "El checador que sí sabe dónde estás.",
     accent: "#ff4d5e",
-    render: () => (
-      <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(55%_55%_at_50%_60%,rgba(225,29,46,0.45)_0%,#160608_55%,#000_100%)]">
-        <KioskScreen className="w-[min(64%,380px)]" />
+    glow: "rgba(225,29,46,0.35)",
+    visual: (
+      <div className="absolute inset-0 flex items-end justify-center pb-2">
+        <KioskScreen className="w-[74%] transition duration-700 group-hover:-translate-y-2 group-data-[on]:-translate-y-2" />
       </div>
     ),
   },
   {
     name: "Tractio",
+    href: "#tractio",
     line: "La utilidad real de cada viaje.",
     accent: "#5b93ff",
-    render: () => <Image src="/assets/tractio/tractocamion.jpg" alt="Tractocamión en carretera" fill sizes="(min-width: 1024px) 50vw, 100vw" className={photo} />,
+    glow: "rgba(4,87,234,0.25)",
+    visual: <Photo src="/assets/tractio/tractocamion.jpg" alt="Tractocamión en carretera" position="40% 50%" />,
   },
 ];
 
-const DURATION = 6000;
+/** Una tarjeta: se inclina hacia el cursor y una luz lo sigue */
+function Tile({ it, k, on, onEnter }: { it: Item; k: number; on: boolean; onEnter: () => void }) {
+  const ref = useRef<HTMLAnchorElement>(null);
 
-export function HeroShowcase({ children }: { children: React.ReactNode }) {
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const elapsed = useRef(0);
-
-  // Reloj propio: avanza con requestAnimationFrame, se detiene en pausa y pasa al siguiente al llegar a 100 %
-  useEffect(() => {
-    if (paused) return;
-    let raf = 0;
-    let last = performance.now();
-    const tick = (now: number) => {
-      elapsed.current += Math.min(100, now - last);
-      last = now;
-      if (elapsed.current >= DURATION) {
-        elapsed.current = 0;
-        setI((v) => (v + 1) % scenes.length);
-      }
-      setProgress(elapsed.current / DURATION);
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [paused]);
-
-  const go = (k: number) => {
-    elapsed.current = 0;
-    setProgress(0);
-    setI(k);
+  const move = (e: PointerEvent<HTMLAnchorElement>) => {
+    const el = ref.current;
+    if (!el || e.pointerType !== "mouse") return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--mx", `${x * 100}%`);
+    el.style.setProperty("--my", `${y * 100}%`);
+    el.style.setProperty("--rx", `${(0.5 - y) * 8}deg`);
+    el.style.setProperty("--ry", `${(x - 0.5) * 10}deg`);
+  };
+  const leave = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
   };
 
   return (
-    <div className="wrap grid items-center gap-x-14 gap-y-10 lg:min-h-[calc(100svh-136px)] lg:grid-cols-[1fr_1.05fr]">
-      <div className="text-center lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left">{children}</div>
-
-      {/* Escenario: solo imagen, sin texto encima */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-card ring-1 ring-white/10 sm:aspect-[16/11] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:aspect-auto lg:h-[min(calc(100svh-136px),720px)]">
-        {scenes.map((s, k) => (
-          <div
-            key={s.name}
-            aria-hidden={k !== i}
-            data-on={k === i ? "" : undefined}
-            className={`absolute inset-0 transition-opacity duration-[900ms] ease-out ${k === i ? "opacity-100" : "pointer-events-none opacity-0"}`}
-          >
-            {s.render(k === i)}
-          </div>
-        ))}
+    <li className="w-[72vw] max-w-[300px] shrink-0 snap-start md:w-[min(440px,calc((100svh-210px)*0.75))] md:max-w-none">
+      <div className="hero-tile [perspective:1000px]" style={{ animationDelay: `${0.85 + k * 0.12}s` }}>
+      <a
+        ref={ref}
+        href={it.href}
+        onPointerEnter={onEnter}
+        onPointerMove={move}
+        onPointerLeave={leave}
+        data-on={on ? "" : undefined}
+        className="tile group relative flex aspect-[3/4] flex-col overflow-hidden rounded-[28px] bg-card ring-1 ring-white/[0.08]"
+        style={{ backgroundImage: `radial-gradient(90% 60% at 50% 100%, ${it.glow} 0%, transparent 70%)`, ["--accent" as string]: it.accent }}
+      >
+        <span className="relative z-10 block p-6 pb-0 md:p-7 md:pb-0">
+          <span className="flex items-center gap-2 text-[15px] font-semibold md:text-[17px]" style={{ color: it.accent }}>
+            {it.name}
+            <span aria-hidden className="tile-dot h-1.5 w-1.5 rounded-full" style={{ background: it.accent }} />
+          </span>
+          <span className="mt-1 block text-[17px] font-medium leading-snug text-mist md:text-[clamp(1.0625rem,2.4svh,1.375rem)]">{it.line}</span>
+        </span>
+        <span className="relative mt-4 block flex-1">{it.visual}</span>
+        <span aria-hidden className="tile-light pointer-events-none absolute inset-0 z-20" />
+        <span aria-hidden className="absolute bottom-4 right-4 z-30 flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-mist opacity-0 backdrop-blur transition duration-300 group-hover:opacity-100">
+          ›
+        </span>
+      </a>
       </div>
+    </li>
+  );
+}
 
-      {/* Lista de productos: en escritorio con su descripción; en celular, pestañas compactas */}
-      <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
-        <div role="tablist" aria-label="Productos" className="grid grid-cols-4 gap-3 lg:grid-cols-1 lg:gap-0">
-          {scenes.map((s, k) => (
-            <button
-              key={s.name}
-              role="tab"
-              aria-selected={k === i}
-              onClick={() => go(k)}
-              className="group text-left lg:border-t lg:border-white/10 lg:py-3.5"
-            >
-              <span className="block h-[3px] overflow-hidden rounded-full bg-white/15 lg:hidden">
-                <span className="block h-full origin-left rounded-full" style={{ background: s.accent, transform: `scaleX(${k === i ? progress : 0})` }} />
-              </span>
-              <span className="mt-2.5 flex items-baseline gap-3 lg:mt-0">
-                <span className={`text-[13px] font-semibold transition sm:text-[15px] ${k === i ? "" : "text-haze group-hover:text-mist"}`} style={k === i ? { color: s.accent } : undefined}>
-                  {s.name}
-                </span>
-                <span className={`hidden text-[15px] transition lg:inline ${k === i ? "text-mist" : "text-haze/70 group-hover:text-haze"}`}>{s.line}</span>
-              </span>
-              <span className="mt-3 hidden h-[2px] overflow-hidden rounded-full bg-white/10 lg:block">
-                <span className="block h-full origin-left rounded-full" style={{ background: s.accent, transform: `scaleX(${k === i ? progress : 0})` }} />
-              </span>
-            </button>
+export function HeroShowcase() {
+  const { outer, track, pinned, runway, progress } = useHScroll();
+  const [auto, setAuto] = useState(0);
+  const [hover, setHover] = useState<number | null>(null);
+  const n = items.length;
+
+  // Mientras la fila avanza con el scroll, el reflector sigue al producto al frente;
+  // en celular sigue al deslizar; arriba del todo en escritorio pasa solo de uno a otro.
+  const scrolling = !pinned || progress > 0.01;
+  const on = hover ?? (scrolling ? Math.min(n - 1, Math.round(progress * (n - 1))) : auto);
+
+  useEffect(() => {
+    if (hover !== null || scrolling) return;
+    const t = window.setInterval(() => setAuto((v) => (v + 1) % n), 3200);
+    return () => clearInterval(t);
+  }, [hover, scrolling, n]);
+
+  return (
+    <div ref={outer} className="relative" style={pinned ? { height: `calc(100svh + ${runway}px)` } : undefined}>
+      <div className={pinned ? "sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pt-14" : ""}>
+        <ul
+          ref={track}
+          aria-label="Nuestros productos"
+          onPointerLeave={() => setHover(null)}
+          className={`flex gap-4 pb-2 pl-[max(1.5rem,calc((100vw-1200px)/2))] pr-6 pt-3 text-left md:gap-6 ${
+            pinned ? "w-max will-change-transform" : "carousel snap-x snap-mandatory overflow-x-auto"
+          }`}
+        >
+          {items.map((it, k) => (
+            <Tile key={it.name} it={it} k={k} on={on === k} onEnter={() => setHover(k)} />
           ))}
-        </div>
-        <div className="mt-4 flex items-center justify-between gap-4 lg:mt-2">
-          <p className="text-[15px] text-mist lg:hidden">{scenes[i].line}</p>
-          <button
-            type="button"
-            onClick={() => setPaused((v) => !v)}
-            aria-label={paused ? "Reanudar" : "Pausar"}
-            className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-mist transition hover:bg-white/20"
-          >
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
-              {paused ? <path d="M4 2.5v11l9.5-5.5z" /> : <path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" />}
-            </svg>
-          </button>
+        </ul>
+        <div className="wrap mt-6 flex items-center gap-4" aria-hidden>
+          <span className="w-24 text-sm font-medium" style={{ color: items[on].accent }}>
+            {items[on].name}
+          </span>
+          <span className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-white/15">
+            <span className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-white/70" style={{ transform: `scaleX(${Math.max(0.04, progress)})` }} />
+          </span>
         </div>
       </div>
     </div>

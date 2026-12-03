@@ -56,10 +56,6 @@ export function ChatDemo() {
   const script = scripts[giro];
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const t = setTimeout(() => setShown(script.msgs.length), 0);
-      return () => clearTimeout(t);
-    }
     const timers = script.msgs.map((_, i) => setTimeout(() => setShown(i + 1), 500 + i * 1300));
     return () => timers.forEach(clearTimeout);
   }, [script]);

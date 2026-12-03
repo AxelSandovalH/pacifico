@@ -25,6 +25,41 @@ export function ProcuraArt() {
   );
 }
 
+/**
+ * FleetNautic: una reserva se vuelve salida, con barco y tripulación, y su ingreso
+ * queda en los reportes. Ejemplo ilustrativo, no datos de un cliente.
+ */
+export function FleetArt() {
+  const steps = [
+    { k: "Reserva", v: "Pesca deportiva · 6 personas" },
+    { k: "Salida", v: "Sábado 7:00 · Yate asignado" },
+    { k: "Tripulación", v: "Capitán y 2 marineros" },
+    { k: "Ingreso", v: "En reportes, MXN y USD" },
+  ];
+  return (
+    <div aria-hidden className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(70%_80%_at_50%_100%,#0b4a44_0%,#051a18_50%,#020706_100%)]">
+      <ol className="w-[min(80%,360px)]">
+        {steps.map((s, i) => (
+          <li key={s.k} className="relative pb-3 last:pb-0">
+            <div
+              className="chain-step flex items-center justify-between gap-4 rounded-2xl bg-white/[0.07] px-4 py-3 ring-1 ring-white/10"
+              style={{ animationDelay: `${i * 0.6}s`, ["--chain" as string]: "rgba(45, 212, 191, 0.16)" }}
+            >
+              <span className="min-w-0">
+                <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#5eead4]">{s.k}</span>
+                <span className="block truncate text-[14px] font-medium text-white sm:text-[15px]">{s.v}</span>
+              </span>
+              <span className="chain-check flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2dd4bf] text-[12px] text-black" style={{ animationDelay: `${i * 0.6}s` }}>
+                ✓
+              </span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 /** Evolucionamos: barras que crecen semana a semana */
 export function EvolveArt() {
   const bars = [28, 36, 34, 48, 56, 54, 68, 82];

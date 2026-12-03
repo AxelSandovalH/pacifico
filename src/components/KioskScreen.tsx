@@ -29,12 +29,6 @@ export function KioskScreen({ className = "", alt = "Kiosko checador Xayac con c
     const el = box.current;
     const v = video.current;
     if (!el || !v) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      v.preload = "auto";
-      v.addEventListener("loadeddata", () => (v.currentTime = 6), { once: true });
-      v.load();
-      return;
-    }
     // Se reproduce solo si el kiosko está en pantalla y visible (no en una escena oculta)
     const io = new IntersectionObserver(
       ([e]) => {

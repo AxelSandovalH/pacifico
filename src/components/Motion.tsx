@@ -3,22 +3,41 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import Lenis from "lenis";
 
 /**
- * Movimiento de toda la página:
- * - scroll suave con inercia (Lenis)
- * - [data-split]: las palabras suben desde abajo al entrar en pantalla
- * - [data-reveal]: la imagen se revela con una cortina
- * - [data-fade]: aparece con un leve desplazamiento
- * - [data-rise]: la ventana del producto se endereza con el scroll
- * Con "reducir movimiento" activado no se anima nada.
+ * La página se construye con el scroll: cada pieza avanza según cuánto has bajado,
+ * se detiene si te detienes y se desarma si subes.
+ * - titulares (h2.display): palabra por palabra
+ * - .label: las letras se descifran hasta formar la palabra
+ * - párrafos y h3: línea por línea desde una máscara
+ * - [data-line]: la línea se dibuja de izquierda a derecha
+ * - [data-fade]: el bloque sube y aparece; los hermanos van escalonados
+ * - fotos dentro de [data-fade]: se descubren de abajo hacia arriba
+ * - enlaces y botones: aparecen al final
+ * - [data-count]: el número cuenta con el scroll
+ * - [data-zoom]: la tarjeta grande crece hasta su tamaño y su foto se asienta
+ * - [data-hero-out]: el texto del hero se aleja al bajar
+ * Lo que está dentro de [data-nobuild] o de .process-card tiene su propia animación.
+ *
+ * No depende de "reducir movimiento" del sistema: en muchas laptops con Windows
+ * viene apagado por rendimiento y dejaba la página sin vida. Todo es suave,
+ * sin parpadeos ni giros, y solo responde al scroll.
  */
+
+/** Tramo del scroll en que se construye una pieza: de que asoma hasta que llega a 60% de la pantalla */
+const range = (trigger: Element, shift = 0) => ({
+  trigger,
+  start: `top ${96 - shift}%`,
+  end: `top ${60 - shift}%`,
+  scrub: 0.6,
+});
+
 export function Motion() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    gsap.registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin);
 
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
     lenis.on("scroll", ScrollTrigger.update);
@@ -38,100 +57,157 @@ export function Motion() {
     };
     document.addEventListener("click", onClick);
 
+    const splits: SplitText[] = [];
+    const scope = "main > section:not(:first-child)";
+    const skip = (el: Element) => !!el.closest("[data-nobuild], .process-card");
+
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>("[data-split]").forEach((el) => {
-        gsap.from(el.querySelectorAll(".w-in"), {
-          yPercent: 110,
-          duration: 1.1,
-          ease: "expo.out",
-          stagger: 0.045,
-          scrollTrigger: { trigger: el, start: "top 88%" },
-        });
-      });
-
-      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
-        const img = el.querySelector("img");
-        const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 85%" } });
-        tl.fromTo(
-          el,
-          { clipPath: "inset(0% 0% 100% 0%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut" },
-        );
-        if (img) tl.from(img, { scale: 1.25, duration: 1.6, ease: "expo.out" }, 0.15);
-      });
-
+      // Bloques; los hermanos (tarjetas en fila) van un poco escalonados
       gsap.utils.toArray<HTMLElement>("[data-fade]").forEach((el) => {
-        gsap.from(el, {
-          y: 28,
-          opacity: 0,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 90%" },
-        });
+        const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.hasAttribute("data-fade")) : [];
+        const idx = Math.max(0, sibs.indexOf(el));
+        gsap.from(el, { y: 60, opacity: 0, ease: "none", scrollTrigger: range(el, idx * 6) });
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-        const amount = Number(el.dataset.parallax || 12);
-        gsap.fromTo(
-          el,
-          { yPercent: -amount },
-          {
-            yPercent: amount,
-            ease: "none",
-            scrollTrigger: { trigger: el.parentElement, scrub: true },
-          },
-        );
+      // Líneas divisorias
+      gsap.utils.toArray<HTMLElement>("[data-line]").forEach((el) => {
+        gsap.fromTo(el, { scaleX: 0 }, { scaleX: 1, ease: "none", transformOrigin: "left center", scrollTrigger: range(el) });
       });
 
-      // Números que cuentan al entrar en pantalla
+      // Fotos dentro de tarjetas
+      gsap.utils.toArray<HTMLElement>(`${scope} [data-fade] img`).forEach((img) => {
+        if (img.closest("[data-zoom]") || skip(img)) return;
+        const box = img.parentElement!;
+        const tl = gsap.timeline({ scrollTrigger: range(box, -4) });
+        tl.fromTo(box, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none" });
+        tl.fromTo(img, { scale: 1.35 }, { scale: 1, ease: "none" }, 0);
+      });
+
+      // Enlaces y botones: al final del tramo
+      gsap.utils.toArray<HTMLElement>(`${scope} a`).forEach((el) => {
+        if (skip(el)) return;
+        gsap.from(el, { opacity: 0, scale: 0.85, y: 16, ease: "none", scrollTrigger: range(el, 8) });
+      });
+
+      // Números que cuentan con el scroll
       gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
         const end = Number(el.dataset.count);
-        const pad = Number(el.dataset.pad || 0);
+        const suffix = el.dataset.suffix || "";
         const state = { v: 0 };
-        el.textContent = "0".padStart(pad, "0");
+        const fmt = (v: number) => Math.round(v).toLocaleString("en-US") + suffix;
+        el.textContent = fmt(0);
         gsap.to(state, {
           v: end,
-          duration: 1.8,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 88%" },
+          ease: "power1.out",
+          scrollTrigger: range(el, 4),
           onUpdate: () => {
-            el.textContent = String(Math.round(state.v)).padStart(pad, "0");
+            el.textContent = fmt(state.v);
           },
         });
       });
 
-      // Líneas que se dibujan con el scroll
-      gsap.utils.toArray<HTMLElement>("[data-draw]").forEach((el) => {
+      // Tarjetas grandes: crecen hasta su lugar y la foto se asienta
+      gsap.utils.toArray<HTMLElement>("[data-zoom]").forEach((el) => {
         gsap.fromTo(
           el,
-          { scaleX: 0 },
+          { scale: 0.88, borderRadius: 48, opacity: 0.4 },
           {
-            scaleX: 1,
+            scale: 1,
+            borderRadius: 28,
+            opacity: 1,
             ease: "none",
-            transformOrigin: "left center",
-            scrollTrigger: { trigger: el.parentElement, start: "top 75%", end: "bottom 55%", scrub: true },
+            scrollTrigger: { trigger: el, start: "top 100%", end: "top 35%", scrub: 0.6 },
           },
         );
+        el.querySelectorAll("img").forEach((img) => {
+          gsap.fromTo(
+            img,
+            { scale: 1.22, yPercent: -6 },
+            { scale: 1.04, yPercent: 4, ease: "none", scrollTrigger: { trigger: el, start: "top 100%", end: "bottom 0%", scrub: true } },
+          );
+        });
       });
 
-      // La ventana del hero se endereza al bajar, como en las presentaciones de Apple
-      gsap.utils.toArray<HTMLElement>("[data-rise]").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { rotateX: 18, scale: 0.92, y: 40 },
-          {
-            rotateX: 0,
-            scale: 1,
-            y: 0,
-            ease: "none",
-            scrollTrigger: { trigger: el, start: "top 95%", end: "top 25%", scrub: true },
-          },
-        );
+      // Hero: el texto se aleja y se desvanece al bajar
+      gsap.utils.toArray<HTMLElement>("[data-hero-out]").forEach((el) => {
+        gsap.to(el, {
+          y: -70,
+          opacity: 0.15,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top 12%", end: "bottom -20%", scrub: true },
+        });
       });
     });
 
+    // El texto se parte cuando las fuentes ya cargaron, para que los cortes sean los
+    // reales. autoSplit vuelve a partir (y a crear la animación) si cambia el ancho.
+    let alive = true;
+    const build = () => {
+      if (!alive) return;
+      ctx.add(() => {
+        // Titulares: palabra por palabra
+        gsap.utils.toArray<HTMLElement>("main h2.display").forEach((el) => {
+          el.removeAttribute("data-fade");
+          splits.push(
+            SplitText.create(el, {
+              type: "words",
+              mask: "words",
+              wordsClass: "pb-[0.08em]",
+              autoSplit: true,
+              onSplit: (self) => gsap.from(self.words, { yPercent: 115, stagger: 0.12, ease: "none", scrollTrigger: range(el) }),
+            }),
+          );
+        });
+
+        // Etiquetas: las letras se descifran
+        gsap.utils.toArray<HTMLElement>(`${scope} .label`).forEach((el) => {
+          if (skip(el)) return;
+          const text = el.textContent || "";
+          el.textContent = " ";
+          gsap.to(el, {
+            ease: "none",
+            scrambleText: { text, chars: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", speed: 0.6 },
+            scrollTrigger: range(el, -2),
+          });
+        });
+
+        // Párrafos y subtítulos: línea por línea
+        gsap.utils.toArray<HTMLElement>(`${scope} p, ${scope} h3`).forEach((el) => {
+          if (skip(el) || el.closest("[aria-hidden], [data-count]") || el.classList.contains("label") || !el.textContent?.trim()) return;
+          splits.push(
+            SplitText.create(el, {
+              type: "lines",
+              mask: "lines",
+              autoSplit: true,
+              onSplit: (self) => gsap.from(self.lines, { yPercent: 110, stagger: 0.15, ease: "none", scrollTrigger: range(el, 3) }),
+            }),
+          );
+        });
+      });
+      ScrollTrigger.refresh();
+    };
+    if (document.fonts) document.fonts.ready.then(build);
+    else build();
+
+    // Los rieles horizontales fijan su altura después de montarse; si el alto de la
+    // página cambia, hay que volver a medir dónde empieza cada animación.
+    let last = document.body.scrollHeight;
+    let timer = 0;
+    const ro = new ResizeObserver(() => {
+      const h = document.body.scrollHeight;
+      if (Math.abs(h - last) < 2) return;
+      last = h;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+    ro.observe(document.body);
+
     return () => {
+      alive = false;
+      ro.disconnect();
+      clearTimeout(timer);
       ctx.revert();
+      splits.forEach((s) => s.revert());
       document.removeEventListener("click", onClick);
       gsap.ticker.remove(raf);
       lenis.destroy();
