@@ -43,6 +43,14 @@ export const products: ProductCardData[] = [
     visual: { type: "photo", src: "/assets/nautica/yate-mar.jpg", alt: "Yate navegando en agua turquesa", position: "45% 50%" },
   },
   {
+    name: "Tractio",
+    href: "#tractio",
+    line: "La utilidad real de cada viaje.",
+    kind: "Transporte",
+    does: ["Utilidad por viaje", "Facturas XML"],
+    visual: { type: "photo", src: "/assets/tractio/patio-aereo.jpg", alt: "Vista aérea de un patio con tráileres estacionados" },
+  },
+  {
     name: "QuickTurno",
     href: "#quickturno",
     line: "Tu WhatsApp agenda solo.",
@@ -59,14 +67,6 @@ export const products: ProductCardData[] = [
     does: ["Huella, RFID y cámara", "Directo a nómina"],
     visual: { type: "kiosk" },
     glow: "rgba(225,29,46,0.4)",
-  },
-  {
-    name: "Tractio",
-    href: "#tractio",
-    line: "La utilidad real de cada viaje.",
-    kind: "Transporte",
-    does: ["Utilidad por viaje", "Facturas XML"],
-    visual: { type: "photo", src: "/assets/tractio/patio-aereo.jpg", alt: "Vista aérea de un patio con tráileres estacionados" },
   },
 ];
 
@@ -146,8 +146,13 @@ export const reasons = [
 
 /* ─── Nosotros ─── */
 
-// TODO: agregar el rol de cada integrante.
-export const team = ["Axel Leonardo Sandoval Heredia", "Jose Luis De Los Santos Sandoval", "Victor Manuel Aguirre"];
+/** Fundadores de Pacífico */
+export const team = [
+  { name: "Axel Leonardo Sandoval Heredia", role: "Cofundador" },
+  { name: "Jose Luis De Los Santos Sandoval", role: "Cofundador" },
+  { name: "Victor Manuel Aguirre", role: "Cofundador" },
+  { name: "Fabricio Gerrain Ramirez", role: "Cofundador" },
+];
 
 /* ─── Datos estructurados para buscadores ─── */
 
@@ -158,6 +163,6 @@ export const organizationJsonLd = {
   url: "https://www.somospacifico.tech",
   logo: "https://www.somospacifico.tech/brand/logo-mark.png",
   email: contactEmail,
-  description: "Empresa de software en Los Cabos, creadora de FleetNautic, QuickTurno, Xayac, Tractio y Procura.",
-  address: { "@type": "PostalAddress", addressLocality: "Los Cabos", addressRegion: "BCS", addressCountry: "MX" },
+  description: "Empresa de desarrollo de software a la medida en Manzanillo, Colima, creadora de FleetNautic, Tractio, QuickTurno, Xayac y Procura.",
+  address: { "@type": "PostalAddress", addressLocality: "Manzanillo", addressRegion: "Colima", addressCountry: "MX" },
 };

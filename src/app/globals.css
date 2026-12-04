@@ -520,3 +520,112 @@ body {
 .cue {
   animation: cue 2s ease-in-out infinite;
 }
+
+/* ─── Tu caso: el plano de la solución se arma pieza por pieza ─── */
+@keyframes bp-in {
+  from { opacity: 0; transform: translateY(12px); filter: blur(6px); }
+}
+.bp-in {
+  animation: bp-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes bp-line {
+  from { transform: scaleY(0); }
+}
+.bp-line {
+  transform-origin: top;
+  animation: bp-line 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ─── Recorrido: barra de avance y capítulos de la página ─── */
+.scroll-progress {
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+
+/* Marco de la ventana: un brillo que recorre el borde despacio */
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes spin-frame {
+  to { --spin: 360deg; }
+}
+.glow-frame {
+  border-radius: 30px;
+  padding: 1px;
+  background: conic-gradient(from var(--spin), rgba(255, 255, 255, 0.07) 0deg, rgba(91, 147, 255, 0.7) 50deg, rgba(45, 212, 191, 0.5) 100deg, rgba(255, 255, 255, 0.07) 170deg, rgba(255, 255, 255, 0.07) 360deg);
+  animation: spin-frame 9s linear infinite;
+  box-shadow: 0 40px 120px -40px rgba(4, 87, 234, 0.45);
+}
+/* Fondo de puntos que se desvanece hacia abajo */
+.grid-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black, transparent 70%);
+}
+/* Ícono del asistente */
+.orb {
+  background: linear-gradient(135deg, #3d8bff, #2dd4bf 55%, #a78bfa);
+  box-shadow: 0 10px 40px -8px rgba(61, 139, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+@keyframes orb-pulse {
+  50% { box-shadow: 0 10px 50px -2px rgba(61, 139, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.35); transform: scale(1.04); }
+}
+.orb.is-busy {
+  animation: orb-pulse 1.2s ease-in-out infinite;
+}
+/* Caja de texto: se ilumina al escribir */
+.prompt-box:focus-within {
+  box-shadow: 0 0 0 1px rgba(91, 147, 255, 0.55), 0 0 60px -12px rgba(61, 139, 255, 0.55);
+}
+/* Ejemplos: toman el color de su producto al pasar el mouse */
+.preset:hover {
+  background: color-mix(in srgb, var(--tone) 9%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 45%, transparent);
+}
+/* Análisis: el círculo gira y luego se vuelve palomita */
+@keyframes think-spin {
+  to { transform: rotate(360deg); }
+}
+.think-spin {
+  animation: think-spin 0.7s linear infinite;
+}
+@keyframes think-check {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+.think-check {
+  opacity: 0;
+  animation: think-check 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+/* Nombre de cada producto en su color */
+.prop-name {
+  background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 45%, white));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Luz que recorre la línea del flujo */
+@keyframes flow-run {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(400%); }
+}
+.flow-run {
+  animation: flow-run 3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Nosotros: olas que avanzan sin costura (el trazo mide el doble del ancho) */
+@keyframes wave-drift {
+  to {
+    transform: translateX(-1200px);
+  }
+}
+.wave-drift {
+  animation: wave-drift linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave-drift {
+    animation: none;
+  }
+}

@@ -2,8 +2,10 @@ import { organizationJsonLd } from "@/content/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Motion } from "@/components/layout/Motion";
+import { ScrollRail } from "@/components/layout/ScrollRail";
 import { Hero } from "@/components/sections/Hero";
 import { Products } from "@/components/sections/Products";
+import { YourCase } from "@/components/sections/your-case/YourCase";
 import { CaseStudy } from "@/components/sections/CaseStudy";
 import { FleetNautic } from "@/components/sections/FleetNautic";
 import { QuickTurno } from "@/components/sections/QuickTurno";
@@ -31,14 +33,16 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
       <Motion />
       <Header />
+      <ScrollRail />
       <main id="contenido">
         <Hero />
         <Products />
+        <YourCase />
         <CaseStudy />
         <FleetNautic />
+        <Tractio />
         <QuickTurno />
         <Xayac />
-        <Tractio />
         <Family />
         <Connect />
         <Process />

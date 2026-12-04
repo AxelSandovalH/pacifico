@@ -16,7 +16,7 @@ const interTight = Inter_Tight({
 
 const title = "Pacífico — Software a la medida para negocios reales";
 const description =
-  "Consultoría de software en Los Cabos. Diseñamos y construimos los sistemas que operan flotas, reservas, compras y equipos en campo.";
+  "Desarrollo de software a la medida en Manzanillo, Colima. Diseñamos y construimos los sistemas que operan flotas, reservas, compras y equipos en campo.";
 
 export const viewport: Viewport = {
   themeColor: "#000000",

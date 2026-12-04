@@ -5,7 +5,7 @@ import { HeroLive } from "@/components/visuals/HeroLive";
 /** Pantalla completa de entrada: promesa, acciones y avisos de operación en vivo */
 export function Hero() {
   return (
-    <section className="relative isolate flex min-h-[100svh] items-center overflow-x-clip pb-20 pt-28" aria-labelledby="hero-t">
+    <section id="inicio" className="relative isolate flex min-h-[100svh] items-center overflow-x-clip pb-20 pt-28" aria-labelledby="hero-t">
       <div aria-hidden className="aurora absolute inset-0 -z-10 overflow-hidden opacity-70">
         <span className="left-[18%] top-[-8%] h-[420px] w-[420px] bg-[#0457ea]/40" />
         <span className="left-[48%] top-[4%] h-[360px] w-[360px] bg-[#7c3aed]/30 [animation-delay:-6s]" />
@@ -16,7 +16,7 @@ export function Hero() {
         <HeroLive />
         <div data-hero-out className="relative xl:py-16">
           <p className="hero-fade label text-haze" style={{ animationDelay: "0.05s" }}>
-            Pacífico · Software hecho en Los Cabos
+            Pacífico · Software hecho en Manzanillo, Colima
           </p>
           <h1 id="hero-t" className="display t-hero mx-auto mt-4 max-w-[14ch] [text-wrap:balance]">
             <Split parts={["Software que opera", { t: "negocios reales.", grad: true }]} heroIndexStart={0} />
@@ -28,7 +28,7 @@ export function Hero() {
             <PillLink href="#contacto" size="lg">
               Agenda una llamada
             </PillLink>
-            <TextLink href="#productos">Conoce los productos</TextLink>
+            <TextLink href="#tu-caso">Arma tu solución</TextLink>
           </div>
         </div>
       </div>

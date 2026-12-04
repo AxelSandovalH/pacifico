@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import Lenis from "lenis";
+import { SCROLL_EVENT } from "@/lib/scroll";
 
 /**
  * La página se construye con el scroll: cada pieza avanza según cuánto has bajado,
@@ -57,6 +58,13 @@ export function Motion() {
       lenis.scrollTo(el, { offset: id === "#top" ? 0 : -8 });
     };
     document.addEventListener("click", onClick);
+    // Desplazamientos pedidos desde otros componentes (ver lib/scroll)
+    const onScrollTo = (e: Event) => {
+      const { el, offset } = (e as CustomEvent<{ el: HTMLElement; offset: number }>).detail;
+      e.preventDefault();
+      lenis.scrollTo(el, { offset });
+    };
+    window.addEventListener(SCROLL_EVENT, onScrollTo);
 
     const splits: SplitText[] = [];
     const scope = "main > section:not(:first-child)";
@@ -217,6 +225,7 @@ export function Motion() {
       ctx.revert();
       splits.forEach((s) => s.revert());
       document.removeEventListener("click", onClick);
+      window.removeEventListener(SCROLL_EVENT, onScrollTo);
       gsap.ticker.remove(raf);
       lenis.destroy();
     };
