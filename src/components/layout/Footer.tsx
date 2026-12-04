@@ -5,9 +5,9 @@ const columns: { title: string; links: { label: string; href: string; ext?: bool
     title: "Productos",
     links: [
       { label: "FleetNautic", href: "https://www.fleetnautic.com", ext: true },
+      { label: "Tractio", href: "https://www.tractio.com.mx", ext: true },
       { label: "QuickTurno", href: "https://www.quickturno.app", ext: true },
       { label: "Xayac", href: "https://www.xayac.com", ext: true },
-      { label: "Tractio", href: "https://www.tractio.com.mx", ext: true },
       { label: "Procura", href: "https://www.procuraos.app", ext: true },
       { label: "Cabo Rico", href: "https://www.caboricotours.com", ext: true },
     ],
@@ -33,7 +33,7 @@ const columns: { title: string; links: { label: string; href: string; ext?: bool
     title: "Contacto",
     links: [
       { label: "contacto@somospacifico.tech", href: "mailto:contacto@somospacifico.tech" },
-      { label: "Los Cabos, Baja California Sur", href: "#contacto" },
+      { label: "Manzanillo, Colima", href: "#contacto" },
     ],
   },
 ];
@@ -64,7 +64,7 @@ export function Footer() {
         </div>
         <div className="flex flex-col justify-between gap-3 pt-6 sm:flex-row">
           <p>Copyright © 2026 Pacífico. Todos los derechos reservados.</p>
-          <p>Hecho en Los Cabos, México.</p>
+          <p>Orgullosamente manzanillenses · Hecho en Manzanillo, Colima, México.</p>
         </div>
       </div>
     </footer>
