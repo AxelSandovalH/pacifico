@@ -15,7 +15,7 @@ import { useFocusRow, type FocusMode } from "@/hooks/useFocusRow";
 
 const hoverZoom = "transition-transform duration-[1.6s] ease-out group-hover:scale-[1.04]";
 
-function Visual({ visual }: { visual: CardVisual }) {
+export function Visual({ visual }: { visual: CardVisual }) {
   switch (visual.type) {
     case "photo":
       return (

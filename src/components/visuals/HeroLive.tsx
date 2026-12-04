@@ -39,11 +39,12 @@ const slots: Ev[][] = [
 
 const all = [0, 1].flatMap((k) => slots.map((s) => s[k]));
 
+// Posiciones respecto a la pantalla completa del hero (debajo del encabezado)
 const place = [
-  "left-0 top-[6%]",
-  "left-[3%] bottom-[8%]",
-  "right-0 top-[14%]",
-  "right-[2%] bottom-[2%]",
+  "left-0 top-[20%]",
+  "left-[3%] bottom-[16%]",
+  "right-0 top-[26%]",
+  "right-[2%] bottom-[10%]",
 ];
 
 function Card({ ev, wide }: { ev: Ev; wide?: boolean }) {
@@ -76,7 +77,7 @@ export function HeroLive() {
   return (
     <>
       {/* Pantallas anchas: una esquina cambia cada 1.6 s, así siempre hay algo pasando */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-[var(--gutter)] inset-y-0 hidden xl:block">
+      <div aria-hidden className="pointer-events-none absolute inset-x-[var(--gutter)] inset-y-0 hidden xl:block 2xl:inset-x-[calc(var(--gutter)*2)]">
         {slots.map((evs, i) => {
           const round = Math.floor((tick + (4 - i)) / 4);
           return (

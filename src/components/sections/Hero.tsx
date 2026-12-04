@@ -2,26 +2,30 @@ import { Split } from "@/components/ui/Split";
 import { PillLink, TextLink } from "@/components/ui/Links";
 import { HeroLive } from "@/components/visuals/HeroLive";
 
-/** Pantalla completa de entrada: promesa, acciones y avisos de operación en vivo */
+/**
+ * Pantalla completa de entrada: promesa, acciones y avisos de operación en vivo.
+ * Ocupa todo el viewport, de orilla a orilla: los avisos se reparten por toda la
+ * pantalla (no dentro del contenedor de 1200px) y el titular escala con el ancho.
+ */
 export function Hero() {
   return (
-    <section id="inicio" className="relative isolate flex min-h-[100svh] items-center overflow-x-clip pb-20 pt-28" aria-labelledby="hero-t">
+    <section id="inicio" className="relative isolate flex min-h-[100svh] w-full items-center overflow-x-clip pb-20 pt-28" aria-labelledby="hero-t">
       <div aria-hidden className="aurora absolute inset-0 -z-10 overflow-hidden opacity-70">
-        <span className="left-[18%] top-[-8%] h-[420px] w-[420px] bg-[#0457ea]/40" />
-        <span className="left-[48%] top-[4%] h-[360px] w-[360px] bg-[#7c3aed]/30 [animation-delay:-6s]" />
-        <span className="left-[62%] top-[-12%] h-[320px] w-[320px] bg-[#14b8a6]/25 [animation-delay:-12s]" />
-        <span className="left-[30%] top-[18%] h-[260px] w-[260px] bg-[#e11d2e]/20 [animation-delay:-3s]" />
+        <span className="left-[18%] top-[-8%] h-[32vw] w-[32vw] bg-[#0457ea]/40" />
+        <span className="left-[48%] top-[4%] h-[28vw] w-[28vw] bg-[#7c3aed]/30 [animation-delay:-6s]" />
+        <span className="left-[62%] top-[-12%] h-[24vw] w-[24vw] bg-[#14b8a6]/25 [animation-delay:-12s]" />
+        <span className="left-[30%] top-[18%] h-[20vw] w-[20vw] bg-[#e11d2e]/20 [animation-delay:-3s]" />
       </div>
-      <div className="wrap relative text-center">
+      <div className="w-full px-[var(--gutter)] text-center">
         <HeroLive />
         <div data-hero-out className="relative xl:py-16">
           <p className="hero-fade label text-haze" style={{ animationDelay: "0.05s" }}>
             Pacífico · Software hecho en Manzanillo, Colima
           </p>
-          <h1 id="hero-t" className="display t-hero mx-auto mt-4 max-w-[14ch] [text-wrap:balance]">
+          <h1 id="hero-t" className="display t-hero mx-auto mt-4 max-w-[16ch] [text-wrap:balance]">
             <Split parts={["Software que opera", { t: "negocios reales.", grad: true }]} heroIndexStart={0} />
           </h1>
-          <p className="hero-fade t-sub mx-auto mt-5 max-w-[34rem] text-haze" style={{ animationDelay: "0.45s" }}>
+          <p className="hero-fade t-sub mx-auto mt-6 max-w-[38rem] text-haze" style={{ animationDelay: "0.45s" }}>
             Creamos nuestros propios productos y sistemas a la medida para empresas que no pueden detenerse.
           </p>
           <div className="hero-fade mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" style={{ animationDelay: "0.6s" }}>
