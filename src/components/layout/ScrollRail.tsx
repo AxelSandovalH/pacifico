@@ -11,7 +11,6 @@ import { useEffect, useRef, useState } from "react";
 const chapters = [
   { id: "inicio", label: "Inicio" },
   { id: "productos", label: "Productos" },
-  { id: "tu-caso", label: "Tu caso" },
   { id: "fleetnautic", label: "FleetNautic" },
   { id: "tractio", label: "Tractio" },
   { id: "quickturno", label: "QuickTurno" },

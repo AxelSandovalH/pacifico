@@ -32,7 +32,7 @@ export function Hero() {
             <PillLink href="#contacto" size="lg">
               Agenda una llamada
             </PillLink>
-            <TextLink href="#tu-caso">Arma tu solución</TextLink>
+            <TextLink href="#productos">Conoce los productos</TextLink>
           </div>
         </div>
       </div>

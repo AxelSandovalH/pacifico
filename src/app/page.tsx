@@ -5,7 +5,6 @@ import { Motion } from "@/components/layout/Motion";
 import { ScrollRail } from "@/components/layout/ScrollRail";
 import { Hero } from "@/components/sections/Hero";
 import { Products } from "@/components/sections/Products";
-import { YourCase } from "@/components/sections/your-case/YourCase";
 import { CaseStudy } from "@/components/sections/CaseStudy";
 import { FleetNautic } from "@/components/sections/FleetNautic";
 import { QuickTurno } from "@/components/sections/QuickTurno";
@@ -37,7 +36,6 @@ export default function Home() {
       <main id="contenido">
         <Hero />
         <Products />
-        <YourCase />
         <CaseStudy />
         <FleetNautic />
         <Tractio />
