@@ -684,26 +684,15 @@ body {
   mix-blend-mode: screen;
 }
 
-/* Mantarraya: nada detrás del contenido; MantaPass mueve el contenedor.
-   Aquí solo va el aleteo de lado a lado, que le da vida mientras avanza. */
+/* Mantarraya: nada detrás del contenido; MantaPass la mueve cuadro a cuadro */
 .manta-pass {
   mix-blend-mode: screen;
 }
-@keyframes manta-bob {
-  0%,
-  100% {
-    transform: translateY(-8px) rotate(-1.5deg);
-  }
-  50% {
-    transform: translateY(8px) rotate(1.5deg);
-  }
-}
-.manta-bob {
-  animation: manta-bob 5s ease-in-out infinite;
-}
 .manta-video {
   width: clamp(220px, 24vw, 380px);
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 960 / 544;
+  /* Recorta la orilla: al girar y escalar, el navegador puede pintar una línea verde ahí */
+  clip-path: inset(3%);
 }
 @media (prefers-reduced-motion: reduce) {
   .manta-pass {
