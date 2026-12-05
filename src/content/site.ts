@@ -101,14 +101,14 @@ export const family: ProductCardData[] = [
   },
 ];
 
-/* ─── Caso real (datos del repositorio de Papillon ERP) ─── */
+/* ─── Caso real: lo que Papillon Yachts opera en el sistema ─── */
 
 export const caseStudy = {
   title: "Papillon Yachts opera su flota en Los Cabos con un ERP que construimos.",
-  stats: [
-    { value: 25, suffix: "+", text: "módulos, de reservas y mantenimiento a nómina." },
-    { value: 2400, suffix: "+", text: "cambios entregados desde junio de 2026." },
-    { value: 26, suffix: "", text: "semanas seguidas con entregas." },
+  areas: [
+    { label: "Reservaciones", text: "Cada reserva con sus pasajeros, su transporte y sus extras, en pesos o en dólares." },
+    { label: "Operación", text: "Las salidas del día con barco y tripulación asignados, en embarcaciones propias y subarrendadas." },
+    { label: "Flota y equipo", text: "El mantenimiento de cada embarcación y la nómina de la tripulación, en el mismo sistema." },
   ],
 };
 
