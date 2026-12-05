@@ -5,7 +5,7 @@ import { Section, SectionHead } from "@/components/ui/Section";
 export function CaseStudy() {
   return (
     <Section id="caso" labelledBy="caso-t">
-      <SectionHead id="caso-t" label="Caso real" title={caseStudy.title} aside="Cifras tomadas del repositorio del proyecto." />
+      <SectionHead id="caso-t" label="Caso real" title={caseStudy.title} aside="Datos de la operación de Papillon Yachts." />
       <ul className="wrap mt-14 grid gap-10 sm:grid-cols-3 sm:gap-6 md:mt-16">
         {caseStudy.stats.map((s) => (
           <li key={s.text} className="border-l border-white/15 pl-6" data-fade>

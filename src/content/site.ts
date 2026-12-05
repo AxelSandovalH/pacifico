@@ -37,17 +37,17 @@ export const products: ProductCardData[] = [
   {
     name: "FleetNautic",
     href: "#fleetnautic",
-    line: "Reservas, flota y tripulación.",
-    kind: "Náutica",
-    does: ["Reservas y salidas", "Flota y tripulación"],
+    line: "Cada salida, con su barco, su tripulación y su ingreso.",
+    kind: "Flotas náuticas",
+    does: ["Salidas y reservas", "Ingresos en pesos y dólares"],
     visual: { type: "photo", src: "/assets/nautica/yate-mar.jpg", alt: "Yate navegando en agua turquesa", position: "45% 50%" },
   },
   {
     name: "Tractio",
     href: "#tractio",
-    line: "La utilidad real de cada viaje.",
-    kind: "Transporte",
-    does: ["Utilidad por viaje", "Facturas XML"],
+    line: "Cada viaje, con su unidad, su operador y su utilidad.",
+    kind: "Flotas de transporte",
+    does: ["Viajes y gastos", "Facturas XML del SAT"],
     visual: { type: "photo", src: "/assets/tractio/patio-aereo.jpg", alt: "Vista aérea de un patio con tráileres estacionados" },
   },
   {
@@ -117,15 +117,15 @@ export const caseStudy = {
 export type Shot = { src: string; alt: string; label: string; text: string };
 
 export const fleetShots: Shot[] = [
-  { src: "/assets/nautica/marina-aerea.jpg", alt: "Vista aérea de una marina con yates atracados", label: "Flota", text: "Cada embarcación, su estado y su rentabilidad." },
-  { src: "/assets/nautica/pescador-cubierta.jpg", alt: "Pescador en la cubierta de un yate de pesca deportiva", label: "Salidas", text: "Todas las salidas del día en una sola vista." },
-  { src: "/assets/nautica/canas-estela.jpg", alt: "Cañas de pesca en la popa de un yate en movimiento", label: "Reportes", text: "Ingresos en pesos y dólares, al momento." },
+  { src: "/assets/nautica/marina-aerea.jpg", alt: "Vista aérea de una marina con yates atracados", label: "Flota", text: "Cada embarcación, con su estado y su rentabilidad." },
+  { src: "/assets/nautica/pescador-cubierta.jpg", alt: "Pescador en la cubierta de un yate de pesca deportiva", label: "Operación", text: "Todas las salidas del día, con barco y tripulación asignados." },
+  { src: "/assets/nautica/canas-estela.jpg", alt: "Cañas de pesca en la popa de un yate en movimiento", label: "Finanzas", text: "El ingreso de cada salida, en pesos y dólares, al momento." },
 ];
 
 export const tractioShots: Shot[] = [
-  { src: "/assets/tractio/tractocamion.jpg", alt: "Tractocamión estacionado junto a la carretera", label: "Rentabilidad", text: "La utilidad por viaje, por unidad y por operador, sin armar cuentas a mano." },
-  { src: "/assets/tractio/inspeccion-cabina.jpg", alt: "Operador revisando la cabina de su tractocamión", label: "Inspección", text: "Checklist con fotos al regreso. Si hay daño, la orden de servicio se crea sola." },
-  { src: "/assets/tractio/gasolinera-camion.jpg", alt: "Tractocamión cargando combustible en una gasolinera", label: "Gastos", text: "El operador fotografía el ticket y el sistema lee monto, fecha y categoría." },
+  { src: "/assets/tractio/tractocamion.jpg", alt: "Tractocamión estacionado junto a la carretera", label: "Flota", text: "Cada unidad y cada operador, con su utilidad por viaje." },
+  { src: "/assets/tractio/inspeccion-cabina.jpg", alt: "Operador revisando la cabina de su tractocamión", label: "Operación", text: "Checklist con fotos al regreso; si hay daño, la orden de servicio se crea sola." },
+  { src: "/assets/tractio/gasolinera-camion.jpg", alt: "Tractocamión cargando combustible en una gasolinera", label: "Finanzas", text: "Los tickets se leen por foto y las facturas XML quedan ligadas a su viaje." },
 ];
 
 export const quickTurnoPoints: [string, string][] = [

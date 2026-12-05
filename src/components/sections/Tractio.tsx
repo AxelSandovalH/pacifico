@@ -6,8 +6,8 @@ export function Tractio() {
     <ProductChapter
       id="tractio"
       name="Tractio"
-      title="Tu flota, operando como se debe."
-      text="Cada viaje junta su ingreso y sus gastos solo, y sus facturas XML quedan ligadas a él."
+      title="Tu flota de transporte, bajo control."
+      text="Cada viaje junta su ingreso, sus gastos y sus facturas XML, y te dice cuánto dejó."
       site="https://www.tractio.com.mx"
       brand={{ button: "#0457ea", text: "#5b93ff", link: "#a5c4ff" }}
       cover={{ src: "/assets/tractio/camion-atardecer.jpg", alt: "Tractocamión con las luces encendidas en carretera al atardecer" }}
