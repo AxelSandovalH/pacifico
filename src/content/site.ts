@@ -85,6 +85,21 @@ export const banners: Banner[] = [
 
 export const caseStudy = {
   title: "Papillon Yachts opera su flota en Los Cabos con un ERP que construimos.",
+  lead: "Papillon Yachts renta y opera una flota de yates en Los Cabos. Diseñamos y construimos el ERP que usan todos los días para reservar, operar y mantener esa flota.",
+  site: "https://www.papillonyachts.com",
+  /** De axelsandoval.dev, quien construyó el sistema */
+  stat: { value: "28", label: "módulos en producción" },
+  photos: {
+    flota: {
+      src: "/assets/papillon/flota-mar.jpg",
+      alt: "Yates de Papillon anclados en una bahía de Los Cabos",
+    },
+    operacion: {
+      src: "/assets/papillon/flota-computadora.jpg",
+      alt: "El sistema de Papillon abierto en una computadora, con la flota del día en pantalla",
+      caption: "Reservaciones, salidas y flota, en el mismo sistema, todos los días.",
+    },
+  },
   areas: [
     { label: "Reservaciones", text: "Cada reserva con sus pasajeros, su transporte y sus extras, en pesos o en dólares." },
     { label: "Operación", text: "Las salidas del día con barco y tripulación asignados, en embarcaciones propias y subarrendadas." },
