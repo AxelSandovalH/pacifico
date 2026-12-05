@@ -37,7 +37,7 @@ export const products: Side = {
   align: "left",
   sub: "Software que ya funciona en flotas, transporte, reservas y nómina. Lo contratas, lo configuramos contigo y empiezas a usarlo.",
   primary: { label: "Agenda una demo" },
-  secondary: { href: "#productos", label: "Ver los productos" },
-  next: { href: "#productos", label: "Ver los productos" },
+  secondary: { href: "#fleetnautic", label: "Ver los productos" },
+  next: { href: "#fleetnautic", label: "Ver los productos" },
   notes: ["Flotas · Transporte · Reservas · Nómina", "Hecho en Manzanillo, Colima"],
 };

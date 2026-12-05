@@ -11,93 +11,73 @@ export const contactEmail = "contacto@somospacifico.tech";
 
 /* ─── Productos ─── */
 
-export type CardVisual =
-  | { type: "photo"; src: string; alt: string; position?: string }
-  | { type: "logo"; src: string; tint: string }
-  | { type: "phone" }
-  | { type: "kiosk" };
-
-export type ProductCardData = {
+/** Banners de la página de productos: uno a pantalla completa por producto, que lleva a su sitio */
+export type Banner = {
+  /** Ancla en la página y producto que se marca en la agenda */
+  id: string;
   name: string;
-  /** Ancla de su capítulo en la página o su sitio externo */
-  href: string;
-  external?: boolean;
-  line: string;
-  /** Categoría corta que va bajo el número */
   kind: string;
-  /** Dos cosas que resuelve, en la fila de abajo */
-  does: [string, string];
-  visual: CardVisual;
-  /** Brillo de fondo para las tarjetas sin foto */
-  glow?: string;
+  line: string;
+  site: string;
+  /** Color de marca para el rótulo y el brillo */
+  color: string;
+  /** Fondo detrás de la foto (o en su lugar) */
+  fondo: string;
+  foto?: { src: string; alt: string; position?: string };
+  /** Sin foto: el logo o el equipo, grande a la derecha sobre el color de marca */
+  arte?: { src: string; width: number; height: number; tall?: boolean };
 };
 
-/** Los cuatro productos con capítulo propio en la página */
-export const products: ProductCardData[] = [
+export const banners: Banner[] = [
   {
+    id: "fleetnautic",
     name: "FleetNautic",
-    href: "#fleetnautic",
-    line: "Cada salida, con su barco, su tripulación y su ingreso.",
     kind: "Flotas náuticas",
-    does: ["Salidas y reservas", "Ingresos en pesos y dólares"],
-    visual: { type: "photo", src: "/assets/nautica/yate-mar.jpg", alt: "Yate navegando en agua turquesa", position: "45% 50%" },
+    line: "Cada salida, con su barco, su tripulación y su ingreso.",
+    site: "https://www.fleetnautic.com",
+    color: "#2dd4bf",
+    fondo: "#03141a",
+    foto: { src: "/assets/nautica/bahia-cabo.jpg", alt: "Barcos saliendo en la bahía de Cabo San Lucas" },
   },
   {
+    id: "tractio",
     name: "Tractio",
-    href: "#tractio",
-    line: "Cada viaje, con su unidad, su operador y su utilidad.",
     kind: "Flotas de transporte",
-    does: ["Viajes y gastos", "Facturas XML del SAT"],
-    visual: { type: "photo", src: "/assets/tractio/patio-aereo.jpg", alt: "Vista aérea de un patio con tráileres estacionados" },
+    line: "Cada viaje, con su unidad, su operador y su utilidad.",
+    site: "https://www.tractio.com.mx",
+    color: "#5b93ff",
+    fondo: "#080b14",
+    foto: { src: "/assets/tractio/camion-atardecer.jpg", alt: "Tractocamión con las luces encendidas en carretera al atardecer" },
   },
   {
+    id: "quickturno",
     name: "QuickTurno",
-    href: "#quickturno",
-    line: "Tu WhatsApp agenda solo.",
-    kind: "Citas",
-    does: ["Agenda por WhatsApp", "Recordatorios"],
-    visual: { type: "phone" },
-    glow: "rgba(124,58,237,0.45)",
+    kind: "Citas por WhatsApp",
+    line: "Tu WhatsApp contesta, cobra el anticipo y agenda solo.",
+    site: "https://www.quickturno.app",
+    color: "#a78bfa",
+    fondo: "#0c0a14",
+    arte: { src: "/assets/qt-logo.svg", width: 640, height: 780 },
   },
   {
+    id: "xayac",
     name: "Xayac",
-    href: "#xayac",
-    line: "Asistencia que sí sabe dónde estás.",
-    kind: "Asistencia",
-    does: ["Huella, RFID y cámara", "Directo a nómina"],
-    visual: { type: "kiosk" },
-    glow: "rgba(225,29,46,0.4)",
+    kind: "Checador de asistencia",
+    line: "Huella, tarjeta o celular, y las horas directo a la nómina.",
+    site: "https://www.xayac.com",
+    color: "#ff4d5e",
+    fondo: "#000000",
+    arte: { src: "/assets/xayac/checador-penumbra.webp", width: 2200, height: 2718, tall: true },
   },
-];
-
-/** Los demás productos y proyectos de la casa */
-export const family: ProductCardData[] = [
   {
+    id: "procura",
     name: "Procura",
-    href: "https://www.procuraos.app",
-    external: true,
-    line: "De la requisición al pago.",
     kind: "Compras",
-    does: ["Requisición a pago", "CFDI conciliado"],
-    visual: { type: "logo", src: "/assets/procura-icon.svg", tint: "rgba(245,158,11,0.35)" },
-  },
-  {
-    name: "Papillon ERP",
-    href: "https://www.papillonyachts.com",
-    external: true,
-    line: "El sistema con el que opera Papillon Yachts.",
-    kind: "A la medida",
-    does: ["ERP náutico", "Caso de estudio"],
-    visual: { type: "logo", src: "/assets/papillon-icon-white.svg", tint: "rgba(148,163,184,0.3)" },
-  },
-  {
-    name: "Cabo Rico",
-    href: "https://www.caboricotours.com",
-    external: true,
-    line: "Concierge digital para viajes de lujo.",
-    kind: "Turismo",
-    does: ["Viajes a la medida", "Los Cabos"],
-    visual: { type: "photo", src: "/assets/work-caborico-hero.jpg", alt: "Paisaje de Los Cabos para Cabo Rico" },
+    line: "De la requisición al pago, con el CFDI conciliado.",
+    site: "https://www.procuraos.app",
+    color: "#f59e0b",
+    fondo: "#14110a",
+    foto: { src: "/assets/p-almacen.jpg", alt: "Almacén con anaqueles de mercancía" },
   },
 ];
 
@@ -111,28 +91,6 @@ export const caseStudy = {
     { label: "Flota y equipo", text: "El mantenimiento de cada embarcación y la nómina de la tripulación, en el mismo sistema." },
   ],
 };
-
-/* ─── Capítulos de producto ─── */
-
-export type Shot = { src: string; alt: string; label: string; text: string };
-
-export const fleetShots: Shot[] = [
-  { src: "/assets/nautica/marina-aerea.jpg", alt: "Vista aérea de una marina con yates atracados", label: "Flota", text: "Cada embarcación, con su estado y su rentabilidad." },
-  { src: "/assets/nautica/pescador-cubierta.jpg", alt: "Pescador en la cubierta de un yate de pesca deportiva", label: "Operación", text: "Todas las salidas del día, con barco y tripulación asignados." },
-  { src: "/assets/nautica/canas-estela.jpg", alt: "Cañas de pesca en la popa de un yate en movimiento", label: "Finanzas", text: "El ingreso de cada salida, en pesos y dólares, al momento." },
-];
-
-export const tractioShots: Shot[] = [
-  { src: "/assets/tractio/tractocamion.jpg", alt: "Tractocamión estacionado junto a la carretera", label: "Flota", text: "Cada unidad y cada operador, con su utilidad por viaje." },
-  { src: "/assets/tractio/inspeccion-cabina.jpg", alt: "Operador revisando la cabina de su tractocamión", label: "Operación", text: "Checklist con fotos al regreso; si hay daño, la orden de servicio se crea sola." },
-  { src: "/assets/tractio/gasolinera-camion.jpg", alt: "Tractocamión cargando combustible en una gasolinera", label: "Finanzas", text: "Los tickets se leen por foto y las facturas XML quedan ligadas a su viaje." },
-];
-
-export const quickTurnoPoints: [string, string][] = [
-  ["Contesta al instante.", "Aunque te escriban a las 11 de la noche."],
-  ["Cobra anticipos.", "Manda el link de pago y aparta el horario."],
-  ["Confirma un día antes.", "Menos citas perdidas, sin que muevas un dedo."],
-];
 
 /* ─── Cómo trabajamos ─── */
 

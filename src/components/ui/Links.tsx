@@ -51,23 +51,3 @@ export function PillAgenda({ children, size = "md" }: { children: ReactNode; siz
   return <BotonAgenda className={pillClass(size)}>{children}</BotonAgenda>;
 }
 
-/** Par de acciones de un capítulo de producto: su sitio y la demostración */
-export function ProductActions({ site, color, linkColor, interes }: { site: string; color: string; linkColor: string; interes?: string }) {
-  return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-      <PillLink href={site} color={color} external>
-        Más información
-      </PillLink>
-      <BotonAgenda
-        className="group -my-2.5 inline-flex items-center gap-1 whitespace-nowrap py-2.5 text-[15px] text-sky hover:underline hover:underline-offset-4"
-        style={{ color: linkColor }}
-        interes={interes}
-      >
-        Agenda una demostración
-        <span aria-hidden className="transition group-hover:translate-x-0.5">
-          ›
-        </span>
-      </BotonAgenda>
-    </div>
-  );
-}

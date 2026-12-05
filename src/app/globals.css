@@ -121,36 +121,6 @@ body {
   }
 }
 
-/* Vitrina de productos (ProductShowcase): fundido entre el grande que rota,
-   barra de avance que marca el cambio y entrada suave de los pequeños */
-.showcase-slide {
-  opacity: 0;
-  transform: scale(1.035);
-  transition:
-    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1400ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.showcase-slide.is-on {
-  opacity: 1;
-  transform: none;
-}
-@keyframes showcase-bar {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-.showcase-bar {
-  animation-name: showcase-bar;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
-}
-.showcase-next {
-  animation: fade-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
 /* Splash: si el script no llega a correr, la cortina se retira sola */
 @keyframes splash-fallback {
   to {

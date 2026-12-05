@@ -21,9 +21,11 @@ export const sides: Record<Side, { name: string; href: string; cta: string; link
     href: "/productos",
     cta: "Agenda tu demo",
     links: [
-      { href: "#productos", label: "Productos" },
-      { href: "#familia", label: "Más de la casa" },
-      { href: "#conecta", label: "Todo se conecta" },
+      { href: "#fleetnautic", label: "FleetNautic" },
+      { href: "#tractio", label: "Tractio" },
+      { href: "#quickturno", label: "QuickTurno" },
+      { href: "#xayac", label: "Xayac" },
+      { href: "#procura", label: "Procura" },
     ],
   },
 };
