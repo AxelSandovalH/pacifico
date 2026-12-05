@@ -710,3 +710,92 @@ body {
     display: none;
   }
 }
+
+/* ─── Sonda de profundidad: la barra de scroll de Studio y Products (ver ScrollRail) ─── */
+@media (min-width: 1024px) {
+  html.depth-scroll {
+    scrollbar-width: none;
+  }
+  html.depth-scroll::-webkit-scrollbar {
+    display: none;
+  }
+}
+html.depth-drag,
+html.depth-drag * {
+  user-select: none;
+  cursor: ns-resize !important;
+}
+/* El agua: clara en la superficie y cada vez más oscura */
+.sonda-agua {
+  background: linear-gradient(to bottom, rgba(103, 232, 249, 0.55), rgba(14, 165, 233, 0.35) 30%, rgba(30, 64, 175, 0.3) 65%, rgba(15, 23, 42, 0.35));
+}
+/* El marcador baja con el scroll y su alto es lo que se ve de la página */
+.sonda-marcador {
+  top: calc(var(--p, 0) * (100% - var(--th, 44px)));
+  height: var(--th, 44px);
+  background: linear-gradient(to bottom, #a5f3fc, #2dd4bf);
+  box-shadow: 0 0 14px rgba(45, 212, 191, 0.55);
+}
+/* Pulso de sonar desde el marcador */
+.sonda-marcador::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 9999px;
+  border: 1px solid rgba(125, 211, 252, 0.8);
+  animation: sonda-ping 2.6s ease-out infinite;
+}
+@keyframes sonda-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(4.5);
+    opacity: 0;
+  }
+}
+.sonda-lectura {
+  top: calc(var(--p, 0) * (100% - var(--th, 44px)) + var(--th, 44px) / 2);
+  text-shadow: 0 0 8px #000, 0 0 3px #000;
+}
+/* Burbujas que suben por la columna de agua */
+.sonda-burbuja {
+  position: absolute;
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  border: 1px solid rgba(186, 230, 253, 0.55);
+  opacity: 0;
+  animation: sonda-burbuja 10.5s linear infinite;
+}
+@keyframes sonda-burbuja {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(-3px, -42vh) scale(0.9);
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(2px, -82vh) scale(1.1);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sonda-burbuja,
+  .sonda-marcador::after {
+    display: none;
+  }
+}

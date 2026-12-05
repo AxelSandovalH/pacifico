@@ -60,9 +60,9 @@ export function Motion() {
     document.addEventListener("click", onClick);
     // Desplazamientos pedidos desde otros componentes (ver lib/scroll)
     const onScrollTo = (e: Event) => {
-      const { el, offset } = (e as CustomEvent<{ el: HTMLElement; offset: number }>).detail;
+      const { el, offset, immediate } = (e as CustomEvent<{ el: HTMLElement | number; offset?: number; immediate?: boolean }>).detail;
       e.preventDefault();
-      lenis.scrollTo(el, { offset });
+      lenis.scrollTo(el, { offset: offset ?? 0, immediate });
     };
     window.addEventListener(SCROLL_EVENT, onScrollTo);
 
