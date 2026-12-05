@@ -1,4 +1,5 @@
-import { Split } from "@/components/ui/Split";
+import type { ReactNode } from "react";
+import { Split, type Part } from "@/components/ui/Split";
 import { PillLink, TextLink } from "@/components/ui/Links";
 import { HeroLive } from "@/components/visuals/HeroLive";
 
@@ -6,8 +7,24 @@ import { HeroLive } from "@/components/visuals/HeroLive";
  * Pantalla completa de entrada: promesa, acciones y avisos de operación en vivo.
  * Ocupa todo el viewport, de orilla a orilla: los avisos se reparten por toda la
  * pantalla (no dentro del contenedor de 1200px) y el titular escala con el ancho.
+ * Studio y Products usan el mismo hero con sus propios textos y acciones.
  */
-export function Hero() {
+export function Hero({
+  label,
+  title,
+  sub,
+  primary,
+  secondary,
+  next,
+}: {
+  label: ReactNode;
+  title: Part[];
+  sub: ReactNode;
+  primary: { href: string; label: string };
+  secondary: { href: string; label: string };
+  /** Sección a la que lleva la flecha de abajo */
+  next: { href: string; label: string };
+}) {
   return (
     <section id="inicio" className="relative isolate flex min-h-[100svh] w-full items-center overflow-x-clip pb-20 pt-28" aria-labelledby="hero-t">
       <div aria-hidden className="aurora absolute inset-0 -z-10 overflow-hidden opacity-70">
@@ -20,25 +37,25 @@ export function Hero() {
         <HeroLive />
         <div data-hero-out className="relative xl:py-16">
           <p className="hero-fade label text-haze" style={{ animationDelay: "0.05s" }}>
-            Pacífico · Software hecho en Manzanillo, Colima
+            {label}
           </p>
           <h1 id="hero-t" className="display t-hero mx-auto mt-4 max-w-[16ch] [text-wrap:balance]">
-            <Split parts={["Software que opera", { t: "negocios reales.", grad: true }]} heroIndexStart={0} />
+            <Split parts={title} heroIndexStart={0} />
           </h1>
           <p className="hero-fade t-sub mx-auto mt-6 max-w-[38rem] text-haze" style={{ animationDelay: "0.45s" }}>
-            Creamos nuestros propios productos y sistemas a la medida para empresas que no pueden detenerse.
+            {sub}
           </p>
           <div className="hero-fade mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" style={{ animationDelay: "0.6s" }}>
-            <PillLink href="#contacto" size="lg">
-              Agenda una llamada
+            <PillLink href={primary.href} size="lg">
+              {primary.label}
             </PillLink>
-            <TextLink href="#productos">Conoce los productos</TextLink>
+            <TextLink href={secondary.href}>{secondary.label}</TextLink>
           </div>
         </div>
       </div>
       <a
-        href="#productos"
-        aria-label="Ver los productos"
+        href={next.href}
+        aria-label={next.label}
         className="cue absolute bottom-6 left-1/2 -ml-4 hidden h-8 w-8 items-center justify-center rounded-full text-mist/70 ring-1 ring-white/15 md:flex"
       >
         ↓

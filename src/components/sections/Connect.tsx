@@ -118,7 +118,7 @@ function Flow() {
 
 export function Connect() {
   return (
-    <Section labelledBy="conecta-t">
+    <Section id="conecta" labelledBy="conecta-t">
       <SectionHead
         id="conecta-t"
         label="Todo se conecta"

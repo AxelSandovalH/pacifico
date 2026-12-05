@@ -8,19 +8,10 @@ import { useEffect, useRef, useState } from "react";
  * dónde vas y deja saltar a cualquiera.
  */
 
-const chapters = [
-  { id: "inicio", label: "Inicio" },
-  { id: "productos", label: "Productos" },
-  { id: "fleetnautic", label: "FleetNautic" },
-  { id: "tractio", label: "Tractio" },
-  { id: "quickturno", label: "QuickTurno" },
-  { id: "xayac", label: "Xayac" },
-  { id: "proceso", label: "Cómo trabajamos" },
-  { id: "nosotros", label: "Nosotros" },
-  { id: "contacto", label: "Contacto" },
-];
+/** Capítulos de cada página (el id de su sección y su nombre) */
+export type Chapter = { id: string; label: string };
 
-export function ScrollRail() {
+export function ScrollRail({ chapters }: { chapters: Chapter[] }) {
   const bar = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState("inicio");
 
@@ -58,7 +49,7 @@ export function ScrollRail() {
       if (el) io.observe(el);
     }
     return () => io.disconnect();
-  }, []);
+  }, [chapters]);
 
   return (
     <>
