@@ -209,6 +209,15 @@ body {
 .t-hero {
   font-size: clamp(2.75rem, 6.6vw, 8rem);
 }
+/* Lema de portada: como un título de documental, ligero y en mayúsculas espaciadas */
+.t-cover {
+  font-family: var(--font-cover), var(--font-inter), sans-serif;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .t-section {
   font-size: clamp(2rem, 3.6vw, 3rem);
 }
@@ -631,27 +640,6 @@ body {
   mix-blend-mode: screen;
 }
 
-/* Dos medusas que se turnan con un fundido (puertas de entrada y hero en celular) */
-@keyframes jelly-turn {
-  0%,
-  42% {
-    opacity: 1;
-  }
-  50%,
-  92% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-.jelly-turn {
-  animation: jelly-turn 14s ease-in-out infinite;
-}
-.jelly-turn.jelly-b {
-  animation-delay: -7s;
-}
-
 /* Mantarraya: nada detrás del contenido; MantaPass mueve el contenedor.
    Aquí solo va el aleteo de lado a lado, que le da vida mientras avanza. */
 .manta-pass {
@@ -660,10 +648,10 @@ body {
 @keyframes manta-bob {
   0%,
   100% {
-    transform: translateY(-10px) rotate(-3deg);
+    transform: translateY(-8px) rotate(-1.5deg);
   }
   50% {
-    transform: translateY(10px) rotate(3deg);
+    transform: translateY(8px) rotate(1.5deg);
   }
 }
 .manta-bob {
@@ -676,11 +664,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .manta-pass {
     display: none;
-  }
-  .jelly-turn {
-    animation: none;
-  }
-  .jelly-turn.jelly-b {
-    opacity: 0;
   }
 }

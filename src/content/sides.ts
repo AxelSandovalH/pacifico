@@ -1,44 +1,44 @@
 import { bookingUrl } from "./site";
 
 /**
- * Los dos lados de Pacífico. El mismo texto abre la pantalla de entrada (cada
- * puerta es su hero) y la portada de cada página, así no se desfasan.
+ * Portada de cada lado de Pacífico: Studio y Products.
+ * Studio abre con el lema de la marca, centrado entre las dos medusas;
+ * Products con su promesa, a la izquierda y la tortuga al otro lado.
  */
 
 export type Side = {
-  href: string;
-  name: string;
-  /** Rótulo corto sobre el titular */
+  /** Rótulo sobre el titular */
   label: string;
-  /** Titular en renglones */
-  title: string[];
+  title: string;
+  /** Centrado (animales a los dos lados) o a la izquierda (animal a la derecha) */
+  align: "center" | "left";
   sub: string;
   primary: { href: string; label: string };
   secondary: { href: string; label: string };
-  /** Videos de fondo en public/assets/oceano; si son dos, se turnan */
-  videos: string[];
+  /** A dónde lleva el pie del hero */
+  next: { href: string; label: string };
+  /** Notas cortas del pie del hero */
+  notes: [string, string];
 };
 
 export const studio: Side = {
-  href: "/studio",
-  name: "Studio",
-  label: "Pacífico Studio · Software a la medida, hecho en Manzanillo",
-  title: ["Software que opera", "negocios reales."],
+  label: "Pacífico Studio",
+  title: "Think Beyond.",
+  align: "center",
   sub: "Diseñamos y construimos sistemas a la medida para empresas que no pueden detenerse, desde el diagnóstico hasta que tu equipo lo usa todos los días.",
   primary: { href: bookingUrl, label: "Agenda una llamada" },
   secondary: { href: "#proceso", label: "Cómo trabajamos" },
-  videos: ["medusa-naranja", "medusa-azul"],
+  next: { href: "#caso", label: "Ver el caso real" },
+  notes: ["Software a la medida", "Hecho en Manzanillo, Colima"],
 };
 
 export const products: Side = {
-  href: "/productos",
-  name: "Products",
-  label: "Pacífico Products · Software listo para operar",
-  title: ["Productos listos para", "operar tu negocio."],
+  label: "Pacífico Products",
+  title: "Productos listos para operar tu negocio.",
+  align: "left",
   sub: "Software que ya funciona en flotas, transporte, reservas y nómina. Lo contratas, lo configuramos contigo y empiezas a usarlo.",
   primary: { href: bookingUrl, label: "Agenda una demo" },
   secondary: { href: "#productos", label: "Ver los productos" },
-  videos: ["tortuga"],
+  next: { href: "#productos", label: "Ver los productos" },
+  notes: ["Flotas · Transporte · Reservas · Nómina", "Hecho en Manzanillo, Colima"],
 };
-
-export const sides = [studio, products];

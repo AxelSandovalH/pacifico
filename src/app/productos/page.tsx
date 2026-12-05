@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { products } from "@/content/sides";
 import { SidePage } from "@/components/layout/SidePage";
-import { Hero } from "@/components/sections/Hero";
+import { VideoHero } from "@/components/sections/VideoHero";
 import { Products } from "@/components/sections/Products";
 import { FleetNautic } from "@/components/sections/FleetNautic";
 import { Tractio } from "@/components/sections/Tractio";
@@ -33,15 +33,7 @@ const chapters = [
 export default function Productos() {
   return (
     <SidePage side="products" chapters={chapters}>
-      <Hero
-        label={products.label}
-        title={products.title}
-        sub={products.sub}
-        primary={products.primary}
-        secondary={products.secondary}
-        next={{ href: "#productos", label: "Ver los productos" }}
-        backdrop="tortuga"
-      />
+      <VideoHero side={products} backdrop="tortuga" />
       <Products />
       <FleetNautic />
       <Tractio />

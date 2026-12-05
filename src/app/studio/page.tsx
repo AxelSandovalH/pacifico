@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { studio } from "@/content/sides";
 import { SidePage } from "@/components/layout/SidePage";
-import { Hero } from "@/components/sections/Hero";
+import { VideoHero } from "@/components/sections/VideoHero";
 import { CaseStudy } from "@/components/sections/CaseStudy";
 import { Process } from "@/components/sections/Process";
 import { About } from "@/components/sections/About";
@@ -25,15 +25,7 @@ const chapters = [
 export default function Studio() {
   return (
     <SidePage side="studio" chapters={chapters}>
-      <Hero
-        label={studio.label}
-        title={studio.title}
-        sub={studio.sub}
-        primary={studio.primary}
-        secondary={studio.secondary}
-        next={{ href: "#caso", label: "Ver el caso real" }}
-        backdrop="medusas"
-      />
+      <VideoHero side={studio} backdrop="medusas" />
       <CaseStudy />
       <Process />
       <About />

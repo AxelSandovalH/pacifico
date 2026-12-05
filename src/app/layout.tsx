@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Inter_Tight } from "next/font/google";
+import { Inter, Inter_Tight, Jost } from "next/font/google";
 import "./globals.css";
 import { SplashScreen } from "@/components/layout/SplashScreen";
 
@@ -12,6 +12,12 @@ const inter = Inter({
 /** Titulares */
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
+  subsets: ["latin"],
+});
+
+/** Lema de portada: geométrica ligera, en mayúsculas espaciadas */
+const cover = Jost({
+  variable: "--font-cover",
   subsets: ["latin"],
 });
 
@@ -47,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${inter.variable} ${interTight.variable} h-full antialiased`}
+      className={`${inter.variable} ${interTight.variable} ${cover.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <SplashScreen />
