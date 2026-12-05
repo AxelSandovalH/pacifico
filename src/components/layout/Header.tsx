@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { bookingUrl } from "@/content/site";
+import { BotonAgenda } from "@/components/ui/Agenda";
 
 export type Side = "studio" | "products";
 
@@ -67,14 +67,11 @@ export function Header({ side }: { side: Side }) {
               );
             })}
           </nav>
-          <a
-            href={bookingUrl}
-            target="_blank"
-            rel="noreferrer noopener"
+          <BotonAgenda
             className="shrink-0 rounded-full bg-action px-4 py-1.5 text-[13px] font-medium text-white transition hover:bg-[#0077ed]"
           >
             {cta}
-          </a>
+          </BotonAgenda>
         </div>
       </div>
     </header>

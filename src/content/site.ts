@@ -9,9 +9,6 @@
 
 export const contactEmail = "contacto@somospacifico.tech";
 
-/** Página de reservas en QuickTurno: llamadas y demos se agendan ahí (como en xayac.com) */
-export const bookingUrl = "https://www.quickturno.app/book/axel-sandoval-dev";
-
 /* ─── Productos ─── */
 
 export type CardVisual =

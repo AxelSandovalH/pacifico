@@ -1,0 +1,25 @@
+// Reserva de llamadas en QuickTurno (negocio axel-sandoval-dev), igual que en xayac.com. Los
+// identificadores son públicos: aparecen en https://www.quickturno.app/book/axel-sandoval-dev.
+export const QUICKTURNO = "https://www.quickturno.app";
+export const RESERVA = {
+  slug: "axel-sandoval-dev",
+  servicio: "665b00e7-1c28-4a3a-beb0-35924fa539a4", // Llamada de descubrimiento (30 min)
+  consultor: "1e7a0822-e29e-4ec1-bc71-691bb5b7a244", // Axel Sandoval
+};
+export const PAGINA_RESERVA = `${QUICKTURNO}/book/${RESERVA.slug}`;
+export const DURACION = "30 minutos";
+/** Se configura en QuickTurno; aquí sólo se anuncia */
+export const ANTICIPO = "$100 MXN";
+export const ZONA_HORARIA = "America/Mexico_City"; // Zona Centro, UTC-6 (sin horario de verano)
+export const DIAS_VISIBLES = 14;
+
+export const esFecha = (f: unknown): f is string => typeof f === "string" && /^\d{4}-\d{2}-\d{2}$/.test(f);
+
+/** Número de WhatsApp como lo guarda QuickTurno (México: 521 + 10 dígitos); null si no es válido. */
+export function telefono(texto: string): string | null {
+  const d = texto.replace(/\D/g, "");
+  const internacional = texto.trim().startsWith("+") && !d.startsWith("52");
+  if (internacional) return d.length >= 8 && d.length <= 15 ? d : null;
+  const nacional = d.length === 10 ? d : /^521?\d{10}$/.test(d) ? d.slice(-10) : null;
+  return nacional && `521${nacional}`;
+}

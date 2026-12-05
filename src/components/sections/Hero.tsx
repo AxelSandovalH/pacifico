@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Split, type Part } from "@/components/ui/Split";
-import { PillLink, TextLink } from "@/components/ui/Links";
+import { PillAgenda, TextLink } from "@/components/ui/Links";
 import { HeroLive } from "@/components/visuals/HeroLive";
 
 /**
@@ -20,7 +20,8 @@ export function Hero({
   label: ReactNode;
   title: Part[];
   sub: ReactNode;
-  primary: { href: string; label: string };
+  /** Botón principal: abre la agenda de llamadas */
+  primary: { label: string };
   secondary: { href: string; label: string };
   /** Sección a la que lleva la flecha de abajo */
   next: { href: string; label: string };
@@ -46,9 +47,7 @@ export function Hero({
             {sub}
           </p>
           <div className="hero-fade mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" style={{ animationDelay: "0.6s" }}>
-            <PillLink href={primary.href} size="lg" external={primary.href.startsWith("http")}>
-              {primary.label}
-            </PillLink>
+            <PillAgenda size="lg">{primary.label}</PillAgenda>
             <TextLink href={secondary.href}>{secondary.label}</TextLink>
           </div>
         </div>
