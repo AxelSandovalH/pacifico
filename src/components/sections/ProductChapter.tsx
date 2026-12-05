@@ -37,7 +37,7 @@ export function ProductChapter({
         color={brand.text}
         title={title}
         aside={text}
-        action={<ProductActions site={site} color={brand.button} linkColor={brand.link} />}
+        action={<ProductActions site={site} color={brand.button} linkColor={brand.link} interes={name.toLowerCase()} />}
       />
       <div className="wrap mt-14 md:mt-16">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-card sm:aspect-[21/9]" data-zoom>

@@ -18,7 +18,7 @@ function excedeLimite(ip: string) {
 
 export async function POST(request: Request) {
   const cuerpo = await request.json().catch(() => null);
-  const { date, slot, name, phone, website } = cuerpo ?? {};
+  const { date, slot, name, phone, notes, website } = cuerpo ?? {};
   // `website` es un campo invisible: sólo lo llenan los robots.
   if (website) return Response.json({ ok: true });
 
@@ -26,6 +26,8 @@ export async function POST(request: Request) {
   if (!esFecha(date) || typeof slot !== "string" || !/^\d{2}:\d{2}$/.test(slot) || !nombre || nombre.length > 80) {
     return Response.json({ error: "invalid" }, { status: 400 });
   }
+  // Respuestas del formulario (producto de interés y preguntas): van como notas de la cita.
+  const notas = typeof notes === "string" ? notes.trim().slice(0, 1000) : "";
   const numero = typeof phone === "string" ? telefono(phone) : null;
   if (!numero) return Response.json({ error: "phone" }, { status: 400 });
 
@@ -44,6 +46,7 @@ export async function POST(request: Request) {
         slot,
         customer_name: nombre,
         customer_phone: numero,
+        ...(notas && { notes: notas }),
       }),
       signal: AbortSignal.timeout(20_000),
     });

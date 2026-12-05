@@ -19,7 +19,7 @@ export function Xayac() {
         color="#ff4d5e"
         title="El checador que sí sabe dónde estás."
         aside="Registra entradas con huella, tarjeta o celular, y manda las horas a la nómina."
-        action={<ProductActions site="https://www.xayac.com" color="#d1132a" linkColor="#ff8a96" />}
+        action={<ProductActions site="https://www.xayac.com" color="#d1132a" linkColor="#ff8a96" interes="xayac" />}
       />
       <div className="wrap mt-14 md:mt-16">
         <div className="relative isolate grid items-center gap-12 overflow-hidden rounded-[28px] bg-black p-6 ring-1 ring-[#e11d2e]/20 sm:p-12 md:grid-cols-2 lg:p-16">

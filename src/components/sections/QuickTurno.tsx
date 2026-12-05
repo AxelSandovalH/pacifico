@@ -12,7 +12,7 @@ export function QuickTurno() {
         color="#a78bfa"
         title="Tu WhatsApp contesta y agenda solo."
         aside="Una recepcionista que trabaja las 24 horas. Elige un giro y mírala atender."
-        action={<ProductActions site="https://www.quickturno.app" color="#7c3aed" linkColor="#c4b5fd" />}
+        action={<ProductActions site="https://www.quickturno.app" color="#7c3aed" linkColor="#c4b5fd" interes="quickturno" />}
       />
       <div className="wrap mt-14 md:mt-16">
         <div className="relative isolate grid items-center gap-12 overflow-hidden rounded-[28px] bg-[#0c0a14] p-6 ring-1 ring-[#7c3aed]/20 sm:p-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:p-16">
