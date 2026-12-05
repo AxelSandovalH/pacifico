@@ -151,6 +151,52 @@ body {
   animation: fade-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Entrada: las dos puertas contadas con el scroll (ver Chooser). Las variables
+   --intro, --f0, --f1 y --p las escribe el componente en cada frame de scroll. */
+.chooser-intro {
+  max-height: calc((1 - var(--intro, 0)) * 12rem);
+  opacity: calc(1 - var(--intro, 0) * 1.4);
+  transform: translateY(calc(var(--intro, 0) * -24px));
+}
+.chooser-doors {
+  margin-top: calc((1 - var(--intro, 0)) * 1.25rem + 0.75rem);
+}
+.chooser-hint {
+  opacity: calc(1 - var(--intro, 0) * 3);
+}
+.door {
+  transition: flex-grow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.door-art {
+  transform: translateY(calc((var(--p, 0) - 0.5) * -5%)) scale(calc(1 + var(--self, 0) * 0.05));
+  transition: scale 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.door-dim {
+  opacity: calc(var(--other, 0) * 0.5);
+  transition: opacity 0.4s ease;
+}
+.door-more {
+  max-height: 14rem;
+}
+@media (max-width: 1023.98px) {
+  /* En celular solo la puerta al frente muestra lo que incluye */
+  .door-more {
+    max-height: calc(var(--f, 0) * 12rem);
+    opacity: var(--f, 0);
+  }
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .chooser-doors:hover .door:hover {
+    flex-grow: 1.7 !important;
+  }
+  .chooser-doors:hover .door:hover .door-art {
+    scale: 1.04;
+  }
+  .chooser-doors:hover .door:not(:hover) .door-dim {
+    opacity: 0.45;
+  }
+}
+
 /* Escala tipográfica: tres tamaños de titular, nada más */
 .t-hero {
   font-size: clamp(2.75rem, 6.6vw, 8rem);
