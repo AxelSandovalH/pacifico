@@ -1,4 +1,4 @@
-import { contactEmail } from "@/content/site";
+import { bookingUrl, contactEmail } from "@/content/site";
 import { PillLink } from "@/components/ui/Links";
 
 export function Contact() {
@@ -12,11 +12,11 @@ export function Contact() {
             Hablemos de tu operación.
           </h2>
           <p className="t-sub mx-auto mt-5 max-w-xl text-haze" data-fade>
-            Cuéntanos cómo funciona tu negocio y qué te está frenando. Te proponemos el sistema que necesitas.
+            Elige el día y la hora que te acomoden. Cuéntanos cómo funciona tu negocio y te proponemos el sistema que necesitas.
           </p>
           <div className="mt-10 flex flex-col items-center gap-5" data-fade>
-            <PillLink href={`mailto:${contactEmail}`} size="lg">
-              Escríbenos
+            <PillLink href={bookingUrl} size="lg" external>
+              Agenda una llamada
             </PillLink>
             <a href={`mailto:${contactEmail}`} className="-my-3 inline-block py-3 text-[15px] text-haze transition hover:text-mist">
               {contactEmail}

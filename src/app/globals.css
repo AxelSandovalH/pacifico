@@ -151,6 +151,16 @@ body {
   animation: fade-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Splash: si el script no llega a correr, la cortina se retira sola */
+@keyframes splash-fallback {
+  to {
+    visibility: hidden;
+  }
+}
+.splash {
+  animation: splash-fallback 0s 5s forwards;
+}
+
 /* Entrada: las dos puertas contadas con el scroll (ver Chooser). Las variables
    --intro, --f0, --f1 y --p las escribe el componente en cada frame de scroll. */
 .chooser-intro {
@@ -161,8 +171,16 @@ body {
 .chooser-doors {
   margin-top: calc((1 - var(--intro, 0)) * 1.25rem + 0.75rem);
 }
+/* El pie alterna: primero invita a deslizar, luego muestra la empresa */
+.chooser-hint,
+.chooser-legal {
+  grid-area: 1 / 1;
+}
 .chooser-hint {
   opacity: calc(1 - var(--intro, 0) * 3);
+}
+.chooser-legal {
+  opacity: calc(var(--intro, 0) * 3 - 2);
 }
 .door {
   transition: flex-grow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
@@ -174,16 +192,6 @@ body {
 .door-dim {
   opacity: calc(var(--other, 0) * 0.5);
   transition: opacity 0.4s ease;
-}
-.door-more {
-  max-height: 14rem;
-}
-@media (max-width: 1023.98px) {
-  /* En celular solo la puerta al frente muestra lo que incluye */
-  .door-more {
-    max-height: calc(var(--f, 0) * 12rem);
-    opacity: var(--f, 0);
-  }
 }
 @media (min-width: 1024px) and (hover: hover) {
   .chooser-doors:hover .door:hover {

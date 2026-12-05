@@ -1,13 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import { bookingUrl } from "@/content/site";
 
 export type Side = "studio" | "products";
 
 /** Las dos puertas de Pacífico: cada una con su nombre, su página y su menú */
-export const sides: Record<Side, { name: string; href: string; links: { href: string; label: string }[] }> = {
+export const sides: Record<Side, { name: string; href: string; cta: string; links: { href: string; label: string }[] }> = {
   studio: {
     name: "Studio",
     href: "/studio",
+    cta: "Agenda una llamada",
     links: [
       { href: "#caso", label: "Caso real" },
       { href: "#proceso", label: "Cómo trabajamos" },
@@ -17,6 +19,7 @@ export const sides: Record<Side, { name: string; href: string; links: { href: st
   products: {
     name: "Products",
     href: "/productos",
+    cta: "Agenda tu demo",
     links: [
       { href: "#productos", label: "Productos" },
       { href: "#familia", label: "Más de la casa" },
@@ -31,7 +34,7 @@ export const sides: Record<Side, { name: string; href: string; links: { href: st
  * El selector Studio / Products deja cambiar de puerta sin volver al inicio.
  */
 export function Header({ side }: { side: Side }) {
-  const { name, links } = sides[side];
+  const { name, links, cta } = sides[side];
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.08] bg-[#04060b]/70 text-mist backdrop-blur-xl backdrop-saturate-150">
       <div className="wrap flex h-14 items-center justify-between gap-4">
@@ -65,10 +68,12 @@ export function Header({ side }: { side: Side }) {
             })}
           </nav>
           <a
-            href="#contacto"
+            href={bookingUrl}
+            target="_blank"
+            rel="noreferrer noopener"
             className="shrink-0 rounded-full bg-action px-4 py-1.5 text-[13px] font-medium text-white transition hover:bg-[#0077ed]"
           >
-            Contáctanos
+            {cta}
           </a>
         </div>
       </div>

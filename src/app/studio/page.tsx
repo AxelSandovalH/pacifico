@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { bookingUrl } from "@/content/site";
 import { SidePage } from "@/components/layout/SidePage";
 import { Hero } from "@/components/sections/Hero";
 import { CaseStudy } from "@/components/sections/CaseStudy";
@@ -28,7 +29,7 @@ export default function Studio() {
         label="Pacífico Studio · Software a la medida, hecho en Manzanillo"
         title={["Software que opera", { t: "negocios reales.", grad: true }]}
         sub="Diseñamos y construimos sistemas a la medida para empresas que no pueden detenerse, desde el diagnóstico hasta que tu equipo lo usa todos los días."
-        primary={{ href: "#contacto", label: "Agenda una llamada" }}
+        primary={{ href: bookingUrl, label: "Agenda una llamada" }}
         secondary={{ href: "#proceso", label: "Cómo trabajamos" }}
         next={{ href: "#caso", label: "Ver el caso real" }}
       />

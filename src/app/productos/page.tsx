@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { bookingUrl } from "@/content/site";
 import { SidePage } from "@/components/layout/SidePage";
 import { Hero } from "@/components/sections/Hero";
 import { Products } from "@/components/sections/Products";
@@ -36,7 +37,7 @@ export default function Productos() {
         label="Pacífico Products · Software listo para operar"
         title={["Productos listos para", { t: "operar tu negocio.", grad: true }]}
         sub="Software que ya funciona en flotas, transporte, reservas y nómina. Lo contratas, lo configuramos contigo y empiezas a usarlo."
-        primary={{ href: "#contacto", label: "Agenda una demo" }}
+        primary={{ href: bookingUrl, label: "Agenda una demo" }}
         secondary={{ href: "#productos", label: "Ver los productos" }}
         next={{ href: "#productos", label: "Ver los productos" }}
       />

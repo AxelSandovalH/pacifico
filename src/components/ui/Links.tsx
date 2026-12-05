@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { bookingUrl } from "@/content/site";
 
 const externalProps = { target: "_blank", rel: "noreferrer noopener" } as const;
 
@@ -53,7 +54,7 @@ export function ProductActions({ site, color, linkColor }: { site: string; color
       <PillLink href={site} color={color} external>
         Más información
       </PillLink>
-      <TextLink href="#contacto" color={linkColor}>
+      <TextLink href={bookingUrl} color={linkColor} external>
         Agenda una demostración
       </TextLink>
     </div>
