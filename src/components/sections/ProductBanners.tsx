@@ -58,7 +58,7 @@ function ProductBanner({ banner: b }: { banner: Banner }) {
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/60 via-black/10 to-transparent" />
 
-      <div className="wrap w-full pb-[max(4rem,10svh)] pt-32" data-fade>
+      <div className="wrap w-full pb-[max(4rem,10svh)] pt-32" data-fade data-nobuild>
         <p className="text-[13px] font-medium uppercase tracking-[0.2em]" style={{ color: b.color }}>
           {b.kind}
         </p>
