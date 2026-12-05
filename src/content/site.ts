@@ -26,6 +26,8 @@ export type Banner = {
   foto?: { src: string; alt: string; position?: string };
   /** Sin foto: el logo o el equipo, grande a la derecha sobre el color de marca */
   arte?: { src: string; width: number; height: number; tall?: boolean };
+  /** Video de la pantalla del equipo, recortado sobre la foto del `arte` (mismo origen de imagen) */
+  pantalla?: { video: string; poster: string };
   /** Ícono del producto, junto al rótulo */
   logo: { src: string; width: number; height: number };
 };
@@ -73,6 +75,7 @@ export const banners: Banner[] = [
     color: "#ff4d5e",
     fondo: "#000000",
     arte: { src: "/assets/xayac/checador-penumbra.webp", width: 2200, height: 2718, tall: true },
+    pantalla: { video: "/assets/xayac/pantalla.mp4", poster: "/assets/xayac/pantalla.webp" },
     logo: { src: "/assets/iconos/xayac.svg", width: 720, height: 664 },
   },
   {

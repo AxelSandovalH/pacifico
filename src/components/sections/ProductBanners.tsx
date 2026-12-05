@@ -46,19 +46,55 @@ function ProductBanner({ banner: b }: { banner: Banner }) {
             }
             style={{ background: b.color, opacity: b.arte?.tall ? 0.6 : 0.45 }}
           />
-          {b.arte && (
-            <Image
-              src={b.arte.src}
-              alt=""
-              width={b.arte.width}
-              height={b.arte.height}
-              sizes="50vw"
-              className={
-                b.arte.tall
-                  ? "absolute bottom-0 right-[4vw] h-[88svh] w-auto object-contain brightness-125 contrast-110"
-                  : "absolute right-[6vw] top-[16svh] w-[min(38vw,400px)] opacity-40"
-              }
-            />
+          {b.arte && b.arte.tall ? (
+            <div
+              className="absolute bottom-0 right-[4vw] h-[88svh] aspect-[2200/2718]"
+              style={{ containerType: "size" } as React.CSSProperties}
+            >
+              <div
+                className="absolute left-0 top-0 h-[2718px] w-[2200px] origin-top-left"
+                style={{ transform: "scale(calc(100cqh / 2718px))" }}
+              >
+                <Image
+                  src={b.arte.src}
+                  alt=""
+                  width={b.arte.width}
+                  height={b.arte.height}
+                  sizes="50vw"
+                  className="h-[2718px] w-[2200px] object-contain brightness-125 contrast-110"
+                />
+                {b.pantalla && (
+                  <div
+                    className="absolute left-0 top-0 h-[772px] w-[1280px] origin-top-left overflow-hidden bg-black"
+                    style={{
+                      transform:
+                        "matrix3d(1.05496, -0.0013394, 0, 9.01e-05, 0.0397122, 1.15133, 0, 3.61e-05, 0, 0, 1, 0, 647.792, 601.48, 0, 1)",
+                    }}
+                  >
+                    <video
+                      src={b.pantalla.video}
+                      poster={b.pantalla.poster}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          ) : (
+            b.arte && (
+              <Image
+                src={b.arte.src}
+                alt=""
+                width={b.arte.width}
+                height={b.arte.height}
+                sizes="50vw"
+                className="absolute right-[6vw] top-[16svh] w-[min(38vw,400px)] opacity-40"
+              />
+            )
           )}
         </div>
       )}
