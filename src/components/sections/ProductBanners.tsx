@@ -38,7 +38,14 @@ function ProductBanner({ banner: b }: { banner: Banner }) {
         />
       ) : (
         <div aria-hidden className="absolute inset-0 -z-20 grid place-items-center">
-          <div className="absolute right-[-10%] top-[-10%] h-[80vmin] w-[80vmin] rounded-full blur-[140px]" style={{ background: b.color, opacity: 0.45 }} />
+          <div
+            className={
+              b.arte?.tall
+                ? "absolute bottom-[6%] right-[2%] h-[75vmin] w-[75vmin] rounded-full blur-[130px]"
+                : "absolute right-[-10%] top-[-10%] h-[80vmin] w-[80vmin] rounded-full blur-[140px]"
+            }
+            style={{ background: b.color, opacity: b.arte?.tall ? 0.6 : 0.45 }}
+          />
           {b.arte && (
             <Image
               src={b.arte.src}
@@ -48,7 +55,7 @@ function ProductBanner({ banner: b }: { banner: Banner }) {
               sizes="50vw"
               className={
                 b.arte.tall
-                  ? "absolute bottom-0 right-[4vw] h-[88svh] w-auto object-contain opacity-90"
+                  ? "absolute bottom-0 right-[4vw] h-[88svh] w-auto object-contain brightness-125 contrast-110"
                   : "absolute right-[6vw] top-[16svh] w-[min(38vw,400px)] opacity-40"
               }
             />
