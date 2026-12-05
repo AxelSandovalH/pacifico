@@ -4,7 +4,6 @@ import { Header, type Side } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Motion } from "@/components/layout/Motion";
 import { ScrollRail, type Chapter } from "@/components/layout/ScrollRail";
-import { MantaPass } from "@/components/visuals/MantaPass";
 
 /** Armazón de las páginas de Studio y Products: encabezado, recorrido, secciones y pie */
 export function SidePage({ side, chapters, children }: { side: Side; chapters: Chapter[]; children: ReactNode }) {
@@ -20,8 +19,6 @@ export function SidePage({ side, chapters, children }: { side: Side; chapters: C
       <Motion />
       <Header side={side} />
       <ScrollRail chapters={chapters} />
-      {/* La mantarraya nada detrás del contenido: el hero, las tarjetas y el pie la tapan */}
-      <MantaPass />
       <main id="contenido" className="relative z-[1]">
         {children}
       </main>
