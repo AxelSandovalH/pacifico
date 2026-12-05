@@ -66,7 +66,8 @@ function ProductBanner({ banner: b }: { banner: Banner }) {
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/60 via-black/10 to-transparent" />
 
       <div className="wrap w-full pb-[max(4rem,10svh)] pt-32" data-fade data-nobuild>
-        <p className="text-[13px] font-medium uppercase tracking-[0.2em]" style={{ color: b.color }}>
+        <Image src={b.logo.src} alt="" width={b.logo.width} height={b.logo.height} className="h-9 w-auto object-contain object-left" />
+        <p className="mt-4 text-[13px] font-medium uppercase tracking-[0.2em]" style={{ color: b.color }}>
           {b.kind}
         </p>
         <h2 id={`${b.id}-t`} className="display mt-4 text-[clamp(4rem,15vw,13rem)] leading-[0.85] tracking-[-0.045em] text-white">

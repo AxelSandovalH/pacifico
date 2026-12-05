@@ -26,6 +26,8 @@ export type Banner = {
   foto?: { src: string; alt: string; position?: string };
   /** Sin foto: el logo o el equipo, grande a la derecha sobre el color de marca */
   arte?: { src: string; width: number; height: number; tall?: boolean };
+  /** Ícono del producto, junto al rótulo */
+  logo: { src: string; width: number; height: number };
 };
 
 export const banners: Banner[] = [
@@ -38,6 +40,7 @@ export const banners: Banner[] = [
     color: "#2dd4bf",
     fondo: "#03141a",
     foto: { src: "/assets/nautica/bahia-cabo.jpg", alt: "Barcos saliendo en la bahía de Cabo San Lucas" },
+    logo: { src: "/assets/iconos/fleetnautic.svg", width: 306, height: 147 },
   },
   {
     id: "tractio",
@@ -48,6 +51,7 @@ export const banners: Banner[] = [
     color: "#5b93ff",
     fondo: "#080b14",
     foto: { src: "/assets/tractio/camion-atardecer.jpg", alt: "Tractocamión con las luces encendidas en carretera al atardecer" },
+    logo: { src: "/assets/iconos/tractio.svg", width: 320, height: 320 },
   },
   {
     id: "quickturno",
@@ -58,6 +62,7 @@ export const banners: Banner[] = [
     color: "#a78bfa",
     fondo: "#0c0a14",
     arte: { src: "/assets/qt-logo.svg", width: 640, height: 780 },
+    logo: { src: "/assets/qt-logo.svg", width: 790, height: 957 },
   },
   {
     id: "xayac",
@@ -68,6 +73,7 @@ export const banners: Banner[] = [
     color: "#ff4d5e",
     fondo: "#000000",
     arte: { src: "/assets/xayac/checador-penumbra.webp", width: 2200, height: 2718, tall: true },
+    logo: { src: "/assets/iconos/xayac.svg", width: 720, height: 664 },
   },
   {
     id: "procura",
@@ -78,6 +84,7 @@ export const banners: Banner[] = [
     color: "#f59e0b",
     fondo: "#14110a",
     foto: { src: "/assets/p-almacen.jpg", alt: "Almacén con anaqueles de mercancía" },
+    logo: { src: "/assets/procura-icon.svg", width: 745, height: 745 },
   },
 ];
 
