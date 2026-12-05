@@ -35,8 +35,8 @@ export const intereses: Interes[] = [
     id: "tractio",
     nombre: "Tractio",
     tipo: "Flotas de transporte",
-    icono: "/assets/tractio/logo.svg",
-    fondo: "#eef3ff",
+    icono: "/assets/iconos/tractio.svg",
+    fondo: "#080b14",
     preguntas: [
       { clave: "Unidades", texto: "¿Cuántas unidades tiene tu flota?", opciones: ["1 a 5", "6 a 20", "21 a 50", "Más de 50"] },
       { clave: "Viajes y gastos hoy en", texto: "¿Con qué controlas hoy viajes y gastos?", opciones: HOY_USA },
