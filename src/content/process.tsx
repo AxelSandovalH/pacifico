@@ -4,7 +4,7 @@ import { EvolveArt, HubArt, MapArt, WeeksArt, WireArt } from "@/components/visua
 export const processSteps = [
   {
     label: "Entendemos",
-    title: "Primero entendemos tu operación.",
+    title: "Antes de escribir código, entendemos tu negocio.",
     art: <MapArt />,
     details: [
       { lead: "Vamos a donde pasa el trabajo.", body: "Vemos cómo opera tu equipo hoy, con qué herramientas y dónde se pierde tiempo o dinero." },
@@ -13,20 +13,20 @@ export const processSteps = [
   },
   {
     label: "Diseñamos",
-    title: "Diseñamos antes de programar.",
+    title: "Una arquitectura clara antes de programar.",
     art: <WireArt />,
     details: [
-      { lead: "Flujos y pantallas claras.", body: "Convertimos tus procesos en flujos, pantallas, datos e integraciones que tu equipo entiende." },
+      { lead: "Flujos, pantallas, datos e integraciones.", body: "Convertimos tus procesos en un sistema diseñado alrededor de la forma en que realmente opera tu negocio." },
       { lead: "Lo validas antes de construir.", body: "Revisas el diseño con nosotros y ajustamos antes de escribir una línea de código." },
     ],
   },
   {
     label: "Construimos",
-    title: "Avances que puedes usar cada semana.",
+    title: "Sistemas hechos para producción, no para una demo.",
     art: <WeeksArt />,
     details: [
+      { lead: "No nos quedamos en el prototipo.", body: "Construimos sistemas que tienen que funcionar cuando el negocio está operando: infraestructura, seguridad y rendimiento desde el principio." },
       { lead: "Entregas semanales.", body: "Desde la primera semana ves partes del sistema funcionando, no una sorpresa al final." },
-      { lead: "A producción, con tu equipo.", body: "Lanzamos por etapas y acompañamos a tu equipo mientras adopta el sistema." },
     ],
   },
   {
@@ -44,7 +44,7 @@ export const processSteps = [
     title: "Y seguimos después del lanzamiento.",
     art: <EvolveArt />,
     details: [
-      { lead: "Medimos y mejoramos.", body: "Revisamos cómo se usa el sistema y agregamos lo que tu operación vaya necesitando." },
+      { lead: "Medimos, mejoramos y agregamos capacidades.", body: "Revisamos cómo se usa el sistema y lo hacemos crecer conforme tu operación lo necesita." },
       { lead: "Infraestructura en la nube.", body: "Respaldos e infraestructura que crece contigo." },
     ],
   },

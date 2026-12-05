@@ -22,7 +22,7 @@ export function Process() {
                 id="proceso-t"
                 label="Cómo trabajamos"
                 title="De la primera llamada a producción."
-                aside="Además de nuestros productos, construimos sistemas a la medida."
+                aside="No construimos prototipos para quedarse en una demo: construimos sistemas que tienen que funcionar cuando tu negocio está operando."
               />
               <ul className="wrap mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-mist/80 md:[@media(max-height:800px)]:hidden" aria-label="Lo que construimos">
                 {services.map((s) => (
