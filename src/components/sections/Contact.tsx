@@ -1,5 +1,5 @@
-import { bookingUrl, contactEmail } from "@/content/site";
-import { PillLink } from "@/components/ui/Links";
+import { contactEmail } from "@/content/site";
+import { PillAgenda } from "@/components/ui/Links";
 
 export function Contact() {
   return (
@@ -15,9 +15,7 @@ export function Contact() {
             Elige el día y la hora que te acomoden. Cuéntanos cómo funciona tu negocio y te proponemos el sistema que necesitas.
           </p>
           <div className="mt-10 flex flex-col items-center gap-5" data-fade>
-            <PillLink href={bookingUrl} size="lg" external>
-              Agenda una llamada
-            </PillLink>
+            <PillAgenda size="lg">Agenda una llamada</PillAgenda>
             <a href={`mailto:${contactEmail}`} className="-my-3 inline-block py-3 text-[15px] text-haze transition hover:text-mist">
               {contactEmail}
             </a>

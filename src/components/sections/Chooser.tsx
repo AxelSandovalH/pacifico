@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { bookingUrl } from "@/content/site";
+import { BotonAgenda } from "@/components/ui/Agenda";
 
 /**
  * Pantalla de entrada: dos puertas, Studio y Products, contadas con el scroll.
@@ -77,15 +77,12 @@ export function Chooser() {
         <header className="hero-fade relative flex shrink-0 items-center justify-center gap-2.5" style={{ animationDelay: "0.05s" }}>
           <Image src="/brand/logo-mark.png" alt="" width={64} height={64} className="h-7 w-7" priority />
           <span className="text-[19px] font-semibold tracking-tight">Pacífico</span>
-          <a
-            href={bookingUrl}
-            target="_blank"
-            rel="noreferrer noopener"
+          <BotonAgenda
             className="absolute right-0 rounded-full bg-white/10 px-4 py-1.5 text-[13px] font-medium text-mist ring-1 ring-white/15 transition hover:bg-white hover:text-black"
           >
             <span className="sm:hidden">Demo</span>
             <span className="hidden sm:inline">Agenda tu demo</span>
-          </a>
+          </BotonAgenda>
         </header>
 
         <div className="chooser-intro shrink-0 overflow-hidden text-center">

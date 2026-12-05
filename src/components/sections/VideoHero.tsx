@@ -1,5 +1,6 @@
 import type { Side } from "@/content/sides";
 import { Split } from "@/components/ui/Split";
+import { BotonAgenda } from "@/components/ui/Agenda";
 import { HeroBackdrop, type Backdrop } from "@/components/visuals/HeroBackdrop";
 
 /**
@@ -47,13 +48,7 @@ export function VideoHero({ side, backdrop }: { side: Side; backdrop: Backdrop }
         </p>
 
         <div className="hero-fade mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4" style={{ animationDelay: "0.6s" }}>
-          <a
-            href={side.primary.href}
-            {...(side.primary.href.startsWith("http") ? { target: "_blank", rel: "noreferrer noopener" } : {})}
-            className="rounded-full bg-white px-6 py-3 text-[15px] font-medium text-black transition hover:bg-white/85"
-          >
-            {side.primary.label}
-          </a>
+          <BotonAgenda className="rounded-full bg-white px-6 py-3 text-[15px] font-medium text-black transition hover:bg-white/85">{side.primary.label}</BotonAgenda>
           <a
             href={side.secondary.href}
             className="group inline-flex items-center gap-2 text-[15px] text-white/75 transition hover:text-white"
