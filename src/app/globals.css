@@ -427,7 +427,7 @@ body {
 
 /* ─── Cómo trabajamos: la tarjeta al centro se enciende y su dibujo se anima ─── */
 .process-card {
-  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: filter 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 @media (min-width: 768px) {
   .process-card[data-active] {
@@ -623,5 +623,64 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .wave-drift {
     animation: none;
+  }
+}
+
+/* ─── Océano: videos sobre negro puro que se mezclan con la página ─── */
+.ocean-video {
+  mix-blend-mode: screen;
+}
+
+/* Dos medusas que se turnan con un fundido (puertas de entrada y hero en celular) */
+@keyframes jelly-turn {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  50%,
+  92% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.jelly-turn {
+  animation: jelly-turn 14s ease-in-out infinite;
+}
+.jelly-turn.jelly-b {
+  animation-delay: -7s;
+}
+
+/* Mantarraya: nada detrás del contenido; MantaPass mueve el contenedor.
+   Aquí solo va el aleteo de lado a lado, que le da vida mientras avanza. */
+.manta-pass {
+  mix-blend-mode: screen;
+}
+@keyframes manta-bob {
+  0%,
+  100% {
+    transform: translateY(-10px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(3deg);
+  }
+}
+.manta-bob {
+  animation: manta-bob 5s ease-in-out infinite;
+}
+.manta-video {
+  width: clamp(220px, 24vw, 380px);
+  aspect-ratio: 16 / 9;
+}
+@media (prefers-reduced-motion: reduce) {
+  .manta-pass {
+    display: none;
+  }
+  .jelly-turn {
+    animation: none;
+  }
+  .jelly-turn.jelly-b {
+    opacity: 0;
   }
 }

@@ -4,9 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { bookingUrl } from "@/content/site";
+import { sides } from "@/content/sides";
+import { OceanVideo } from "@/components/visuals/OceanVideo";
 
 /**
  * Pantalla de entrada: dos puertas, Studio y Products, contadas con el scroll.
+ * Cada puerta es el hero de su lado: su video, su titular y sus botones.
  * La escena se queda fija mientras bajas:
  * 1. la pregunta se retira y las dos puertas llenan la pantalla;
  * 2. Studio pasa al frente (se ensancha y muestra lo que incluye);
@@ -15,19 +18,6 @@ import { bookingUrl } from "@/content/site";
  * Las fotos se desplazan un poco con el scroll. En escritorio la puerta bajo el
  * mouse también se ensancha. Se puede entrar a cualquiera en cualquier momento.
  */
-
-type Door = {
-  href: string;
-  name: string;
-  line: string;
-  src: string;
-  position?: string;
-};
-
-const doors: Door[] = [
-  { href: "/studio", name: "Studio", line: "Software a la medida", src: "/assets/p-studio.jpg", position: "60% 50%" },
-  { href: "/productos", name: "Products", line: "Productos listos para usar", src: "/assets/nautica/yate-mar.jpg", position: "45% 50%" },
-];
 
 /** 0 antes de `a`, 1 después de `b`, suave en medio */
 const ease = (a: number, b: number, x: number) => {
@@ -95,46 +85,58 @@ export function Chooser() {
         </div>
 
         <main className="chooser-doors group/doors flex min-h-0 flex-1 flex-col gap-3 lg:flex-row lg:gap-4">
-          {doors.map((d, i) => (
-            <Link
+          {sides.map((d, i) => (
+            <div
               key={d.href}
-              href={d.href}
-              aria-label={`Pacífico ${d.name}: ${d.line}`}
-              className="door hero-fade group relative isolate flex min-h-0 basis-0 flex-col justify-end overflow-hidden rounded-[24px] bg-card p-7 outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:p-10"
+              className="door hero-fade group relative isolate flex min-h-0 basis-0 flex-col justify-end overflow-hidden rounded-[24px] bg-black p-6 ring-1 ring-white/10 focus-within:ring-2 focus-within:ring-white/70 sm:p-10"
               style={{ animationDelay: `${0.2 + i * 0.1}s`, flexGrow: `calc(1 + var(--f${i}, 0) * 0.8)` }}
             >
-              <span aria-hidden className="door-art absolute inset-[-6%] -z-20" style={{ "--self": `var(--f${i}, 0)` } as React.CSSProperties}>
-                <Image
-                  src={d.src}
-                  alt=""
-                  fill
-                  priority
-                  quality={90}
-                  sizes="(min-width: 1024px) 70vw, 100vw"
-                  className="object-cover"
-                  style={d.position ? { objectPosition: d.position } : undefined}
-                />
+              <span aria-hidden className="door-art absolute inset-[-6%] -z-20 bg-black" style={{ "--self": `var(--f${i}, 0)` } as React.CSSProperties}>
+                {d.videos.map((v, k) => (
+                  <OceanVideo
+                    key={v}
+                    name={v}
+                    className={`absolute inset-0 h-full w-full object-cover lg:translate-x-[14%] ${d.videos.length > 1 ? `jelly-turn ${k ? "jelly-b" : ""}` : ""}`}
+                  />
+                ))}
               </span>
-              <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
+              {/* Sombra abajo y a la izquierda: ahí va el texto */}
+              <span
+                aria-hidden
+                className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(0,0,0,0.9)_0%,rgba(0,0,0,0.35)_55%,rgba(0,0,0,0.1)_100%)] lg:bg-[linear-gradient(to_right,rgba(0,0,0,0.9)_0%,rgba(0,0,0,0.6)_45%,transparent_80%)]"
+              />
+              {/* Toda la puerta lleva a su página; los botones quedan encima */}
+              <Link href={d.href} aria-label={`Entrar a Pacífico ${d.name}`} className="absolute inset-0 z-[5] outline-none" />
               {/* La otra puerta se apaga mientras una está al frente o bajo el mouse */}
               <span
                 aria-hidden
                 className="door-dim pointer-events-none absolute inset-0 z-10 bg-black"
                 style={{ "--other": `var(--f${1 - i}, 0)` } as React.CSSProperties}
               />
-              <span className="flex items-end justify-between gap-6">
-                <span>
-                  <span className="display block text-[clamp(2.5rem,5vw,4.75rem)] leading-none text-white">{d.name}</span>
-                  <span className="mt-3 block text-[15px] text-white/70 sm:text-[17px]">{d.line}</span>
-                </span>
-                <span
-                  aria-hidden
-                  className="mb-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[18px] text-white ring-1 ring-white/40 transition duration-500 group-hover:bg-white group-hover:text-black"
-                >
-                  →
-                </span>
-              </span>
-            </Link>
+              <div className="pointer-events-none relative z-20 max-w-[34rem] text-white">
+                <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-white/60 sm:text-[13px]">
+                  Pacífico {d.name}
+                </p>
+                <h2 className="display mt-3 text-[clamp(1.75rem,3.6vw,3.5rem)] leading-[1.02]">{d.title.join(" ")}</h2>
+                <p className="mt-4 hidden max-w-[30rem] text-[16px] leading-relaxed text-white/75 sm:block">{d.sub}</p>
+                <div className="pointer-events-auto mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
+                  <Link
+                    href={d.href}
+                    className="rounded-full bg-white px-5 py-2.5 text-[14px] font-medium text-black transition hover:bg-white/85 sm:text-[15px]"
+                  >
+                    Entrar a {d.name} →
+                  </Link>
+                  <a
+                    href={d.primary.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="rounded-full px-5 py-2.5 text-[14px] font-medium text-white ring-1 ring-white/40 transition hover:bg-white/10 sm:text-[15px]"
+                  >
+                    {d.primary.label}
+                  </a>
+                </div>
+              </div>
+            </div>
           ))}
         </main>
 

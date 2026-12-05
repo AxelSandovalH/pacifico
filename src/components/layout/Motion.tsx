@@ -69,19 +69,28 @@ export function Motion() {
     const splits: SplitText[] = [];
     const scope = "main > section:not(:first-child)";
     const skip = (el: Element) => !!el.closest("[data-nobuild], .process-card");
+    // Una tarjeta con fondo sólido se apaga a negro en vez de volverse transparente:
+    // sobre el fondo negro se ve igual, y la mantarraya de atrás no se asoma por ella
+    const opaqueBg = (el: Element) => {
+      const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+      return !!m && m.length >= 3 && (m.length < 4 || Number(m[3]) === 1);
+    };
+    // La tarjeta puede ser el propio bloque o su envoltura directa
+    const solid = (el: Element) => opaqueBg(el) || (!!el.firstElementChild && opaqueBg(el.firstElementChild));
+    const dim = (el: Element, v: number) => (solid(el) ? { filter: `brightness(${v})` } : { opacity: v });
 
     const ctx = gsap.context(() => {
       // Bloques; los hermanos (tarjetas en fila) van un poco escalonados
       gsap.utils.toArray<HTMLElement>("[data-fade]").forEach((el) => {
         const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.hasAttribute("data-fade")) : [];
         const idx = Math.max(0, sibs.indexOf(el));
-        gsap.from(el, { y: 60, opacity: 0, ease: "none", scrollTrigger: range(el, idx * 6) });
+        gsap.from(el, { y: 60, ...dim(el, 0), ease: "none", scrollTrigger: range(el, idx * 6) });
       });
 
       // Hijos que suben uno tras otro (las tarjetas de productos)
       gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((list) => {
         Array.from(list.children).forEach((child, i) => {
-          gsap.from(child, { y: 120, opacity: 0, ease: "none", scrollTrigger: range(list, i * 5) });
+          gsap.from(child, { y: 120, ...dim(child, 0), ease: "none", scrollTrigger: range(list, i * 5) });
         });
       });
 
@@ -126,11 +135,11 @@ export function Motion() {
       gsap.utils.toArray<HTMLElement>("[data-zoom]").forEach((el) => {
         gsap.fromTo(
           el,
-          { scale: 0.88, borderRadius: 48, opacity: 0.4 },
+          { scale: 0.88, borderRadius: 48, ...dim(el, 0.4) },
           {
             scale: 1,
             borderRadius: 28,
-            opacity: 1,
+            ...dim(el, 1),
             ease: "none",
             scrollTrigger: { trigger: el, start: "top 100%", end: "top 35%", scrub: 0.6 },
           },

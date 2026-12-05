@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { bookingUrl } from "@/content/site";
+import { products } from "@/content/sides";
 import { SidePage } from "@/components/layout/SidePage";
 import { Hero } from "@/components/sections/Hero";
 import { Products } from "@/components/sections/Products";
@@ -34,12 +34,13 @@ export default function Productos() {
   return (
     <SidePage side="products" chapters={chapters}>
       <Hero
-        label="Pacífico Products · Software listo para operar"
-        title={["Productos listos para", { t: "operar tu negocio.", grad: true }]}
-        sub="Software que ya funciona en flotas, transporte, reservas y nómina. Lo contratas, lo configuramos contigo y empiezas a usarlo."
-        primary={{ href: bookingUrl, label: "Agenda una demo" }}
-        secondary={{ href: "#productos", label: "Ver los productos" }}
+        label={products.label}
+        title={products.title}
+        sub={products.sub}
+        primary={products.primary}
+        secondary={products.secondary}
         next={{ href: "#productos", label: "Ver los productos" }}
+        backdrop="tortuga"
       />
       <Products />
       <FleetNautic />
