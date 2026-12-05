@@ -30,7 +30,7 @@ export function ProcessScroll({ head, children }: { head: React.ReactNode; child
             <li
               key={k}
               data-active={k === active ? "" : undefined}
-              className={`process-card w-[78vw] shrink-0 snap-start sm:w-[340px] lg:w-[420px] ${k === active ? "" : "md:opacity-60"}`}
+              className={`process-card w-[78vw] shrink-0 snap-start sm:w-[340px] lg:w-[420px] ${k === active ? "" : "md:brightness-[0.6]"}`}
             >
               {child}
             </li>

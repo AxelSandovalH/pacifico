@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { studio } from "@/content/sides";
 import { SidePage } from "@/components/layout/SidePage";
-import { Hero } from "@/components/sections/Hero";
+import { VideoHero } from "@/components/sections/VideoHero";
 import { CaseStudy } from "@/components/sections/CaseStudy";
 import { Process } from "@/components/sections/Process";
 import { About } from "@/components/sections/About";
@@ -24,14 +25,7 @@ const chapters = [
 export default function Studio() {
   return (
     <SidePage side="studio" chapters={chapters}>
-      <Hero
-        label="Pacífico Studio · Software a la medida, hecho en Manzanillo"
-        title={["Software que opera", { t: "negocios reales.", grad: true }]}
-        sub="Diseñamos y construimos sistemas a la medida para empresas que no pueden detenerse, desde el diagnóstico hasta que tu equipo lo usa todos los días."
-        primary={{ label: "Agenda una llamada" }}
-        secondary={{ href: "#proceso", label: "Cómo trabajamos" }}
-        next={{ href: "#caso", label: "Ver el caso real" }}
-      />
+      <VideoHero side={studio} backdrop="medusas" />
       <CaseStudy />
       <Process />
       <About />
