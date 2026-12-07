@@ -1,14 +1,17 @@
 "use client";
 
-import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { BrandLockup } from "@/components/ui/BrandLockup";
 
 /**
- * Pantalla de entrada al cargar el sitio, con el mismo ritmo que la de QuickTurno:
- * el logo aparece creciendo, se queda un momento, sube y se desvanece, y la
- * cortina negra se va hacia arriba. Viene en el HTML desde el servidor para que
- * no se asome la página antes; si el script no corre, el CSS la retira solo.
+ * Pantalla de entrada al cargar el sitio, con el ritmo de la de QuickTurno: la
+ * marca aparece creciendo en el centro y se queda un momento.
+ * En la portada la marca no se va: es la misma del encabezado, así que viaja del
+ * centro a su lugar mientras el fondo negro se desvanece y aparece la página.
+ * En las demás páginas la marca sube y se desvanece y la cortina se va hacia
+ * arriba. Viene en el HTML desde el servidor para que no se asome la página
+ * antes; si el script no corre, el CSS la retira solo.
  */
 export function SplashScreen() {
   const root = useRef<HTMLDivElement>(null);
@@ -17,31 +20,51 @@ export function SplashScreen() {
   useLayoutEffect(() => {
     const el = root.current;
     if (!el) return;
-    const logo = el.querySelectorAll("[data-splash-logo]");
+    const brand = el.querySelector<HTMLElement>("[data-splash-brand]");
+    const curtain = el.querySelector<HTMLElement>("[data-splash-curtain]");
+    const target = document.querySelector<HTMLElement>("[data-brand-target]");
+    if (target) target.style.visibility = "hidden";
+
+    const finish = () => {
+      if (target) target.style.visibility = "";
+      setDone(true);
+    };
     const tl = gsap
-      .timeline({ onComplete: () => setDone(true) })
-      .fromTo(logo, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.4)", stagger: 0.08 })
-      .to({}, { duration: 0.8 })
-      .to(logo, { y: -20, opacity: 0, duration: 0.45, ease: "power3.in" })
-      .to(el, { yPercent: -100, duration: 0.7, ease: "power3.inOut" }, "-=0.1");
+      .timeline({ onComplete: finish })
+      .fromTo(brand, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.4)" })
+      .to({}, { duration: 0.8 });
+
+    if (target && brand) {
+      // Distancia del centro a su lugar en el encabezado, medida justo al salir
+      const delta = () => {
+        const from = brand.getBoundingClientRect();
+        const to = target.getBoundingClientRect();
+        return { x: to.left - from.left, y: to.top - from.top };
+      };
+      tl.to(brand, { x: () => delta().x, y: () => delta().y, duration: 1, ease: "power3.inOut" }).to(
+        curtain,
+        { opacity: 0, duration: 0.9, ease: "power2.inOut" },
+        "<0.15",
+      );
+    } else {
+      tl.to(brand, { y: -20, opacity: 0, duration: 0.45, ease: "power3.in" }).to(
+        el,
+        { yPercent: -100, duration: 0.7, ease: "power3.inOut" },
+        "-=0.1",
+      );
+    }
     return () => {
       tl.kill();
+      if (target) target.style.visibility = "";
     };
   }, []);
 
   if (done) return null;
 
   return (
-    <div ref={root} aria-hidden className="splash pointer-events-none fixed inset-0 z-[9999] flex items-center justify-center bg-ink">
-      <div className="flex flex-col items-center gap-5">
-        <div data-splash-logo className="flex items-center gap-3.5 opacity-0">
-          <Image src="/brand/logo-mark.png" alt="" width={128} height={128} priority className="h-14 w-14" />
-          <span className="text-[44px] font-semibold tracking-tight text-mist">Pacífico</span>
-        </div>
-        <div data-splash-logo className="text-[11px] font-medium uppercase tracking-[0.3em] text-white/45 opacity-0">
-          Software Consultancy
-        </div>
-      </div>
+    <div ref={root} aria-hidden className="splash pointer-events-none fixed inset-0 z-[9999] flex items-center justify-center">
+      <div data-splash-curtain className="absolute inset-0 bg-ink" />
+      <BrandLockup data-splash-brand className="relative opacity-0" />
     </div>
   );
 }

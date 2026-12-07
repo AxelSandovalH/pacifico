@@ -97,25 +97,35 @@ export const caseStudy = {
   title: "Papillon Yachts opera su flota en Los Cabos con un ERP que construimos.",
   lead: "Lo usan todos los días para reservar, operar y mantener su flota de yates.",
   site: "https://www.papillonyachts.com",
-  /** De axelsandoval.dev, quien construyó el sistema */
-  stat: { value: "28", label: "módulos en producción" },
-  /** Fotos de ambiente de Unsplash (ver public/assets/nautica/CREDITOS.md), no de la flota de Papillon */
+  logo: "/assets/papillon-icon-white.svg",
+  /**
+   * Módulos: de axelsandoval.dev, quien construyó el sistema. Flota, esloras y
+   * reseñas: de papillonyachts.com (13 embarcaciones listadas, de 28 a 110 pies;
+   * "more than 2,000 excellent reviews" en TripAdvisor y Google).
+   */
+  stats: [
+    { value: "28", label: "módulos en producción" },
+    { value: "13", label: "embarcaciones en su flota" },
+    { value: "28–110", label: "pies de eslora, de lancha a megayate" },
+    { value: "+2,000", label: "reseñas excelentes en TripAdvisor y Google" },
+  ],
+  /** Fotos del portafolio del equipo (axelsandoval.dev): la flota real y el ERP en uso */
   photos: {
     flota: {
-      src: "/assets/nautica/marina-aerea.jpg",
-      alt: "Vista aérea de una marina con yates atracados",
-      caption: "Los Cabos, Baja California Sur",
+      src: "/assets/papillon/flota-mar.jpg",
+      alt: "La flota de Papillon Yachts anclada frente a los acantilados de Los Cabos",
+      caption: "La flota de Papillon en una bahía de Los Cabos",
     },
     operacion: {
-      src: "/assets/nautica/catamaran-atardecer.jpg",
-      alt: "Proa de un catamarán navegando al atardecer",
-      caption: "Reservaciones, salidas y flota, en el mismo sistema, todos los días.",
+      src: "/assets/papillon/flota-computadora.jpg",
+      alt: "El ERP de Papillon abierto en una laptop, con las embarcaciones de la flota en pantalla",
+      caption: "El equipo de Papillon revisa su flota en el ERP, todos los días.",
     },
   },
   areas: [
-    { label: "Reservaciones", text: "Pasajeros, transporte y extras, en pesos o dólares." },
-    { label: "Operación", text: "Cada salida con su barco y su tripulación." },
-    { label: "Flota y equipo", text: "Mantenimiento y nómina de la tripulación." },
+    { label: "Reservaciones", text: "Cada reserva con sus pasajeros, su transporte y sus extras, en pesos o en dólares." },
+    { label: "Operación", text: "Las salidas del día con barco y tripulación asignados, en embarcaciones propias y subarrendadas." },
+    { label: "Flota y equipo", text: "El mantenimiento de cada embarcación y la nómina de la tripulación, en el mismo sistema." },
   ],
 };
 

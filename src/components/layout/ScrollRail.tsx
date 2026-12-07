@@ -24,7 +24,6 @@ const BOTTOM = 1000;
 const ticks = Array.from({ length: BOTTOM / 50 + 1 }, (_, i) => i * 50);
 
 export function ScrollRail({ chapters }: { chapters: Chapter[] }) {
-  const bar = useRef<HTMLSpanElement>(null);
   const sonda = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const reading = useRef<HTMLSpanElement>(null);
@@ -46,7 +45,6 @@ export function ScrollRail({ chapters }: { chapters: Chapter[] }) {
       const doc = document.documentElement.scrollHeight;
       const max = doc - window.innerHeight;
       const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      bar.current?.style.setProperty("--p", String(p));
       // El marcador mide lo que se ve de la página, como una barra de scroll
       const h = track.current?.offsetHeight ?? 0;
       const thumb = Math.max(44, (h * window.innerHeight) / doc);
@@ -129,10 +127,6 @@ export function ScrollRail({ chapters }: { chapters: Chapter[] }) {
 
   return (
     <>
-      <span aria-hidden className="pointer-events-none fixed inset-x-0 top-14 z-50 h-[2px]">
-        <span ref={bar} className="scroll-progress block h-full bg-gradient-to-r from-[#5b93ff] via-[#2dd4bf] to-[#a78bfa]" />
-      </span>
-
       <div ref={sonda} className="sonda pointer-events-none fixed bottom-24 right-0 top-[4.25rem] z-40 w-10 tabular-nums lg:w-16">
         {/* Columna de agua: se puede arrastrar y hacer clic */}
         <div ref={track} onPointerDown={drag} aria-hidden className="pointer-events-auto absolute inset-y-0 right-0 w-5 cursor-ns-resize touch-none lg:w-7">

@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 /**
  * Divide un titular en palabras para animarlas (ver Motion y .hero-word).
  * Cada parte puede ir en azul (accent) o en gris (muted) para marcar jerarquía.
@@ -25,21 +27,32 @@ export function Split({
           .filter(Boolean)
           .map((word, wi) => {
             const delay = heroIndexStart !== undefined ? { animationDelay: `${0.15 + i++ * 0.07}s` } : undefined;
+            // La puntuación final cuelga fuera de la palabra: no ocupa ancho y no
+            // descentra el titular. La máscara recorta solo arriba y abajo.
+            const m = word.match(/^(.+?)([.,;:!?…]+)$/);
             return (
+              <Fragment key={`${pi}-${wi}`}>
               <span
-                key={`${pi}-${wi}`}
-                className="inline-block overflow-hidden pb-[0.08em] align-bottom"
+                className={`inline-block pb-[0.08em] align-bottom ${m ? "[clip-path:inset(0_-1em_0_0)]" : "overflow-hidden"}`}
               >
                 <span
                   className={`w-in inline-block ${grad ? "text-grad" : heroIndexStart !== undefined ? "hero-word" : ""} ${
                     accent ? "text-sky" : ""
                   } ${muted ? "text-haze" : ""}`}
-                  style={delay}
+                  // El espaciado de letras de la última letra no cuenta para centrar (ver --track)
+                  style={{ ...delay, marginRight: "calc(-1 * var(--track, 0em))" }}
                 >
-                  {word}
+                  {m ? (
+                    <>
+                      {m[1]}
+                      <span className="inline-block w-0">{m[2]}</span>
+                    </>
+                  ) : (
+                    word
+                  )}
                 </span>
-                {" "}
-              </span>
+              </span>{" "}
+              </Fragment>
             );
           });
       })}

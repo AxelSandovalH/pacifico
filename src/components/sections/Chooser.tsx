@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
 import { BotonAgenda } from "@/components/ui/Agenda";
+import { BrandLockup } from "@/components/ui/BrandLockup";
 
 /**
  * Pantalla de entrada: dos puertas, Studio y Products, en una sola vista fija
@@ -77,12 +78,7 @@ export function Chooser() {
       </div>
       <div className="flex h-full flex-col px-[var(--gutter)] pb-5">
         <header className="chooser-header hero-fade relative flex shrink-0 items-center justify-center" style={{ animationDelay: "0.05s" }}>
-          <span className="flex flex-col items-center gap-2 sm:gap-3">
-            <Image src="/brand/logo-mark.png" alt="" width={128} height={128} className="h-12 w-12 sm:h-16 sm:w-16" priority />
-            <span className="text-[17px] font-semibold tracking-tight sm:text-[clamp(1.15rem,1.8vw,1.6rem)]">
-              Pacífico <span className="font-medium text-mist/75">Software Consultancy</span>
-            </span>
-          </span>
+          <BrandLockup data-brand-target />
           <BotonAgenda
             className="absolute right-0 top-4 rounded-full bg-white/10 px-4 py-1.5 text-[13px] font-medium text-mist ring-1 ring-white/15 backdrop-blur transition hover:bg-white hover:text-black sm:top-6"
           >
@@ -144,9 +140,6 @@ export function Chooser() {
           ))}
         </main>
 
-        <footer className="hero-fade mt-4 shrink-0 text-center text-[12px] text-haze" style={{ animationDelay: "0.4s" }}>
-          Una empresa de Pacífico Holdings
-        </footer>
       </div>
     </div>
   );

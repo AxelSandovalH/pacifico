@@ -11,12 +11,15 @@ import { SCROLL_EVENT } from "@/lib/scroll";
 /**
  * La página se construye con el scroll: cada pieza avanza según cuánto has bajado,
  * se detiene si te detienes y se desarma si subes.
+ * Todo se arma solo en cuanto asoma (ver `reveal`); solo [data-zoom] y [data-hero-out] siguen al scroll.
  * - titulares (h2.display): palabra por palabra
  * - .label: las letras se descifran hasta formar la palabra
  * - párrafos y h3: línea por línea desde una máscara
  * - [data-line]: la línea se dibuja de izquierda a derecha
  * - [data-fade]: el bloque sube y aparece; los hermanos van escalonados
  * - [data-stagger]: sus hijos suben uno tras otro
+ * - [data-reveal]: sus hijos entran solos, escalonados, en cuanto asoman
+ * - [data-full]: la foto se descubre sin acercamiento (se ve completa)
  * - fotos dentro de [data-fade]: se descubren de abajo hacia arriba
  * - enlaces y botones: aparecen al final
  * - [data-count]: el número cuenta con el scroll
@@ -30,15 +33,13 @@ import { SCROLL_EVENT } from "@/lib/scroll";
  */
 
 /**
- * Tramo del scroll en que se construye una pieza: de que asoma hasta que su
- * borde de arriba sube a 78% de la pantalla. Así queda armada en cuanto entra,
- * y no hay que llevarla hasta media pantalla para verla completa.
+ * Textos, bloques y fotos: en cuanto asoman, se arman solos en menos de un
+ * segundo (no dependen de seguir bajando) y se desarman si vuelves a subir.
  */
-const range = (trigger: Element, shift = 0) => ({
+const reveal = (trigger: Element) => ({
   trigger,
-  start: `top ${100 - shift}%`,
-  end: `top ${78 - shift}%`,
-  scrub: 0.4,
+  start: "top 92%",
+  toggleActions: "play none none reverse",
 });
 
 export function Motion() {
@@ -88,34 +89,54 @@ export function Motion() {
       gsap.utils.toArray<HTMLElement>("[data-fade]").forEach((el) => {
         const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.hasAttribute("data-fade")) : [];
         const idx = Math.max(0, sibs.indexOf(el));
-        gsap.from(el, { y: 60, ...dim(el, 0), ease: "none", scrollTrigger: range(el, idx * 3) });
+        // Entrada clara: sube, crece un poco y aparece, sin parpadeos
+        gsap.from(el, {
+          y: 80,
+          scale: 0.96,
+          opacity: 0,
+          duration: 1.1,
+          delay: idx * 0.15,
+          ease: "power4.out",
+          transformOrigin: "50% 100%",
+          scrollTrigger: reveal(el),
+        });
       });
 
       // Hijos que suben uno tras otro (las tarjetas de productos)
       gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((list) => {
         Array.from(list.children).forEach((child, i) => {
-          gsap.from(child, { y: 120, ...dim(child, 0), ease: "none", scrollTrigger: range(list, i * 3) });
+          gsap.from(child, { y: 80, ...dim(child, 0), duration: 0.9, delay: i * 0.12, ease: "power3.out", scrollTrigger: reveal(list) });
         });
+      });
+
+      // [data-reveal]: sus hijos entran solos, uno tras otro, en cuanto asoman
+      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((list) => {
+        gsap.from(list.children, { y: 32, opacity: 0, duration: 0.9, delay: 0.3, stagger: 0.14, ease: "power3.out", scrollTrigger: reveal(list) });
       });
 
       // Líneas divisorias
       gsap.utils.toArray<HTMLElement>("[data-line]").forEach((el) => {
-        gsap.fromTo(el, { scaleX: 0 }, { scaleX: 1, ease: "none", transformOrigin: "left center", scrollTrigger: range(el) });
+        gsap.fromTo(el, { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "power3.inOut", transformOrigin: "left center", scrollTrigger: reveal(el) });
       });
 
       // Fotos dentro de tarjetas
-      gsap.utils.toArray<HTMLElement>(`${scope} [data-fade] img`).forEach((img) => {
+      // (solo fotos de relleno: los logos pequeños no se recortan)
+      gsap.utils.toArray<HTMLElement>(`${scope} [data-fade] img[data-nimg="fill"]`).forEach((img) => {
         if (img.closest("[data-zoom]") || skip(img)) return;
         const box = img.parentElement!;
-        const tl = gsap.timeline({ scrollTrigger: range(box, -4) });
-        tl.fromTo(box, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none" });
-        tl.fromTo(img, { scale: 1.35 }, { scale: 1, ease: "none" }, 0);
+        const card = box.closest("[data-fade]");
+        const sibs = card?.parentElement ? Array.from(card.parentElement.children).filter((c) => c.hasAttribute("data-fade")) : [];
+        const delay = Math.max(0, sibs.indexOf(card as Element)) * 0.15;
+        const tl = gsap.timeline({ scrollTrigger: reveal(box), delay, defaults: { duration: 1.3, ease: "power4.out" } });
+        tl.fromTo(box, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)" });
+        // [data-full]: la foto se ve completa desde el inicio, sin acercamiento
+        if (!img.closest("[data-full]")) tl.fromTo(img, { scale: 1.25 }, { scale: 1 }, 0);
       });
 
       // Enlaces y botones: al final del tramo
       gsap.utils.toArray<HTMLElement>(`${scope} a`).forEach((el) => {
         if (skip(el)) return;
-        gsap.from(el, { opacity: 0, scale: 0.85, y: 16, ease: "none", scrollTrigger: range(el, 8) });
+        gsap.from(el, { opacity: 0, scale: 0.9, y: 16, duration: 0.6, delay: 0.25, ease: "power3.out", scrollTrigger: reveal(el) });
       });
 
       // Números que cuentan con el scroll
@@ -127,8 +148,9 @@ export function Motion() {
         el.textContent = fmt(0);
         gsap.to(state, {
           v: end,
-          ease: "power1.out",
-          scrollTrigger: range(el, 4),
+          duration: 1.4,
+          ease: "power2.out",
+          scrollTrigger: reveal(el),
           onUpdate: () => {
             el.textContent = fmt(state.v);
           },
@@ -183,7 +205,8 @@ export function Motion() {
               mask: "words",
               wordsClass: "pb-[0.08em]",
               autoSplit: true,
-              onSplit: (self) => gsap.from(self.words, { yPercent: 115, stagger: 0.12, ease: "none", scrollTrigger: range(el) }),
+              onSplit: (self) =>
+                gsap.from(self.words, { yPercent: 115, duration: 0.8, stagger: 0.05, ease: "power3.out", scrollTrigger: reveal(el) }),
             }),
           );
         });
@@ -194,9 +217,10 @@ export function Motion() {
           const text = el.textContent || "";
           el.textContent = " ";
           gsap.to(el, {
+            duration: 0.8,
             ease: "none",
             scrambleText: { text, chars: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", speed: 0.6 },
-            scrollTrigger: range(el, -2),
+            scrollTrigger: reveal(el),
           });
         });
 
@@ -208,7 +232,8 @@ export function Motion() {
               type: "lines",
               mask: "lines",
               autoSplit: true,
-              onSplit: (self) => gsap.from(self.lines, { yPercent: 110, stagger: 0.15, ease: "none", scrollTrigger: range(el, 3) }),
+              onSplit: (self) =>
+                gsap.from(self.lines, { yPercent: 110, duration: 0.7, stagger: 0.08, ease: "power3.out", scrollTrigger: reveal(el) }),
             }),
           );
         });

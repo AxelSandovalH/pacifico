@@ -27,12 +27,14 @@ export function ChatFlotante() {
   const [enviando, setEnviando] = useState(false);
   const [nota, setNota] = useState("");
   const [globo, setGlobo] = useState(false);
+  const [globoSale, setGloboSale] = useState(false);
   const [enPie, setEnPie] = useState(false);
   const lista = useRef<HTMLDivElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
   const preguntas = mensajes.filter((m) => m.role === "user").length;
   const agotado = preguntas >= MAX_PREGUNTAS;
 
+  /** Cerrar el globo con la ×: ya no vuelve a salir en esta sesión */
   function quitarGlobo() {
     setGlobo(false);
     try {
@@ -83,14 +85,39 @@ export function ChatFlotante() {
     }
   }, [mensajes]);
 
-  // Globo de invitación a los 6 segundos, una vez por sesión.
+  // Globo de invitación: sale a los 6 s y luego cada 30 s, se queda 6 s y se va
+  // con su animación. No sale con el chat abierto ni si lo cerraron con la ×.
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem(CLAVE_GLOBO) === "1") return;
-    } catch {}
-    const t = setTimeout(() => setGlobo(true), 6000);
-    return () => clearTimeout(t);
-  }, []);
+    if (abierto) return;
+    const timers: number[] = [];
+    let ciclo = 0;
+    const mostrar = () => {
+      try {
+        if (sessionStorage.getItem(CLAVE_GLOBO) === "1") return;
+      } catch {}
+      setGloboSale(false);
+      setGlobo(true);
+      timers.push(window.setTimeout(() => setGloboSale(true), 6000));
+      timers.push(
+        window.setTimeout(() => {
+          setGlobo(false);
+          setGloboSale(false);
+        }, 6000 + 350),
+      );
+    };
+    timers.push(
+      window.setTimeout(() => {
+        mostrar();
+        ciclo = window.setInterval(mostrar, 30000);
+      }, 6000),
+    );
+    return () => {
+      timers.forEach(clearTimeout);
+      clearInterval(ciclo);
+      setGlobo(false);
+      setGloboSale(false);
+    };
+  }, [abierto]);
 
   // El botón se aparta cuando se ve el pie de página.
   useEffect(() => {
@@ -201,7 +228,7 @@ export function ChatFlotante() {
       )}
 
       {!abierto && globo && (
-        <div className="waf-bubble" role="status">
+        <div className={`waf-bubble${globoSale ? " waf-bubble-out" : ""}`} role="status">
           <button type="button" className="waf-x" onClick={quitarGlobo} aria-label="Cerrar">
             ×
           </button>
@@ -210,7 +237,6 @@ export function ChatFlotante() {
             className="waf-bubble-btn"
             onClick={() => {
               if (boton.current) salpicarBoton(boton.current, MORADO_QT);
-              quitarGlobo();
               setAbierto(true);
             }}
           >
@@ -227,7 +253,6 @@ export function ChatFlotante() {
         aria-expanded={abierto}
         onClick={(e) => {
           salpicarBoton(e.currentTarget, MORADO_QT);
-          quitarGlobo();
           setAbierto(!abierto);
         }}
       >

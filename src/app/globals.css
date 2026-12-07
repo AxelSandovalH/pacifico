@@ -298,6 +298,8 @@ body {
   font-weight: 300;
   line-height: 1;
   letter-spacing: 0.14em;
+  /* Lo usa Split para que el espacio tras la última letra no descentre */
+  --track: 0.14em;
   text-transform: uppercase;
 }
 /* Lema corto: grande. Frase larga: más chica y con menos aire entre letras */
@@ -308,6 +310,7 @@ body {
   font-size: clamp(1.7rem, 3.4vw, 3.5rem);
   line-height: 1.12;
   letter-spacing: 0.08em;
+  --track: 0.08em;
   max-width: 22ch;
 }
 
@@ -585,11 +588,7 @@ body {
   animation: cue 2s ease-in-out infinite;
 }
 
-/* ─── Recorrido: barra de avance y capítulos de la página ─── */
-.scroll-progress {
-  transform-origin: left;
-  transform: scaleX(var(--p, 0));
-}
+/* ─── Recorrido: capítulos de la página ─── */
 
 /* Nosotros: olas que avanzan sin costura (el trazo mide el doble del ancho) */
 @keyframes wave-drift {
