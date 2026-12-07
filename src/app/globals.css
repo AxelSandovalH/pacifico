@@ -131,32 +131,87 @@ body {
   animation: splash-fallback 0s 5s forwards;
 }
 
-/* Entrada: las dos puertas contadas con el scroll (ver Chooser). Las variables
-   --intro, --f0, --f1 y --p las escribe el componente en cada frame de scroll. */
+/* Entrada (ver Chooser): una sola vista sin scroll.
+   Marca 20% · pregunta 25% · puertas 55%. */
+.chooser-header {
+  height: 20svh;
+}
 .chooser-intro {
-  max-height: calc((1 - var(--intro, 0)) * 12rem);
-  opacity: calc(1 - var(--intro, 0) * 1.4);
-  transform: translateY(calc(var(--intro, 0) * -24px));
+  height: 25svh;
 }
-.chooser-doors {
-  margin-top: calc((1 - var(--intro, 0)) * 1.25rem + 0.75rem);
+
+/* Fondo: destellos lejanos que derivan despacio y estrellas que titilan */
+.sky-glow {
+  --o: 0.5;
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  mix-blend-mode: screen;
+  /* Dos ritmos: se desplaza por la pantalla y "respira" (sube y baja de brillo) */
+  animation:
+    sky-drift 15s ease-in-out infinite alternate,
+    sky-breathe 7s ease-in-out infinite;
 }
-/* El pie alterna: primero invita a deslizar, luego muestra la empresa */
-.chooser-hint,
-.chooser-legal {
-  grid-area: 1 / 1;
+.sky-glow-blue {
+  width: 42vmax;
+  height: 42vmax;
+  left: -8vmax;
+  top: -12vmax;
+  background: radial-gradient(circle, #3b6cff 0%, transparent 65%);
 }
-.chooser-hint {
-  opacity: calc(1 - var(--intro, 0) * 3);
+.sky-glow-violet {
+  width: 38vmax;
+  height: 38vmax;
+  right: -6vmax;
+  top: -9vmax;
+  background: radial-gradient(circle, #8b5cf6 0%, transparent 65%);
+  animation-duration: 18s, 9s;
+  animation-delay: -6s, -3s;
+  animation-direction: alternate-reverse, normal;
 }
-.chooser-legal {
-  opacity: calc(var(--intro, 0) * 3 - 2);
+.sky-glow-orange {
+  --o: 0.34;
+  width: 30vmax;
+  height: 30vmax;
+  left: 38%;
+  top: 2vmax;
+  background: radial-gradient(circle, #f97316 0%, transparent 65%);
+  animation-duration: 21s, 8s;
+  animation-delay: -11s, -5s;
 }
+@keyframes sky-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(14vmax, 6vmax, 0) scale(1.18); }
+  66% { transform: translate3d(-6vmax, 12vmax, 0) scale(0.9); }
+  100% { transform: translate3d(8vmax, -4vmax, 0) scale(1.08); }
+}
+@keyframes sky-breathe {
+  0%, 100% { opacity: calc(var(--o) * 0.3); }
+  50% { opacity: var(--o); }
+}
+.sky-spark {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--c);
+  box-shadow: 0 0 6px 1px var(--c), 0 0 18px 3px color-mix(in srgb, var(--c) 40%, transparent);
+  opacity: 0;
+  animation: sky-twinkle 6s ease-in-out infinite;
+}
+@keyframes sky-twinkle {
+  0%, 100% { opacity: 0; transform: translateY(0) scale(0.6); }
+  45% { opacity: 1; transform: translateY(-6px) scale(1); }
+  60% { opacity: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-glow { animation: none; opacity: calc(var(--o) * 0.7); }
+  .sky-spark { animation: none; opacity: 0.4; }
+}
+
 .door {
   transition: flex-grow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .door-art {
-  transform: translateY(calc((var(--p, 0) - 0.5) * -5%)) scale(calc(1 + var(--self, 0) * 0.05));
+  transform: scale(calc(1 + var(--self, 0) * 0.05));
   transition: scale 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .door-dim {
