@@ -6,7 +6,18 @@ import { Motion } from "@/components/layout/Motion";
 import { ScrollRail, type Chapter } from "@/components/layout/ScrollRail";
 
 /** Armazón de las páginas de Studio y Products: encabezado, recorrido, secciones y pie */
-export function SidePage({ side, chapters, children }: { side: Side; chapters: Chapter[]; children: ReactNode }) {
+export function SidePage({
+  side,
+  chapters,
+  swimmer,
+  children,
+}: {
+  side: Side;
+  chapters: Chapter[];
+  /** Animal que nada detrás del contenido (las tarjetas, el hero y el pie lo tapan) */
+  swimmer?: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <div id="top" className="overflow-x-clip bg-ink text-mist">
       <a
@@ -19,6 +30,7 @@ export function SidePage({ side, chapters, children }: { side: Side; chapters: C
       <Motion />
       <Header side={side} />
       <ScrollRail chapters={chapters} />
+      {swimmer}
       <main id="contenido" className="relative z-[1]">
         {children}
       </main>

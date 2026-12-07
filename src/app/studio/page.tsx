@@ -6,6 +6,7 @@ import { CaseStudy } from "@/components/sections/CaseStudy";
 import { Process } from "@/components/sections/Process";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
+import { JellyPass } from "@/components/visuals/JellyPass";
 
 export const metadata: Metadata = {
   title: "Pacífico Studio — Software a la medida",
@@ -24,7 +25,7 @@ const chapters = [
 /** Pacífico Studio: proyectos a la medida, del diagnóstico a la operación diaria */
 export default function Studio() {
   return (
-    <SidePage side="studio" chapters={chapters}>
+    <SidePage side="studio" chapters={chapters} swimmer={<JellyPass />}>
       <VideoHero side={studio} backdrop="medusas" />
       <CaseStudy />
       <Process />

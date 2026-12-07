@@ -5,7 +5,8 @@ import { scrollToY } from "@/lib/scroll";
 
 /**
  * El recorrido de la página: una barra fina bajo el encabezado que avanza con el
- * scroll y, en escritorio, una sonda de profundidad que es la barra de scroll.
+ * scroll y una sonda de profundidad que es la barra de scroll (en celular, más
+ * delgada y sin regla ni burbujas).
  *
  * Bajar por la página es bajar en el océano. La sonda ocupa la orilla derecha de
  * arriba abajo: el agua se oscurece con la profundidad, una regla marca cada
@@ -132,28 +133,28 @@ export function ScrollRail({ chapters }: { chapters: Chapter[] }) {
         <span ref={bar} className="scroll-progress block h-full bg-gradient-to-r from-[#5b93ff] via-[#2dd4bf] to-[#a78bfa]" />
       </span>
 
-      <div ref={sonda} className="sonda pointer-events-none fixed bottom-24 right-0 top-[4.25rem] z-40 hidden w-16 tabular-nums lg:block">
+      <div ref={sonda} className="sonda pointer-events-none fixed bottom-24 right-0 top-[4.25rem] z-40 w-10 tabular-nums lg:w-16">
         {/* Columna de agua: se puede arrastrar y hacer clic */}
-        <div ref={track} onPointerDown={drag} aria-hidden className="pointer-events-auto absolute inset-y-0 right-0 w-7 cursor-ns-resize">
+        <div ref={track} onPointerDown={drag} aria-hidden className="pointer-events-auto absolute inset-y-0 right-0 w-5 cursor-ns-resize touch-none lg:w-7">
           <span className="sonda-agua absolute inset-y-0 right-[11px] w-[3px] rounded-full" />
           {/* Regla: cada 50 m una marca, más larga cada 200 m */}
           {ticks.map((m) => (
             <span
               key={m}
-              className={`absolute right-[16px] h-px -translate-y-1/2 ${m % 200 === 0 ? "w-2.5 bg-white/35" : "w-1.5 bg-white/15"}`}
+              className={`absolute right-[16px] hidden h-px -translate-y-1/2 lg:block ${m % 200 === 0 ? "w-2.5 bg-white/35" : "w-1.5 bg-white/15"}`}
               style={{ top: `${(m / BOTTOM) * 100}%` }}
             />
           ))}
           {/* Burbujas que suben por la columna */}
-          <span className="sonda-burbuja right-[10px] [animation-delay:0s]" />
-          <span className="sonda-burbuja right-[13px] [animation-delay:-3.5s]" />
-          <span className="sonda-burbuja right-[9px] [animation-delay:-7s]" />
+          <span className="sonda-burbuja hidden lg:block right-[10px] [animation-delay:0s]" />
+          <span className="sonda-burbuja hidden lg:block right-[13px] [animation-delay:-3.5s]" />
+          <span className="sonda-burbuja hidden lg:block right-[9px] [animation-delay:-7s]" />
           {/* Marcador: lo que se ve de la página */}
           <span className="sonda-marcador absolute right-[8px] w-[9px] rounded-full" />
         </div>
 
         {/* Lectura en vivo junto al marcador */}
-        <span aria-hidden className="sonda-lectura absolute right-8 -translate-y-1/2 whitespace-nowrap text-[11px] font-medium text-[#7dd3fc]">
+        <span aria-hidden className="sonda-lectura absolute right-6 -translate-y-1/2 whitespace-nowrap text-[10px] lg:right-8 lg:text-[11px] font-medium text-[#7dd3fc]">
           <span ref={reading}>0 m</span>
         </span>
 

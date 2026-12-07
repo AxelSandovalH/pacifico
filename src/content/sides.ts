@@ -1,43 +1,31 @@
 /**
- * Portada de cada lado de Pacífico: Studio y Products.
- * Studio abre con el lema de la marca, centrado entre las dos medusas;
- * Products con su promesa, a la izquierda y la tortuga al otro lado.
+ * Portada de cada lado de Pacífico: Studio y Products. Poco texto a propósito:
+ * rótulo, titular y dos acciones sobre el video del animal.
  */
 
 export type Side = {
   /** Rótulo sobre el titular */
   label: string;
   title: string;
-  /** Centrado (animales a los dos lados) o a la izquierda (animal a la derecha) */
-  align: "center" | "left";
-  sub: string;
+  /** Titular corto que va en grande (un lema); si es una frase larga, va más chico */
+  big: boolean;
   /** Botón principal: abre la agenda de llamadas dentro del sitio */
   primary: { label: string };
   secondary: { href: string; label: string };
-  /** A dónde lleva el pie del hero */
-  next: { href: string; label: string };
-  /** Notas cortas del pie del hero */
-  notes: [string, string];
 };
 
 export const studio: Side = {
-  label: "Pacífico Studio",
+  label: "Pacífico Studio · Software a la medida",
   title: "Think Beyond.",
-  align: "center",
-  sub: "Diseñamos y construimos sistemas a la medida para empresas que no pueden detenerse, desde el diagnóstico hasta que tu equipo lo usa todos los días.",
+  big: true,
   primary: { label: "Agenda una llamada" },
   secondary: { href: "#proceso", label: "Cómo trabajamos" },
-  next: { href: "#caso", label: "Ver el caso real" },
-  notes: ["Software a la medida", "Hecho en Manzanillo, Colima"],
 };
 
 export const products: Side = {
-  label: "Pacífico Products",
+  label: "Pacífico Products · Software listo para operar",
   title: "Productos listos para operar tu negocio.",
-  align: "left",
-  sub: "Software que ya funciona en flotas, transporte, reservas y nómina. Lo contratas, lo configuramos contigo y empiezas a usarlo.",
+  big: false,
   primary: { label: "Agenda una demo" },
   secondary: { href: "#fleetnautic", label: "Ver los productos" },
-  next: { href: "#fleetnautic", label: "Ver los productos" },
-  notes: ["Flotas · Transporte · Reservas · Nómina", "Hecho en Manzanillo, Colima"],
 };
