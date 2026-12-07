@@ -29,12 +29,16 @@ import { SCROLL_EVENT } from "@/lib/scroll";
  * sin parpadeos ni giros, y solo responde al scroll.
  */
 
-/** Tramo del scroll en que se construye una pieza: de que asoma hasta que llega a 60% de la pantalla */
+/**
+ * Tramo del scroll en que se construye una pieza: de que asoma hasta que su
+ * borde de arriba sube a 78% de la pantalla. Así queda armada en cuanto entra,
+ * y no hay que llevarla hasta media pantalla para verla completa.
+ */
 const range = (trigger: Element, shift = 0) => ({
   trigger,
-  start: `top ${96 - shift}%`,
-  end: `top ${60 - shift}%`,
-  scrub: 0.6,
+  start: `top ${100 - shift}%`,
+  end: `top ${78 - shift}%`,
+  scrub: 0.4,
 });
 
 export function Motion() {
@@ -84,13 +88,13 @@ export function Motion() {
       gsap.utils.toArray<HTMLElement>("[data-fade]").forEach((el) => {
         const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.hasAttribute("data-fade")) : [];
         const idx = Math.max(0, sibs.indexOf(el));
-        gsap.from(el, { y: 60, ...dim(el, 0), ease: "none", scrollTrigger: range(el, idx * 6) });
+        gsap.from(el, { y: 60, ...dim(el, 0), ease: "none", scrollTrigger: range(el, idx * 3) });
       });
 
       // Hijos que suben uno tras otro (las tarjetas de productos)
       gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((list) => {
         Array.from(list.children).forEach((child, i) => {
-          gsap.from(child, { y: 120, ...dim(child, 0), ease: "none", scrollTrigger: range(list, i * 5) });
+          gsap.from(child, { y: 120, ...dim(child, 0), ease: "none", scrollTrigger: range(list, i * 3) });
         });
       });
 
@@ -141,7 +145,7 @@ export function Motion() {
             borderRadius: 28,
             ...dim(el, 1),
             ease: "none",
-            scrollTrigger: { trigger: el, start: "top 100%", end: "top 35%", scrub: 0.6 },
+            scrollTrigger: { trigger: el, start: "top 100%", end: "top 70%", scrub: 0.4 },
           },
         );
         el.querySelectorAll("img").forEach((img) => {

@@ -95,35 +95,36 @@ export const banners: Banner[] = [
 
 export const caseStudy = {
   title: "Papillon Yachts opera su flota en Los Cabos con un ERP que construimos.",
-  lead: "Papillon Yachts renta y opera una flota de yates en Los Cabos. Diseñamos y construimos el ERP que usan todos los días para reservar, operar y mantener esa flota.",
+  lead: "Lo usan todos los días para reservar, operar y mantener su flota de yates.",
   site: "https://www.papillonyachts.com",
   /** De axelsandoval.dev, quien construyó el sistema */
   stat: { value: "28", label: "módulos en producción" },
+  /** Fotos de ambiente de Unsplash (ver public/assets/nautica/CREDITOS.md), no de la flota de Papillon */
   photos: {
     flota: {
-      src: "/assets/papillon/flota-mar.jpg",
-      alt: "Yates de Papillon anclados en una bahía de Los Cabos",
+      src: "/assets/nautica/marina-aerea.jpg",
+      alt: "Vista aérea de una marina con yates atracados",
+      caption: "Los Cabos, Baja California Sur",
     },
     operacion: {
-      src: "/assets/papillon/flota-computadora.jpg",
-      alt: "El sistema de Papillon abierto en una computadora, con la flota del día en pantalla",
+      src: "/assets/nautica/catamaran-atardecer.jpg",
+      alt: "Proa de un catamarán navegando al atardecer",
       caption: "Reservaciones, salidas y flota, en el mismo sistema, todos los días.",
     },
   },
   areas: [
-    { label: "Reservaciones", text: "Cada reserva con sus pasajeros, su transporte y sus extras, en pesos o en dólares." },
-    { label: "Operación", text: "Las salidas del día con barco y tripulación asignados, en embarcaciones propias y subarrendadas." },
-    { label: "Flota y equipo", text: "El mantenimiento de cada embarcación y la nómina de la tripulación, en el mismo sistema." },
+    { label: "Reservaciones", text: "Pasajeros, transporte y extras, en pesos o dólares." },
+    { label: "Operación", text: "Cada salida con su barco y su tripulación." },
+    { label: "Flota y equipo", text: "Mantenimiento y nómina de la tripulación." },
   ],
 };
 
 /* ─── Cómo trabajamos ─── */
 
-export const services = ["Sistemas de negocio", "Reservas y pagos", "Automatización con WhatsApp", "Paneles y reportes", "Apps y kioskos", "Modernización y nube"];
-
+/** Por qué con nosotros: una frase y una línea de detalle cada una */
 export const reasons = [
-  { title: "Operamos nuestros propios productos.", body: "Sabemos lo que pasa después del lanzamiento porque usamos y mantenemos nuestro software todos los días." },
-  { title: "Hablas con quien lo construye.", body: "Sin intermediarios: tratas directo con los ingenieros que escriben el código." },
+  { title: "Operamos nuestros propios productos.", body: "Sabemos lo que pasa después del lanzamiento porque mantenemos nuestro software todos los días." },
+  { title: "Hablas directo con quien lo construye.", body: "Sin intermediarios: tratas con los ingenieros que escriben el código." },
   { title: "Hecho para México.", body: "Facturas del SAT, pesos y dólares, y WhatsApp desde el primer día." },
 ];
 

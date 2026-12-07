@@ -17,7 +17,7 @@ export function About() {
         id="nosotros-t"
         label="Nosotros"
         title="Software a la medida, hecho en Manzanillo."
-        aside="Somos una empresa manzanillense de desarrollo de software. Un equipo pequeño de ingenieros que construye y opera sus propios productos, así que pensamos como dueños."
+        aside="Un equipo pequeño de ingenieros que construye y opera sus propios productos."
       />
       <div className="wrap mt-14 md:mt-16">
         {/* Identidad: de dónde somos, dibujado en vez de fotografiado */}

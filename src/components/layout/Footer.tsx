@@ -42,8 +42,9 @@ const columns: { title: string; links: { label: string; href: string; ext?: bool
 ];
 
 export function Footer() {
+  // relative z-[1]: queda encima de los animales que nadan de fondo (ver JellyPass)
   return (
-    <footer data-pie className="bg-[#0b0c0f] text-xs text-haze">
+    <footer data-pie className="relative z-[1] bg-[#0b0c0f] text-xs text-haze">
       <div className="wrap py-12">
         <div className="grid gap-10 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-4">
           {columns.map((c) => (

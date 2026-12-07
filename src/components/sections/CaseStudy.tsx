@@ -26,7 +26,7 @@ export function CaseStudy() {
       />
 
       <div className="wrap mt-14 grid gap-5 md:mt-16 lg:grid-cols-[1.3fr_1fr]">
-        <div className="relative isolate h-[360px] overflow-hidden rounded-[28px] ring-1 ring-white/[0.08] sm:h-[460px]" data-fade>
+        <div className="relative isolate bg-black h-[360px] overflow-hidden rounded-[28px] ring-1 ring-white/[0.08] sm:h-[460px]" data-fade>
           <Image
             src={caseStudy.photos.flota.src}
             alt={caseStudy.photos.flota.alt}
@@ -36,7 +36,7 @@ export function CaseStudy() {
             className="object-cover"
           />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-          <p className="absolute bottom-6 left-6 right-6 text-[13px] text-mist/80 sm:text-[15px]">{caseStudy.photos.flota.alt}</p>
+          <p className="absolute bottom-6 left-6 right-6 text-[13px] text-mist/80 sm:text-[15px]">{caseStudy.photos.flota.caption}</p>
         </div>
 
         <div className="relative isolate flex flex-col justify-between overflow-hidden rounded-[28px] bg-card p-8 ring-1 ring-white/[0.08] sm:p-10" data-fade>
@@ -54,13 +54,13 @@ export function CaseStudy() {
           <li key={a.label} className="border-l border-white/15 pl-6" data-fade>
             <p className="text-[12px] font-medium uppercase tracking-wide text-haze">{String(i + 1).padStart(2, "0")}</p>
             <h3 className="display mt-3 text-[28px] leading-[1.05] sm:text-[32px] lg:text-[40px]">{a.label}</h3>
-            <p className="mt-4 max-w-[30ch] text-[15px] leading-relaxed text-haze sm:text-[17px]">{a.text}</p>
+            <p className="mt-3 max-w-[28ch] text-[15px] leading-relaxed text-haze">{a.text}</p>
           </li>
         ))}
       </ul>
 
       <div className="wrap mt-10 md:mt-12">
-        <div className="relative isolate h-[320px] overflow-hidden rounded-[28px] ring-1 ring-white/[0.08] sm:h-[420px]" data-fade>
+        <div className="relative isolate bg-black h-[320px] overflow-hidden rounded-[28px] ring-1 ring-white/[0.08] sm:h-[420px]" data-fade>
           <Image
             src={caseStudy.photos.operacion.src}
             alt={caseStudy.photos.operacion.alt}

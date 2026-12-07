@@ -582,15 +582,13 @@ body {
   mix-blend-mode: screen;
   mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 45%, transparent 100%);
 }
-.jelly-naranja {
-  width: clamp(200px, 22vw, 380px);
-  aspect-ratio: 4 / 5;
+.jelly-verde {
+  width: clamp(260px, 30vw, 520px);
+  aspect-ratio: 960 / 544;
 }
-.jelly-azul {
+.jelly-luna {
   width: clamp(240px, 28vw, 480px);
-  aspect-ratio: 16 / 9;
-  /* El clip completo: la medusa está a la derecha del centro y sus tentáculos a la izquierda */
-  mask-image: radial-gradient(ellipse 42% 50% at 56% 47%, black 55%, transparent 100%);
+  aspect-ratio: 960 / 544;
 }
 .jelly-video {
   display: block;
@@ -598,6 +596,8 @@ body {
   height: 100%;
   object-fit: cover;
   transform: scaleX(var(--flip, 1));
+  /* Recorta la orilla: al girar y escalar, el navegador puede pintar una línea ahí */
+  clip-path: inset(3%);
 }
 @media (prefers-reduced-motion: reduce) {
   .jelly-pass {

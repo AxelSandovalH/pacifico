@@ -6,10 +6,11 @@ import { OceanVideo } from "./OceanVideo";
 /**
  * Medusas que nadan detrás del contenido de la página de Studio, como lo hacía
  * la mantarraya: las tarjetas, el hero y el pie las tapan, y solo se ven en los
- * huecos oscuros entre secciones. Nunca hay más de una en pantalla y se turnan:
- * - la naranja sube (en el clip su campana apunta hacia arriba);
- * - la azul cruza de lado a lado (su campana apunta a un costado; se voltea
- *   cuando va hacia la izquierda).
+ * huecos oscuros entre secciones. Son otras distintas a las del hero (clips de
+ * Pexels): nunca hay más de un grupo en pantalla y se turnan:
+ * - las verdes suben;
+ * - el banco de medusas luna azules cruza de lado a lado (se voltea cuando va
+ *   hacia la izquierda).
  * Sobre la ruta se mueven como medusa y no como imagen pegada: avanzan a
  * pulsos (cada contracción las empuja y entre una y otra casi se detienen), se
  * mecen a los lados, se inclinan hacia donde se mecen y se acercan o alejan.
@@ -22,11 +23,11 @@ const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const TAU = Math.PI * 2;
 
-type Kind = "naranja" | "azul";
+type Kind = "verde" | "luna";
 
 /** Trayecto de una pasada (coordenadas de la esquina del cuadro) */
 function route(kind: Kind, w: number, h: number, bw: number, bh: number) {
-  if (kind === "naranja") {
+  if (kind === "verde") {
     const x = rand(0.04, 0.96) * w - bw / 2;
     return {
       from: { x, y: h + bh * 0.05 },
@@ -53,13 +54,13 @@ export function JellyPass() {
     const root = stage.current;
     if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const boxes = {
-      naranja: root.querySelector<HTMLDivElement>('[data-jelly="naranja"]')!,
-      azul: root.querySelector<HTMLDivElement>('[data-jelly="azul"]')!,
+      verde: root.querySelector<HTMLDivElement>('[data-jelly="verde"]')!,
+      luna: root.querySelector<HTMLDivElement>('[data-jelly="luna"]')!,
     };
 
     let timer = 0;
     let frame = 0;
-    let next: Kind = Math.random() < 0.5 ? "naranja" : "azul";
+    let next: Kind = Math.random() < 0.5 ? "verde" : "luna";
     const later = (ms: number) => {
       timer = window.setTimeout(swim, ms);
     };
@@ -70,7 +71,7 @@ export function JellyPass() {
       if (document.hidden || (hero && hero.getBoundingClientRect().bottom > window.innerHeight * 0.4)) return later(1500);
 
       const kind = next;
-      next = kind === "naranja" ? "azul" : "naranja";
+      next = kind === "verde" ? "luna" : "verde";
       const el = boxes[kind];
       const video = el.querySelector("video")!;
       const { from, to, ms, flip } = route(kind, window.innerWidth, window.innerHeight, el.offsetWidth, el.offsetHeight);
@@ -117,7 +118,7 @@ export function JellyPass() {
         const s = s0 + (s1 - s0) * smooth(p) + 0.02 * pulse;
         const x = from.x + ux * len * p + nx * side;
         const y = from.y + uy * len * p + ny * side;
-        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(kind === "naranja" ? lean : -lean * 0.6).toFixed(2)}deg) scale(${s.toFixed(3)})`;
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(kind === "verde" ? lean : -lean * 0.6).toFixed(2)}deg) scale(${s.toFixed(3)})`;
         // Tenue para no tapar los textos que pasan encima, y aún más cuando está lejos
         el.style.opacity = (0.22 + 0.16 * Math.min(1, (s - 0.5) / 0.55)).toFixed(3);
         frame = requestAnimationFrame(step);
@@ -134,11 +135,11 @@ export function JellyPass() {
 
   return (
     <div ref={stage} aria-hidden className="jelly-pass pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      <div data-jelly="naranja" className="jelly jelly-naranja">
-        <OceanVideo name="medusa-naranja" autoPlay={false} className="jelly-video object-[52%_50%]" />
+      <div data-jelly="verde" className="jelly jelly-verde">
+        <OceanVideo name="medusa-verde" autoPlay={false} className="jelly-video" />
       </div>
-      <div data-jelly="azul" className="jelly jelly-azul">
-        <OceanVideo name="medusa-azul" autoPlay={false} className="jelly-video" />
+      <div data-jelly="luna" className="jelly jelly-luna">
+        <OceanVideo name="medusa-luna" autoPlay={false} className="jelly-video" />
       </div>
     </div>
   );
