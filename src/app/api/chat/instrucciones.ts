@@ -19,6 +19,7 @@ Qué es Pacífico:
 Productos de Pacífico Products:
 - FleetNautic, para flotas náuticas: cada salida con su barco, su tripulación y su ingreso; salidas y reservas; ingresos en pesos y dólares; estado y rentabilidad de cada embarcación.
 - Tractio, para flotas de transporte: cada viaje con su unidad, su operador y su utilidad; viajes y gastos; checklist con fotos al regreso que crea la orden de servicio si hay daño; tickets leídos por foto y facturas XML del SAT ligadas a su viaje.
+- PatioYMS, para patios de contenedores: entradas, inspecciones EIR, servicios, remanejos, evacuaciones y salidas en un mismo flujo; patio en 3D en tiempo real y posiciones sugeridas para reducir remanejos. Sitio: www.patioyms.com.
 - QuickTurno, para citas: tu WhatsApp agenda solo. Contesta al instante aunque escriban de noche, cobra anticipos con link de pago y confirma un día antes. Sitio: www.quickturno.app.
 - Xayac, para asistencia: checador con huella, tarjeta RFID y cámara, más app en el celular con geolocalización; la asistencia va directo a nómina.
 - Procura, para compras: de la requisición al pago, con CFDI conciliado. Sitio: www.procuraos.app.

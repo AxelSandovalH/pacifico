@@ -23,6 +23,7 @@ export const sides: Record<Side, { name: string; href: string; cta: string; link
     links: [
       { href: "#fleetnautic", label: "FleetNautic" },
       { href: "#tractio", label: "Tractio" },
+      { href: "#patioyms", label: "PatioYMS" },
       { href: "#quickturno", label: "QuickTurno" },
       { href: "#xayac", label: "Xayac" },
       { href: "#procura", label: "Procura" },

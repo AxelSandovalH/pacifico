@@ -9,6 +9,7 @@ const columns: { title: string; links: { label: string; href: string; ext?: bool
     links: [
       { label: "FleetNautic", href: "https://www.fleetnautic.com", ext: true },
       { label: "Tractio", href: "https://www.tractio.com.mx", ext: true },
+      { label: "PatioYMS", href: "https://www.patioyms.com", ext: true },
       { label: "QuickTurno", href: "https://www.quickturno.app", ext: true },
       { label: "Xayac", href: "https://www.xayac.com", ext: true },
       { label: "Procura", href: "https://www.procuraos.app", ext: true },

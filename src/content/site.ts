@@ -56,6 +56,17 @@ export const banners: Banner[] = [
     logo: { src: "/assets/iconos/tractio.svg", width: 320, height: 320 },
   },
   {
+    id: "patioyms",
+    name: "PatioYMS",
+    kind: "Patios de contenedores",
+    line: "Cada contenedor, con su posición, sus movimientos y su historial.",
+    site: "https://www.patioyms.com",
+    color: "#22c3f3",
+    fondo: "#050b16",
+    foto: { src: "/assets/patioyms/patio-3d.jpg", alt: "Vista 3D de un patio de contenedores en PatioYMS", position: "80% center" },
+    logo: { src: "/assets/patioyms/icono.png", width: 400, height: 320 },
+  },
+  {
     id: "quickturno",
     name: "QuickTurno",
     kind: "Citas por WhatsApp",
@@ -157,6 +168,6 @@ export const organizationJsonLd = {
   url: "https://www.somospacifico.tech",
   logo: "https://www.somospacifico.tech/brand/logo-mark.png",
   email: contactEmail,
-  description: "Empresa de desarrollo de software a la medida en Manzanillo, Colima, creadora de FleetNautic, Tractio, QuickTurno, Xayac y Procura.",
+  description: "Empresa de desarrollo de software a la medida en Manzanillo, Colima, creadora de FleetNautic, Tractio, PatioYMS, QuickTurno, Xayac y Procura.",
   address: { "@type": "PostalAddress", addressLocality: "Manzanillo", addressRegion: "Colima", addressCountry: "MX" },
 };

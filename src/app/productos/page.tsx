@@ -8,13 +8,14 @@ import { Contact } from "@/components/sections/Contact";
 export const metadata: Metadata = {
   title: "Pacífico Products — Software listo para operar",
   description:
-    "FleetNautic, Tractio, QuickTurno, Xayac y Procura: productos de Pacífico para flotas, transporte, citas, asistencia y compras.",
+    "FleetNautic, Tractio, PatioYMS, QuickTurno, Xayac y Procura: productos de Pacífico para flotas, transporte, patios de contenedores, citas, asistencia y compras.",
 };
 
 const chapters = [
   { id: "inicio", label: "Inicio" },
   { id: "fleetnautic", label: "FleetNautic" },
   { id: "tractio", label: "Tractio" },
+  { id: "patioyms", label: "PatioYMS" },
   { id: "quickturno", label: "QuickTurno" },
   { id: "xayac", label: "Xayac" },
   { id: "procura", label: "Procura" },

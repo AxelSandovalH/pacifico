@@ -43,6 +43,17 @@ export const intereses: Interes[] = [
     ],
   },
   {
+    id: "patioyms",
+    nombre: "PatioYMS",
+    tipo: "Patios de contenedores",
+    icono: "/assets/patioyms/icono.png",
+    fondo: "#050b16",
+    preguntas: [
+      { clave: "Contenedores en patio", texto: "¿Cuántos contenedores manejas en patio?", opciones: ["Menos de 200", "200 a 1,000", "1,001 a 5,000", "Más de 5,000"] },
+      { clave: "Patio hoy en", texto: "¿Con qué controlas hoy tu patio?", opciones: HOY_USA },
+    ],
+  },
+  {
     id: "quickturno",
     nombre: "QuickTurno",
     tipo: "Citas por WhatsApp",
